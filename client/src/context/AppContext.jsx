@@ -7,8 +7,8 @@ const AppContext = createContext();
 const API_BASE = '/api';
 
 export const AppProvider = ({ children }) => {
-  const [theme, setTheme] = useState(localStorage.getItem('smarthome_theme') || 'dark');
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem('smarthome_user') || '{"name":"Alexus Admin","email":"admin@alexus.io","role":"admin"}'));
+  const [theme, setTheme] = useState(localStorage.getItem('smarthome_theme') || 'light');
+  const [user, setUser] = useState(JSON.parse(localStorage.getItem('smarthome_user') || '{"name":"Nexus Admin","email":"admin@nexus.io","role":"admin"}'));
   const [token, setToken] = useState(localStorage.getItem('smarthome_token') || '');
   const [activeTab, setActiveTab] = useState('dashboard');
   const [weatherData, setWeatherData] = useState(null);
@@ -36,6 +36,11 @@ export const AppProvider = ({ children }) => {
   // Theme Sync
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     localStorage.setItem('smarthome_theme', theme);
   }, [theme]);
 

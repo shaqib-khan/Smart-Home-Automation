@@ -1,4 +1,4 @@
-// Web Audio API Synthesized Sound Effects for Alexus Voice Control & Smart Home
+// Web Audio API Synthesized Sound Effects for Nexus Voice Control & Smart Home
 
 class SoundController {
   constructor() {

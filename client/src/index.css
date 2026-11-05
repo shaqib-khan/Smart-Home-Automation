@@ -1,5 +1,58 @@
 :root {
-  /* Futuristic Dark Theme Tokens */
+  /* Radius Base & Derived Scale */
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* ============================================================
+     NEXUS PALETTE — ColorHunt #F6E2E9 / #FEFAF3 / #B8CFB3 / #84A282
+     ============================================================ */
+  --nh-soft-pink:   #F6E2E9;
+  --nh-warm-cream:  #FEFAF3;
+  --nh-sage-green:  #B8CFB3;
+  --nh-olive-green: #84A282;
+
+  /* Standard Theme Tokens (Default: Dark Mode for Smart Home HUD) */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  /* Legacy & Glassmorphism Smart Home Tokens */
   --bg-primary: #060913;
   --bg-secondary: #0b1120;
   --bg-card: rgba(15, 23, 42, 0.85);
@@ -26,21 +79,158 @@
   --button-text-secondary: #ffffff;
 }
 
-[data-theme='light'] {
-  --bg-primary: #f0f4f8;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f8fafc;
-  --glass-bg: rgba(255, 255, 255, 0.92);
-  --glass-border: rgba(203, 213, 225, 0.9);
-  --glass-border-glow: rgba(14, 116, 144, 0.5);
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #64748b;
-  --shadow-main: 0 8px 32px rgba(15, 23, 42, 0.08);
-  --button-bg-secondary: #e2e8f0;
-  --button-text-secondary: #0f172a;
+/* Light Mode Overrides — NEXUS Nature Palette */
+[data-theme='light'], html:not(.dark) {
+  /* Standard tokens — warm cream base */
+  --background: #FEFAF3;
+  --foreground: #2d3a2e;
+  --card: #ffffff;
+  --card-foreground: #2d3a2e;
+  --popover: #ffffff;
+  --popover-foreground: #2d3a2e;
+  --primary: #84A282;
+  --primary-foreground: #ffffff;
+  --secondary: #F6E2E9;
+  --secondary-foreground: #4a3040;
+  --muted: #f0ede4;
+  --muted-foreground: #6b7b6b;
+  --accent: #B8CFB3;
+  --accent-foreground: #2d3a2e;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: #d8e8d5;
+  --input: #ede8dc;
+  --ring: #84A282;
+
+  --chart-1: #84A282;
+  --chart-2: #B8CFB3;
+  --chart-3: #F6E2E9;
+  --chart-4: #a8c4a5;
+  --chart-5: #c9b89e;
+
+  --sidebar: #FEFAF3;
+  --sidebar-foreground: #2d3a2e;
+  --sidebar-primary: #84A282;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #F6E2E9;
+  --sidebar-accent-foreground: #2d3a2e;
+  --sidebar-border: #d8e8d5;
+  --sidebar-ring: #84A282;
+
+  /* Legacy token overrides for nature palette */
+  --bg-primary:        var(--nh-warm-cream);
+  --bg-secondary:      #f5f0e8;
+  --bg-card:           rgba(255, 255, 255, 0.97);
+  --bg-card-hover:     rgba(184, 207, 179, 0.12);
+  --glass-bg:          rgba(254, 250, 243, 0.94);
+  --glass-border:      rgba(132, 162, 130, 0.35);
+  --glass-border-glow: rgba(132, 162, 130, 0.65);
+  --text-primary:      #1e2e1f;
+  --text-secondary:    #3d5240;
+  --text-muted:        #7a8f7b;
+  --accent-cyan:       var(--nh-olive-green);
+  --accent-blue:       var(--nh-sage-green);
+  --accent-purple:     var(--nh-soft-pink);
+  --accent-emerald:    var(--nh-olive-green);
+  --accent-amber:      #c4974e;
+  --accent-rose:       #c0687b;
+  --glow-blue:         0 0 20px rgba(132, 162, 130, 0.25);
+  --glow-cyan:         0 0 24px rgba(132, 162, 130, 0.35);
+  --glow-rose:         0 0 24px rgba(192, 104, 123, 0.35);
+  --shadow-main:       0 8px 32px rgba(45, 58, 46, 0.10);
+  --button-bg-secondary: var(--nh-sage-green);
+  --button-text-secondary: #1e2e1f;
 }
+
+/* Explicit Dark Mode Override Block */
+.dark, [data-theme='dark'] {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+
+  --bg-primary: #060913;
+  --bg-secondary: #0b1120;
+  --bg-card: rgba(15, 23, 42, 0.85);
+  --bg-card-hover: rgba(30, 41, 59, 0.95);
+  --glass-bg: rgba(11, 17, 32, 0.88);
+  --glass-border: rgba(56, 189, 248, 0.35);
+  --glass-border-glow: rgba(6, 182, 212, 0.7);
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --shadow-main: 0 20px 40px rgba(0, 0, 0, 0.6);
+  --button-bg-secondary: rgba(30, 41, 59, 0.85);
+  --button-text-secondary: #ffffff;
+}
+
+/* ====================================================================
+   SEMANTIC TAILWIND & CSS UTILITY CLASSES
+   ==================================================================== */
+.bg-background { background-color: var(--background); }
+.text-foreground { color: var(--foreground); }
+
+.bg-card { background-color: var(--card); }
+.text-card-foreground { color: var(--card-foreground); }
+
+.bg-popover { background-color: var(--popover); }
+.text-popover-foreground { color: var(--popover-foreground); }
+
+.bg-primary { background-color: var(--primary); }
+.text-primary-foreground { color: var(--primary-foreground); }
+
+.bg-secondary { background-color: var(--secondary); }
+.text-secondary-foreground { color: var(--secondary-foreground); }
+
+.bg-muted { background-color: var(--muted); }
+.text-muted-foreground { color: var(--muted-foreground); }
+
+.bg-accent { background-color: var(--accent); }
+.text-accent-foreground { color: var(--accent-foreground); }
+
+.bg-destructive { background-color: var(--destructive); }
+
+.border-border { border-color: var(--border); }
+.border-input { border-color: var(--input); }
+.ring-ring { outline-color: var(--ring); }
+
+.rounded-sm { border-radius: var(--radius-sm); }
+.rounded-md { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-2xl { border-radius: var(--radius-2xl); }
+.rounded-3xl { border-radius: var(--radius-3xl); }
+.rounded-4xl { border-radius: var(--radius-4xl); }
+
+.bg-sidebar { background-color: var(--sidebar); }
+.text-sidebar-foreground { color: var(--sidebar-foreground); }
+.bg-sidebar-primary { background-color: var(--sidebar-primary); }
+.text-sidebar-primary-foreground { color: var(--sidebar-primary-foreground); }
+.bg-sidebar-accent { background-color: var(--sidebar-accent); }
+.text-sidebar-accent-foreground { color: var(--sidebar-accent-foreground); }
+.border-sidebar-border { border-color: var(--sidebar-border); }
 
 * {
   margin: 0;
@@ -58,16 +248,24 @@ body {
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.3s ease, color 0.3s ease;
   background-image: 
-    radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.12) 0%, transparent 45%);
+    radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.2) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.2) 0%, transparent 45%),
+    linear-gradient(to bottom, rgba(6, 9, 19, 0.72), rgba(6, 9, 19, 0.82)),
+    url('/alexus-bg.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   background-attachment: fixed;
 }
 
-/* Light mode: softer subtle background gradients */
+/* Light mode: warm nature-inspired background */
 [data-theme='light'] body {
-  background-image: 
-    radial-gradient(circle at 15% 15%, rgba(14, 116, 144, 0.06) 0%, transparent 50%),
-    radial-gradient(circle at 85% 75%, rgba(99, 102, 241, 0.06) 0%, transparent 50%);
+  background-image:
+    radial-gradient(circle at 10% 12%, rgba(184, 207, 179, 0.32) 0%, transparent 55%),
+    radial-gradient(circle at 85% 80%, rgba(246, 226, 233, 0.38) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(132, 162, 130, 0.10) 0%, transparent 70%),
+    linear-gradient(160deg, rgba(254, 250, 243, 0.90) 0%, rgba(248, 244, 234, 0.96) 100%),
+    url('/alexus-bg.jpg');
 }
 
 /* Glassmorphism Crisp Panel Utilities */
@@ -86,269 +284,278 @@ body {
 }
 
 /* ====================================================================
-   COMPREHENSIVE LIGHT MODE OVERRIDES
+   COMPREHENSIVE LIGHT MODE OVERRIDES — NEXUS NATURE PALETTE
    ==================================================================== */
 
 /* Glass panel in light mode */
 [data-theme='light'] .glass-panel {
-  background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
-  border-color: #e2e8f0;
+  background: rgba(254, 250, 243, 0.96);
+  box-shadow: 0 4px 24px rgba(45, 58, 46, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03);
+  border-color: rgba(184, 207, 179, 0.55);
 }
 
 [data-theme='light'] .glass-panel:hover {
-  border-color: #0891b2;
-  box-shadow: 0 8px 32px rgba(14, 116, 144, 0.1), 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-color: rgba(132, 162, 130, 0.75);
+  box-shadow: 0 8px 32px rgba(132, 162, 130, 0.14), 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 /* ---- Text color overrides ---- */
 [data-theme='light'] .text-slate-100,
 [data-theme='light'] .text-slate-200 {
-  color: #0f172a !important;
+  color: #1e2e1f !important;
 }
 
 [data-theme='light'] .text-slate-300 {
-  color: #1e293b !important;
+  color: #2d3a2e !important;
 }
 
 [data-theme='light'] .text-slate-400 {
-  color: #475569 !important;
+  color: #5a6b5b !important;
 }
 
 [data-theme='light'] .text-slate-500 {
-  color: #64748b !important;
+  color: #7a8f7b !important;
 }
 
-/* ---- Cyan accent tones for light (slightly deeper for contrast) ---- */
+/* ---- Cyan (now Olive Green) accent tones ---- */
 [data-theme='light'] .text-cyan-300 {
-  color: #0891b2 !important;
+  color: #84A282 !important;
 }
 
 [data-theme='light'] .text-cyan-400 {
-  color: #0e7490 !important;
+  color: #6a8a68 !important;
 }
 
 [data-theme='light'] .cyan-gradient-text {
-  background: linear-gradient(135deg, #0e7490, #0891b2, #1d4ed8) !important;
+  background: linear-gradient(135deg, #84A282, #6a8a68, #a8c4a5) !important;
   -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
 /* ---- Amber / Purple / Emerald accent tones ---- */
 [data-theme='light'] .text-amber-300 {
-  color: #d97706 !important;
+  color: #b8843a !important;
 }
 
 [data-theme='light'] .text-amber-400 {
-  color: #b45309 !important;
+  color: #a06d28 !important;
 }
 
 [data-theme='light'] .text-purple-300 {
-  color: #7c3aed !important;
+  color: #c0687b !important;
 }
 
 [data-theme='light'] .text-purple-400 {
-  color: #6d28d9 !important;
+  color: #a8556a !important;
 }
 
 [data-theme='light'] .text-emerald-300 {
-  color: #059669 !important;
+  color: #84A282 !important;
 }
 
 [data-theme='light'] .text-emerald-400 {
-  color: #047857 !important;
+  color: #6a8a68 !important;
 }
 
-/* ---- Background overrides for all dark bg- classes ---- */
+/* ---- Background overrides for dark bg- classes ---- */
 [data-theme='light'] .bg-slate-900,
 [data-theme='light'] .bg-slate-950 {
-  background-color: #f1f5f9 !important;
+  background-color: #f0ece2 !important;
 }
 
 [data-theme='light'] [class*="bg-slate-900\/"],
 [data-theme='light'] [class*="bg-slate-950\/"] {
-  background-color: rgba(241, 245, 249, 0.95) !important;
+  background-color: rgba(240, 236, 226, 0.90) !important;
 }
 
 [data-theme='light'] .bg-slate-800 {
-  background-color: #e2e8f0 !important;
+  background-color: #e6e1d5 !important;
 }
 
 [data-theme='light'] [class*="bg-slate-800\/"] {
-  background-color: rgba(226, 232, 240, 0.8) !important;
+  background-color: rgba(230, 225, 213, 0.80) !important;
 }
 
 /* ---- Border overrides ---- */
 [data-theme='light'] .border-slate-700,
 [data-theme='light'] .border-slate-800 {
-  border-color: #e2e8f0 !important;
+  border-color: #d8e8d5 !important;
 }
 
 [data-theme='light'] [class*="border-slate-700\/"],
 [data-theme='light'] [class*="border-slate-800\/"] {
-  border-color: rgba(226, 232, 240, 0.8) !important;
+  border-color: rgba(184, 207, 179, 0.70) !important;
 }
 
 [data-theme='light'] .border-cyan-500\/20,
 [data-theme='light'] .border-cyan-500\/30 {
-  border-color: rgba(14, 116, 144, 0.25) !important;
+  border-color: rgba(132, 162, 130, 0.28) !important;
 }
 
 [data-theme='light'] .border-cyan-500\/40,
 [data-theme='light'] .border-cyan-500\/50,
 [data-theme='light'] .border-cyan-500\/60 {
-  border-color: rgba(14, 116, 144, 0.35) !important;
+  border-color: rgba(132, 162, 130, 0.45) !important;
 }
 
 [data-theme='light'] .border-blue-500\/20,
 [data-theme='light'] .border-blue-500\/30 {
-  border-color: rgba(37, 99, 235, 0.2) !important;
+  border-color: rgba(184, 207, 179, 0.45) !important;
 }
 
 /* ---- Alpha background overrides (colored tinted panels) ---- */
 [data-theme='light'] .bg-cyan-500\/10,
 [data-theme='light'] .bg-cyan-500\/20 {
-  background-color: rgba(14, 116, 144, 0.08) !important;
+  background-color: rgba(184, 207, 179, 0.22) !important;
 }
 
 [data-theme='light'] .bg-amber-500\/10,
 [data-theme='light'] .bg-amber-500\/20 {
-  background-color: rgba(217, 119, 6, 0.08) !important;
+  background-color: rgba(200, 155, 80, 0.10) !important;
 }
 
 [data-theme='light'] .bg-emerald-500\/10,
 [data-theme='light'] .bg-emerald-500\/20 {
-  background-color: rgba(5, 150, 105, 0.08) !important;
+  background-color: rgba(132, 162, 130, 0.14) !important;
 }
 
 [data-theme='light'] .bg-purple-500\/10,
 [data-theme='light'] .bg-purple-500\/20 {
-  background-color: rgba(124, 58, 237, 0.08) !important;
+  background-color: rgba(246, 226, 233, 0.50) !important;
 }
 
 [data-theme='light'] .bg-rose-500\/10,
 [data-theme='light'] .bg-rose-500\/15,
 [data-theme='light'] .bg-rose-500\/20 {
-  background-color: rgba(225, 29, 72, 0.08) !important;
+  background-color: rgba(246, 226, 233, 0.55) !important;
 }
 
 [data-theme='light'] .bg-blue-500\/20 {
-  background-color: rgba(37, 99, 235, 0.08) !important;
+  background-color: rgba(184, 207, 179, 0.20) !important;
 }
 
 [data-theme='light'] .bg-blue-600\/30 {
-  background-color: rgba(37, 99, 235, 0.1) !important;
+  background-color: rgba(184, 207, 179, 0.25) !important;
 }
 
 /* ---- Buttons ---- */
 [data-theme='light'] button {
-  color: #1e293b;
+  color: #1e2e1f;
 }
 
-/* Primary gradient buttons should keep their style */
+/* Primary gradient buttons — Olive-to-Sage gradient */
 [data-theme='light'] .bg-gradient-to-r {
-  color: #0f172a;
+  color: #1e2e1f;
 }
 
 /* ---- Inputs, selects, textareas ---- */
 [data-theme='light'] input,
 [data-theme='light'] select,
 [data-theme='light'] textarea {
-  background-color: #f8fafc !important;
-  color: #0f172a !important;
-  border-color: #cbd5e1 !important;
+  background-color: #fdf8f0 !important;
+  color: #1e2e1f !important;
+  border-color: #c8dbc5 !important;
 }
 
 [data-theme='light'] input::placeholder,
 [data-theme='light'] textarea::placeholder {
-  color: #94a3b8 !important;
+  color: #9aaf9b !important;
 }
 
 [data-theme='light'] input:focus,
 [data-theme='light'] select:focus,
 [data-theme='light'] textarea:focus {
-  border-color: #0891b2 !important;
-  box-shadow: 0 0 0 3px rgba(14, 116, 144, 0.1) !important;
+  border-color: #84A282 !important;
+  box-shadow: 0 0 0 3px rgba(132, 162, 130, 0.15) !important;
 }
 
 /* ---- Tables ---- */
 [data-theme='light'] table thead tr {
-  border-color: #e2e8f0 !important;
+  border-color: #d8e8d5 !important;
 }
 
 [data-theme='light'] table tbody tr:hover {
-  background-color: rgba(241, 245, 249, 0.7) !important;
+  background-color: rgba(184, 207, 179, 0.12) !important;
 }
 
-[data-theme='light'] .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
-  border-color: #e2e8f0 !important;
+[data-theme='light'] .divide-slate-800\/60> :not([hidden])~ :not([hidden]) {
+  border-color: #d8e8d5 !important;
 }
 
 [data-theme='light'] table td,
 [data-theme='light'] table th {
-  color: #334155;
+  color: #2d3a2e;
 }
 
 [data-theme='light'] table td.font-bold,
 [data-theme='light'] table td .font-bold {
-  color: #0f172a;
+  color: #1e2e1f;
 }
 
 /* ---- Modals ---- */
 [data-theme='light'] .bg-slate-950\/70 {
-  background-color: rgba(15, 23, 42, 0.35) !important;
-  backdrop-filter: blur(4px);
+  background-color: rgba(30, 46, 31, 0.30) !important;
+  backdrop-filter: blur(6px);
 }
 
 /* ---- Sidebar ---- */
-[data-theme='light'] .bg-gradient-to-r.from-blue-600\/90.to-cyan-600\/90 {
-  box-shadow: 0 4px 12px rgba(14, 116, 144, 0.2);
+[data-theme='light'] aside .glass-panel {
+  background: rgba(254, 250, 243, 0.97) !important;
+  border-color: rgba(184, 207, 179, 0.55) !important;
+}
+
+/* Active sidebar item — Olive/Sage gradient */
+[data-theme='light'] nav button.bg-gradient-to-r {
+  background: linear-gradient(135deg, #84A282, #B8CFB3) !important;
+  color: #ffffff !important;
+  border-color: rgba(132, 162, 130, 0.50) !important;
+  box-shadow: 0 4px 14px rgba(132, 162, 130, 0.25) !important;
 }
 
 /* ---- Notification dropdown ---- */
 [data-theme='light'] .bg-slate-900\/80 {
-  background-color: #f1f5f9 !important;
+  background-color: #f5f0e8 !important;
 }
 
 /* ---- Progress bars & badges ---- */
 [data-theme='light'] .bg-slate-950.h-2,
 [data-theme='light'] .bg-slate-800.h-1\.5 {
-  background-color: #e2e8f0 !important;
+  background-color: #dde9da !important;
 }
 
 /* ---- Shadow overrides ---- */
 [data-theme='light'] .shadow-cyan-500\/10,
 [data-theme='light'] .shadow-cyan-500\/20,
 [data-theme='light'] .shadow-cyan-500\/25 {
-  --tw-shadow-color: rgba(14, 116, 144, 0.1);
+  --tw-shadow-color: rgba(132, 162, 130, 0.12);
 }
 
 [data-theme='light'] .shadow-blue-500\/25 {
-  --tw-shadow-color: rgba(37, 99, 235, 0.1);
+  --tw-shadow-color: rgba(184, 207, 179, 0.15);
 }
 
-/* ---- Glow effects (tone down in light mode) ---- */
+/* ---- Glow effects — Olive Green in light mode ---- */
 [data-theme='light'] .pulse-active {
   animation: pulse-glow-light 2s infinite ease-in-out;
 }
 
 @keyframes pulse-glow-light {
   0%, 100% {
-    box-shadow: 0 0 8px rgba(14, 116, 144, 0.15);
+    box-shadow: 0 0 8px rgba(132, 162, 130, 0.20);
   }
   50% {
-    box-shadow: 0 0 18px rgba(14, 116, 144, 0.3);
+    box-shadow: 0 0 20px rgba(132, 162, 130, 0.40);
   }
 }
 
 /* ---- Voice control mic area ---- */
 [data-theme='light'] .border-cyan-500\/30 {
-  border-color: rgba(14, 116, 144, 0.2) !important;
+  border-color: rgba(132, 162, 130, 0.30) !important;
 }
 
 /* ---- Chat bubbles ---- */
 [data-theme='light'] .bg-slate-950\/90 {
-  background-color: #f1f5f9 !important;
+  background-color: #f0ece2 !important;
 }
 
 /* ---- Camera feed overlay ---- */
@@ -356,69 +563,151 @@ body {
   opacity: 0.3;
 }
 
-/* ---- Toggle switch in light mode ---- */
+/* ---- Toggle switch in light mode — Olive Green ---- */
 [data-theme='light'] .slider {
-  background-color: #cbd5e1;
-  border-color: #94a3b8;
+  background-color: #c8dbc5;
+  border-color: #b0c8ad;
 }
 
-[data-theme='light'] input:checked + .slider {
-  background-color: #0891b2;
-  box-shadow: 0 0 10px rgba(14, 116, 144, 0.35);
+[data-theme='light'] input:checked+.slider {
+  background-color: #84A282;
+  box-shadow: 0 0 10px rgba(132, 162, 130, 0.45);
 }
 
-[data-theme='light'] input:checked + .slider:before {
+[data-theme='light'] input:checked+.slider:before {
   background-color: #ffffff;
 }
 
-/* ---- Range slider accent ---- */
+/* ---- Range slider accent — Olive Green ---- */
 [data-theme='light'] input[type="range"] {
-  accent-color: #0891b2 !important;
+  accent-color: #84A282 !important;
 }
 
 [data-theme='light'] input[type="range"]::-webkit-slider-runnable-track {
-  background: #e2e8f0 !important;
+  background: #d8e8d5 !important;
 }
 
 /* ---- Scrollbar in light mode ---- */
 [data-theme='light'] ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: #f0ece2;
 }
 
 [data-theme='light'] ::-webkit-scrollbar-thumb {
-  background: rgba(14, 116, 144, 0.3);
+  background: rgba(132, 162, 130, 0.40);
 }
 
 /* ---- Navbar weather/clock widget ---- */
 [data-theme='light'] .bg-slate-900\/60 {
-  background-color: #f1f5f9 !important;
+  background-color: #f0ece2 !important;
 }
 
 /* ---- Animate bounce on weather icon — no change needed ---- */
 
 /* ---- Logo image border ---- */
 [data-theme='light'] .border-cyan-400\/50 {
-  border-color: rgba(14, 116, 144, 0.3) !important;
+  border-color: rgba(132, 162, 130, 0.45) !important;
 }
 
 /* ---- Security alarm button active state ---- */
 [data-theme='light'] .bg-rose-600 {
-  background-color: #e11d48 !important;
+  background-color: #c0687b !important;
   color: #ffffff !important;
 }
 
-/* ---- Active device card glow (softer in light) ---- */
+/* ---- Active device card glow (sage green in light) ---- */
 [data-theme='light'] .shadow-lg.shadow-cyan-500\/10 {
-  box-shadow: 0 4px 16px rgba(14, 116, 144, 0.08) !important;
+  box-shadow: 0 4px 16px rgba(132, 162, 130, 0.12) !important;
 }
 
 /* ---- User avatar in navbar ---- */
 [data-theme='light'] .bg-gradient-to-tr.from-cyan-400.to-blue-600 {
-  box-shadow: 0 2px 8px rgba(14, 116, 144, 0.2);
+  background: linear-gradient(135deg, #B8CFB3, #84A282) !important;
+  box-shadow: 0 2px 8px rgba(132, 162, 130, 0.25);
 }
 
 [data-theme='light'] .bg-slate-950.rounded-\[10px\] {
-  background-color: #f1f5f9 !important;
+  background-color: #f0ece2 !important;
+}
+
+/* ---- Sign-in CTA buttons — Olive-to-Sage gradient ---- */
+[data-theme='light'] .bg-gradient-to-r.from-cyan-500.to-blue-600,
+[data-theme='light'] .bg-gradient-to-r.from-cyan-400.via-cyan-500.to-blue-600,
+[data-theme='light'] .bg-gradient-to-r.from-cyan-400.to-blue-600,
+[data-theme='light'] .bg-gradient-to-r.from-cyan-300.to-blue-500 {
+  background: linear-gradient(135deg, #84A282, #B8CFB3) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 16px rgba(132, 162, 130, 0.30) !important;
+}
+
+/* ---- System Mesh & chart progress bar ---- */
+[data-theme='light'] .bg-gradient-to-r.from-cyan-400.to-emerald-400 {
+  background: linear-gradient(90deg, #84A282, #B8CFB3) !important;
+}
+
+/* ---- Device card active border ---- */
+[data-theme='light'] .border-cyan-500\/50 {
+  border-color: rgba(132, 162, 130, 0.55) !important;
+}
+
+/* ---- "ON" button in room device list ---- */
+[data-theme='light'] button.bg-cyan-500.text-slate-950 {
+  background-color: #84A282 !important;
+  color: #ffffff !important;
+}
+
+/* ---- Filter pill active ---- */
+[data-theme='light'] button.bg-cyan-500.font-bold.text-slate-950 {
+  background-color: #84A282 !important;
+  color: #ffffff !important;
+}
+
+/* ---- Notification badge ---- */
+[data-theme='light'] span.bg-cyan-400.text-slate-950 {
+  background-color: #84A282 !important;
+  color: #ffffff !important;
+}
+
+/* ---- Security badge secure state ---- */
+[data-theme='light'] .bg-emerald-500\/10.border-emerald-500\/40 {
+  background-color: rgba(184, 207, 179, 0.28) !important;
+  border-color: rgba(132, 162, 130, 0.45) !important;
+}
+
+/* ---- Soft pink for rose/alert soft states ---- */
+[data-theme='light'] .text-rose-400 {
+  color: #c0687b !important;
+}
+
+[data-theme='light'] .text-rose-300 {
+  color: #a8556a !important;
+}
+
+[data-theme='light'] .bg-rose-500\/20.border-rose-500\/60 {
+  background-color: rgba(246, 226, 233, 0.60) !important;
+  border-color: rgba(192, 104, 123, 0.50) !important;
+}
+
+/* ---- Sidebar logo banner ---- */
+[data-theme='light'] .bg-slate-950\/90.border-cyan-500\/40 {
+  background-color: rgba(240, 236, 226, 0.95) !important;
+  border-color: rgba(184, 207, 179, 0.55) !important;
+}
+
+/* ---- WelcomeNote dark right card ---- */
+[data-theme='light'] .bg-slate-950\/80 {
+  background-color: rgba(240, 236, 226, 0.95) !important;
+}
+
+/* ---- Camera feed container ---- */
+[data-theme='light'] .bg-slate-950.border-cyan-500\/30.overflow-hidden {
+  background-color: #e8e2d5 !important;
+  border-color: rgba(132, 162, 130, 0.35) !important;
+}
+
+/* ---- Camera selection tab active ---- */
+[data-theme='light'] .bg-cyan-500\/20.border-cyan-500\/60 {
+  background-color: rgba(184, 207, 179, 0.30) !important;
+  border-color: rgba(132, 162, 130, 0.55) !important;
 }
 
 /* ====================================================================
@@ -448,7 +737,10 @@ body {
   content: " ";
   display: block;
   position: absolute;
-  top: 0; left: 0; bottom: 0; right: 0;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
   background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
   z-index: 2;
   background-size: 100% 4px, 8px 100%;
@@ -457,9 +749,12 @@ body {
 
 /* Animations */
 @keyframes pulse-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
   }
+
   50% {
     box-shadow: 0 0 28px rgba(6, 182, 212, 0.85);
   }
@@ -470,8 +765,13 @@ body {
 }
 
 @keyframes spin-slow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .spin-slow {
@@ -510,7 +810,10 @@ body {
 .slider {
   position: absolute;
   cursor: pointer;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background-color: rgba(148, 163, 184, 0.5);
   transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 34px;
@@ -530,12 +833,12 @@ body {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
-input:checked + .slider {
+input:checked+.slider {
   background-color: var(--accent-cyan);
   box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
 }
 
-input:checked + .slider:before {
+input:checked+.slider:before {
   transform: translateX(22px);
   background-color: #0f172a;
 }
@@ -543,7 +846,8 @@ input:checked + .slider:before {
 /* ====================================================================
    MOBILE & TABLET RESPONSIVE SAFEGUARDS
    ==================================================================== */
-html, body {
+html,
+body {
   max-width: 100vw;
   overflow-x: hidden;
 }
@@ -557,6 +861,7 @@ html, body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -568,9 +873,10 @@ html, body {
     letter-spacing: 0.04em;
   }
 
-  button, input, select, textarea {
+  button,
+  input,
+  select,
+  textarea {
     touch-action: manipulation;
   }
 }
-
-

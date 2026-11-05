@@ -27,7 +27,7 @@ async function seedDatabase() {
     // Seed Users
     const passwordHash = await bcrypt.hash('admin123', 10);
     await User.create([
-      { name: 'Alexus Admin', email: 'admin@alexus.io', passwordHash, role: 'admin' }
+      { name: 'Nexus Admin', email: 'admin@nexus.io', passwordHash, role: 'admin' }
     ]);
 
     // Seed Rooms & Devices from memoryStore

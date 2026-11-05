@@ -1,142 +1,145 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { 
-  Lightbulb, Fan, Wind, Zap, Droplets, DoorClosed, Tv, Cpu, SlidersHorizontal, Search
-} from 'lucide-react';
+import { Cpu, Search, Lightbulb, Fan, Wind, Tv, DoorClosed, ShieldCheck, Zap, Power, SlidersHorizontal } from 'lucide-react';
+import { P, panel, subPanel, accentStyle, headerStyle, mutedStyle, badge } from '../../utils/palette';
+
+const CATEGORIES = ['All', 'Lighting', 'Climate', 'Appliance', 'Utility', 'Security', 'Entertainment'];
+
+const getDeviceIcon = (device) => {
+  if (device.name.includes('Fan')) return Fan;
+  if (device.name.includes('AC') || device.name.includes('Air')) return Wind;
+  if (device.name.includes('TV')) return Tv;
+  if (device.name.includes('Door') || device.name.includes('Garage')) return DoorClosed;
+  if (device.name.includes('Lock') || device.category === 'Security') return ShieldCheck;
+  return Lightbulb;
+};
 
 export const DeviceGrid = () => {
-  const { devices, toggleDevice, updateDevice } = useApp();
-  const [filterCategory, setFilterCategory] = useState('ALL');
-  const [searchQuery, setSearchQuery] = useState('');
+  const { devices, toggleDevice, updateDevice, theme } = useApp();
+  const [search, setSearch] = useState('');
+  const [activeCategory, setActiveCategory] = useState('All');
+  const isLight = theme === 'light';
 
-  const getDeviceIcon = (category, name) => {
-    if (name.includes('Fan')) return <Fan className="w-5 h-5" />;
-    if (name.includes('Air Conditioner') || name.includes('AC')) return <Wind className="w-5 h-5" />;
-    if (name.includes('Plug')) return <Zap className="w-5 h-5" />;
-    if (name.includes('Water') || name.includes('Pump')) return <Droplets className="w-5 h-5" />;
-    if (name.includes('Garage')) return <DoorClosed className="w-5 h-5" />;
-    if (name.includes('TV')) return <Tv className="w-5 h-5" />;
-    return <Lightbulb className="w-5 h-5" />;
-  };
-
-  const categories = ['ALL', 'Lighting', 'Climate', 'Appliance', 'Utility', 'Security', 'Entertainment'];
-
-  const filteredDevices = devices.filter(d => {
-    const matchesCategory = filterCategory === 'ALL' || d.category === filterCategory;
-    const matchesSearch = d.name.toLowerCase().includes(searchQuery.toLowerCase()) || d.room.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
+  const filtered = devices.filter(d => {
+    if (search && !d.name.toLowerCase().includes(search.toLowerCase()) && !d.room.toLowerCase().includes(search.toLowerCase())) return false;
+    if (activeCategory !== 'All' && d.category !== activeCategory) return false;
+    return true;
   });
+
+  const activeCount = filtered.filter(d => d.state).length;
 
   return (
     <div className="space-y-6">
-      {/* Header & Filter Controls */}
-      <div className="glass-panel p-6 border border-blue-500/30 flex flex-wrap items-center justify-between gap-4">
+      {/* Header */}
+      <div className="p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4" style={panel(isLight)}>
         <div>
-          <h2 className="hud-title text-xl font-bold text-cyan-400 flex items-center gap-3">
-            <Cpu className="w-6 h-6 text-cyan-400" />
-            Smart Devices Inventory ({devices.length})
+          <h2 className="text-xl font-bold flex items-center gap-3" style={headerStyle(isLight)}>
+            <Cpu className="w-6 h-6" style={accentStyle(isLight)} />
+            Smart Device Management
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
-            Remote appliance state manager with bi-directional socket telemetry.
+          <p className="text-xs mt-1" style={mutedStyle(isLight)}>
+            {filtered.length} devices found • {activeCount} active • Real-time Socket.IO sync
           </p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
-          {/* Search bar */}
-          <div className="relative flex-1 sm:flex-initial">
-            <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-400" />
-            <input
-              type="text"
-              placeholder="Search devices or rooms..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full sm:w-60 pl-9 pr-4 py-1.5 rounded-xl bg-slate-900/60 border border-slate-700/60 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
-            />
-          </div>
-
-          {/* Category Pills */}
-          <div className="flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-slate-800 max-w-full overflow-x-auto whitespace-nowrap">
-            {categories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setFilterCategory(cat)}
-                className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all flex-shrink-0 ${
-                  filterCategory === cat
-                    ? 'bg-cyan-500 text-slate-950 font-bold'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+        <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl" style={{
+          background: isLight ? '#fdf8f0' : '#0f172a',
+          border: isLight ? '1px solid #c8dbc5' : '1px solid #334155',
+        }}>
+          <Search className="w-4 h-4" style={mutedStyle(isLight)} />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search devices or rooms..."
+            className="bg-transparent text-xs font-medium w-40 focus:outline-none"
+            style={{ color: isLight ? P.textPrimary : '#e2e8f0' }}
+          />
         </div>
       </div>
 
-      {/* Grid of Devices */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-        {filteredDevices.map(device => {
+      {/* Category Filter Pills */}
+      <div className="flex flex-wrap gap-2">
+        {CATEGORIES.map(cat => (
+          <button
+            key={cat}
+            onClick={() => setActiveCategory(cat)}
+            className="px-4 py-2 rounded-xl text-xs font-bold transition-all"
+            style={activeCategory === cat ? {
+              background: isLight ? P.olive : '#06b6d4',
+              color: '#ffffff',
+              boxShadow: isLight ? '0 3px 10px rgba(132,162,130,0.25)' : '0 3px 10px rgba(6,182,212,0.25)',
+            } : {
+              background: isLight ? 'rgba(184,207,179,0.15)' : 'rgba(30,41,59,0.60)',
+              color: isLight ? P.textSecondary : '#94a3b8',
+              border: isLight ? '1px solid rgba(132,162,130,0.25)' : '1px solid rgba(71,85,105,0.40)',
+            }}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+
+      {/* Device Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        {filtered.map(device => {
+          const Icon = getDeviceIcon(device);
           return (
             <div
               key={device._id}
-              className={`glass-panel p-5 border transition-all duration-300 relative ${
-                device.state
-                  ? 'border-cyan-500/50 shadow-xl shadow-cyan-500/10'
-                  : 'border-slate-800 opacity-80 hover:opacity-100'
-              }`}
+              className="p-5 rounded-2xl border transition-all duration-300 space-y-4"
+              style={{
+                background: device.state
+                  ? (isLight ? 'rgba(184,207,179,0.18)' : 'rgba(6,182,212,0.08)')
+                  : (isLight ? 'rgba(255,255,255,0.80)' : 'rgba(15,23,42,0.85)'),
+                border: device.state
+                  ? (isLight ? '1px solid rgba(132,162,130,0.55)' : '1px solid rgba(6,182,212,0.40)')
+                  : (isLight ? '1px solid rgba(184,207,179,0.35)' : '1px solid rgba(71,85,105,0.40)'),
+                boxShadow: device.state
+                  ? (isLight ? '0 4px 16px rgba(132,162,130,0.15)' : '0 4px 16px rgba(6,182,212,0.12)')
+                  : '0 2px 8px rgba(45,58,46,0.04)',
+              }}
             >
-              {/* Card Top Row */}
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-3">
-                  <div className={`p-3 rounded-2xl border transition-all ${
-                    device.state
-                      ? 'bg-cyan-500/20 border-cyan-500/40 text-cyan-300 pulse-active'
-                      : 'bg-slate-800/80 border-slate-700 text-slate-500'
-                  }`}>
-                    {getDeviceIcon(device.category, device.name)}
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-100">{device.name}</h3>
-                    <div className="flex items-center gap-2 mt-0.5">
-                      <span className="text-[10px] text-slate-400">{device.room}</span>
-                      <span className="text-[9px] font-bold px-1.5 py-0.2 rounded bg-slate-800 text-slate-300 border border-slate-700">
-                        {device.category}
-                      </span>
-                    </div>
-                  </div>
+              {/* Top: Icon + Toggle */}
+              <div className="flex items-center justify-between">
+                <div className="p-3 rounded-2xl border transition-all" style={{
+                  background: device.state
+                    ? (isLight ? 'rgba(132,162,130,0.22)' : 'rgba(6,182,212,0.15)')
+                    : (isLight ? 'rgba(184,207,179,0.12)' : 'rgba(30,41,59,0.60)'),
+                  border: device.state
+                    ? (isLight ? '1px solid rgba(132,162,130,0.45)' : '1px solid rgba(6,182,212,0.35)')
+                    : (isLight ? '1px solid rgba(184,207,179,0.30)' : '1px solid rgba(71,85,105,0.40)'),
+                  color: device.state ? (isLight ? P.olive : '#22d3ee') : (isLight ? P.textMuted : '#64748b'),
+                }}>
+                  <Icon className="w-6 h-6" />
                 </div>
-
-                {/* ON / OFF Switch */}
                 <label className="switch">
-                  <input
-                    type="checkbox"
-                    checked={device.state}
-                    onChange={() => toggleDevice(device._id)}
-                  />
-                  <span className="slider"></span>
+                  <input type="checkbox" checked={device.state} onChange={() => toggleDevice(device._id)} />
+                  <span className="slider" />
                 </label>
               </div>
 
-              {/* Status and Power Stats */}
-              <div className="grid grid-cols-2 gap-2 p-3 rounded-xl bg-slate-900/60 border border-slate-800 text-xs mb-4">
-                <div>
-                  <div className="text-[10px] text-slate-400">Power Draw</div>
-                  <div className="font-bold text-amber-300">{device.state ? `${device.powerWatts} W` : '0 W (Standby)'}</div>
-                </div>
-                <div>
-                  <div className="text-[10px] text-slate-400">Status</div>
-                  <div className={`font-bold ${device.state ? 'text-emerald-400' : 'text-slate-500'}`}>
-                    {device.state ? 'ACTIVE' : 'OFFLINE'}
-                  </div>
-                </div>
+              {/* Name & Room */}
+              <div>
+                <h3 className="text-sm font-extrabold" style={headerStyle(isLight)}>{device.name}</h3>
+                <p className="text-xs mt-0.5 font-medium" style={mutedStyle(isLight)}>{device.room}</p>
               </div>
 
-              {/* Dynamic Interactive Sliders (Light Brightness, AC Temp, TV Volume, Fan Speed) */}
-              {device.state && device.category === 'Lighting' && (
-                <div className="space-y-1 text-xs">
-                  <div className="flex items-center justify-between text-slate-400 text-[10px]">
-                    <span>Brightness Level</span>
-                    <span className="font-bold text-cyan-400">{device.brightness || 80}%</span>
+              {/* Status Badges */}
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-lg" style={badge(device.state ? 'success' : 'danger', isLight)}>
+                  {device.state ? '● Active' : '○ Standby'}
+                </span>
+                <span className="text-[11px] font-bold" style={{ color: isLight ? P.amber : '#fbbf24' }}>
+                  <Zap className="w-3 h-3 inline mr-0.5" />{device.powerWatts}W
+                </span>
+              </div>
+
+              {/* Brightness Slider for Lighting */}
+              {device.category === 'Lighting' && device.state && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] font-bold" style={mutedStyle(isLight)}>
+                    <span className="flex items-center gap-1"><SlidersHorizontal className="w-3 h-3" />Brightness</span>
+                    <span>{device.brightness || 80}%</span>
                   </div>
                   <input
                     type="range"
@@ -144,56 +147,43 @@ export const DeviceGrid = () => {
                     max="100"
                     value={device.brightness || 80}
                     onChange={(e) => updateDevice(device._id, { brightness: parseInt(e.target.value) })}
-                    className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                    className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+                    style={{ accentColor: isLight ? P.olive : '#06b6d4' }}
                   />
                 </div>
               )}
 
-              {device.state && device.category === 'Climate' && device.name.includes('Air Conditioner') && (
-                <div className="space-y-1 text-xs">
-                  <div className="flex items-center justify-between text-slate-400 text-[10px]">
-                    <span>Target Temperature</span>
-                    <span className="font-bold text-cyan-400">{device.temperature || 22}°C</span>
-                  </div>
-                  <input
-                    type="range"
-                    min="16"
-                    max="30"
-                    value={device.temperature || 22}
-                    onChange={(e) => updateDevice(device._id, { temperature: parseInt(e.target.value) })}
-                    className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
-                  />
-                </div>
-              )}
-
-              {device.state && device.name.includes('Fan') && (
-                <div className="space-y-1 text-xs">
-                  <div className="flex items-center justify-between text-slate-400 text-[10px]">
-                    <span>Speed Setting</span>
-                    <span className="font-bold text-cyan-400">Level {device.speed || 3}</span>
+              {/* Fan Speed for fans */}
+              {device.name.includes('Fan') && device.state && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[10px] font-bold" style={mutedStyle(isLight)}>
+                    <span className="flex items-center gap-1"><Wind className="w-3 h-3" />Fan Speed</span>
+                    <span>{device.fanSpeed || 3}/5</span>
                   </div>
                   <input
                     type="range"
                     min="1"
                     max="5"
-                    value={device.speed || 3}
-                    onChange={(e) => updateDevice(device._id, { speed: parseInt(e.target.value) })}
-                    className="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                    value={device.fanSpeed || 3}
+                    onChange={(e) => updateDevice(device._id, { fanSpeed: parseInt(e.target.value) })}
+                    className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
+                    style={{ accentColor: isLight ? P.olive : '#06b6d4' }}
                   />
                 </div>
               )}
-
-              {/* Card Footer */}
-              <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[10px] text-slate-500">
-                <span>Updated: {new Date(device.lastUpdated).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
-                <span className="hover:text-cyan-400 cursor-pointer" onClick={() => toggleDevice(device._id)}>
-                  Quick Action ⚡
-                </span>
-              </div>
             </div>
           );
         })}
       </div>
+
+      {/* Empty State */}
+      {filtered.length === 0 && (
+        <div className="p-12 rounded-2xl text-center" style={subPanel(isLight)}>
+          <Cpu className="w-12 h-12 mx-auto mb-3" style={mutedStyle(isLight)} />
+          <p className="text-sm font-bold" style={headerStyle(isLight)}>No Devices Found</p>
+          <p className="text-xs mt-1" style={mutedStyle(isLight)}>Try adjusting the search or category filter.</p>
+        </div>
+      )}
     </div>
   );
 };

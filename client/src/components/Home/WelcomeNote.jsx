@@ -22,7 +22,7 @@ export const WelcomeNote = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1.5 text-[11px] font-black tracking-widest text-cyan-300 hud-title px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 shadow-sm">
               <Sparkles className="w-3.5 h-3.5 text-cyan-300 animate-spin-slow" />
-              WELCOME TO ALEXUS SMART HOME
+              WELCOME TO NEXUS SMART HOME
             </span>
             <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-400 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30">
               <MapPin className="w-3.5 h-3.5 text-rose-400" />

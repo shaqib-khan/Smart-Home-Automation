@@ -88,7 +88,7 @@ export const AuthModal = () => {
         </button>
 
         <div className="text-center mb-6 flex flex-col items-center">
-          <img src="/alexus-logo.jpg" alt="Alexus Logo" className="w-16 h-16 rounded-2xl border-2 border-cyan-400/50 shadow-xl mb-3 object-cover" />
+          <img src="/alexus-logo.jpg" alt="Nexus Logo" className="w-16 h-16 rounded-2xl border-2 border-cyan-400/50 shadow-xl mb-3 object-cover" />
           <h2 className="hud-title text-xl font-bold cyan-gradient-text">
             {authMode === 'login' && 'System Access Login'}
             {authMode === 'register' && 'Create User Account'}

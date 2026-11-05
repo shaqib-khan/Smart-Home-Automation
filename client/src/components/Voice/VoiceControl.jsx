@@ -11,9 +11,9 @@ export const VoiceControl = () => {
   const [isListening, setIsListening] = useState(false);
   const [voiceText, setVoiceText] = useState('');
   const [chatInput, setChatInput] = useState('');
-  const [aiResponse, setAiResponse] = useState('ALEXUS AI Voice Assistant online. Speak or type any command to control your virtual smart home.');
+  const [aiResponse, setAiResponse] = useState('NEXUS AI Voice Assistant online. Speak or type any command to control your virtual smart home.');
   const [chatHistory, setChatHistory] = useState([
-    { sender: 'ai', text: 'Hello! I am ALEXUS, your virtual home AI assistant. You can give me voice or text commands to control your lights, ceiling fan, TV, AC, and home security just like in real life!' }
+    { sender: 'ai', text: 'Hello! I am NEXUS, your virtual home AI assistant. You can give me voice or text commands to control your lights, ceiling fan, TV, AC, and home security just like in real life!' }
   ]);
   const [lastExecutedCmd, setLastExecutedCmd] = useState('');
 
@@ -159,7 +159,7 @@ export const VoiceControl = () => {
     }
     // Fallback Natural Assistant Response
     else {
-      matchedResponse = `ALEXUS AI Assistant processed command: "${rawCmd}". Virtual home telemetry updated.`;
+      matchedResponse = `NEXUS AI Assistant processed command: "${rawCmd}". Virtual home telemetry updated.`;
     }
 
     // Play synthesized sound effect
@@ -224,7 +224,7 @@ export const VoiceControl = () => {
         <div>
           <h2 className="hud-title text-xl font-extrabold text-cyan-400 flex items-center gap-3">
             <Bot className="w-6 h-6 text-cyan-400" />
-            ALEXUS AI Voice Assistant & Virtual Home HUD
+            NEXUS AI Voice Assistant & Virtual Home HUD
           </h2>
           <p className="text-xs text-slate-300 mt-1 font-medium">
             Natural voice chat AI integrated directly with 3D Virtual Home appliances & audio feedback chimes.
@@ -237,7 +237,7 @@ export const VoiceControl = () => {
         {/* Left Column: Mic Visualizer & Presets */}
         <div className="lg:col-span-1 glass-panel p-6 border border-slate-800 flex flex-col items-center justify-between space-y-6 text-center">
           <div className="hud-title text-xs font-black text-cyan-400 tracking-wider">
-            {isListening ? 'VOICE RECOGNITION ACTIVE' : 'ALEXUS AI VOICE ENGINE'}
+            {isListening ? 'VOICE RECOGNITION ACTIVE' : 'NEXUS AI VOICE ENGINE'}
           </div>
 
           <div className="relative">
@@ -303,7 +303,7 @@ export const VoiceControl = () => {
         <div className="lg:col-span-2 glass-panel p-6 border border-slate-800 flex flex-col justify-between h-[540px]">
           <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
             <div className="hud-title text-xs font-black text-cyan-400 flex items-center gap-2">
-              <Bot className="w-4 h-4 text-cyan-400" /> ALEXUS AI Voice Assistant Chat Trajectory
+              <Bot className="w-4 h-4 text-cyan-400" /> NEXUS AI Voice Assistant Chat Trajectory
             </div>
             <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/40">
               Virtual Home Sync Active

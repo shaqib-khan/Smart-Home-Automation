@@ -23,8 +23,8 @@ class MemoryStore {
     this.users = [
       {
         _id: 'usr_admin_1',
-        name: 'Alexus Admin',
-        email: 'admin@alexus.io',
+        name: 'Nexus Admin',
+        email: 'admin@nexus.io',
         passwordHash: '$2a$10$eE0mQ.W95o/jS0QxVqA3e.u6.K.V84mY9g5W3K11y4v0.w7x.5a8i', // password: admin123
         role: 'admin',
         createdAt: new Date().toISOString()
@@ -42,9 +42,9 @@ class MemoryStore {
     this.devices = [
       { _id: 'dev_1', name: 'Living Room Light', room: 'Living Room', category: 'Lighting', state: true, powerWatts: 15, brightness: 80, color: '#ffea9f', lastUpdated: new Date().toISOString(), icon: 'Lightbulb' },
       { _id: 'dev_2', name: 'Bedroom Light', room: 'Bedroom', category: 'Lighting', state: false, powerWatts: 12, brightness: 50, color: '#ffffff', lastUpdated: new Date().toISOString(), icon: 'Lightbulb' },
-      { _id: 'dev_3', name: 'Kitchen Light', room: 'Kitchen', category: 'Lighting', state: true, powerWatts: 18, brightness: 100, color: '#ffffff', lastUpdated: new Date().toISOString(), icon: 'Lightbulb' },
-      { _id: 'dev_4', name: 'Ceiling Fan', room: 'Living Room', category: 'Climate', state: true, powerWatts: 45, speed: 3, lastUpdated: new Date().toISOString(), icon: 'Fan' },
-      { _id: 'dev_5', name: 'Air Conditioner', room: 'Bedroom', category: 'Climate', state: true, powerWatts: 1200, temperature: 22, mode: 'Cool', lastUpdated: new Date().toISOString(), icon: 'Wind' },
+      { _id: 'dev_3', name: 'Kitchen Light', room: 'Kitchen', category: 'Lighting', state: false, powerWatts: 18, brightness: 100, color: '#ffffff', lastUpdated: new Date().toISOString(), icon: 'Lightbulb' },
+      { _id: 'dev_4', name: 'Ceiling Fan', room: 'Living Room', category: 'Climate', state: false, powerWatts: 45, speed: 3, lastUpdated: new Date().toISOString(), icon: 'Fan' },
+      { _id: 'dev_5', name: 'Air Conditioner', room: 'Bedroom', category: 'Climate', state: false, powerWatts: 1200, temperature: 22, mode: 'Cool', lastUpdated: new Date().toISOString(), icon: 'Wind' },
       { _id: 'dev_6', name: 'Smart Plug', room: 'Living Room', category: 'Appliance', state: true, powerWatts: 60, schedule: 'Active', lastUpdated: new Date().toISOString(), icon: 'Zap' },
       { _id: 'dev_7', name: 'Water Pump', room: 'Bathroom', category: 'Utility', state: false, powerWatts: 750, flowRate: '0 L/min', lastUpdated: new Date().toISOString(), icon: 'Droplets' },
       { _id: 'dev_8', name: 'Garage Door', room: 'Garage', category: 'Security', state: false, openPercentage: 0, status: 'Closed', lastUpdated: new Date().toISOString(), icon: 'DoorClosed' },

@@ -1,123 +1,128 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { Home, Thermometer, Droplets, Lightbulb, Film, Moon, LogOut as LeaveIcon, Sparkles } from 'lucide-react';
+import { Home, Thermometer, Droplets, Lightbulb, Fan, Wind, Tv, ShieldCheck, DoorClosed, Cpu } from 'lucide-react';
+import { P, panel, subPanel, headerStyle, mutedStyle, accentStyle, badge } from '../../utils/palette';
+
+const getDeviceIcon = (d) => {
+  if (d.name.includes('Fan')) return Fan;
+  if (d.name.includes('AC') || d.name.includes('Air')) return Wind;
+  if (d.name.includes('TV')) return Tv;
+  if (d.name.includes('Lock') || d.category === 'Security') return ShieldCheck;
+  if (d.name.includes('Door') || d.name.includes('Garage')) return DoorClosed;
+  return Lightbulb;
+};
 
 export const RoomManagement = () => {
-  const { rooms, devices, toggleDevice, addToast } = useApp();
-
-  const handleApplyScene = (sceneName) => {
-    if (sceneName === 'Movie Night') {
-      devices.forEach(d => {
-        if (d.name.includes('Living Room Light')) toggleDevice(d._id);
-        if (d.name.includes('Smart TV') && !d.state) toggleDevice(d._id);
-      });
-      addToast('Applied Scene: Movie Night 🎬', 'success');
-    } else if (sceneName === 'Sleep Mode') {
-      devices.forEach(d => {
-        if (d.category === 'Lighting' && d.state) toggleDevice(d._id);
-        if (d.name.includes('Air Conditioner') && !d.state) toggleDevice(d._id);
-      });
-      addToast('Applied Scene: Sleep Mode 🌙', 'success');
-    } else if (sceneName === 'Leaving Home') {
-      devices.forEach(d => {
-        if (d.state && !d.name.includes('Plug')) toggleDevice(d._id);
-      });
-      addToast('Applied Scene: Leaving Home 🔒', 'info');
-    }
-  };
+  const { rooms, devices, toggleDevice, theme } = useApp();
+  const isLight = theme === 'light';
 
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="glass-panel p-6 border border-blue-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4" style={panel(isLight)}>
         <div>
-          <h2 className="hud-title text-xl font-bold text-cyan-400 flex items-center gap-3">
-            <Home className="w-6 h-6 text-cyan-400" />
-            Room Environmental Management
+          <h2 className="text-xl font-bold flex items-center gap-3" style={headerStyle(isLight)}>
+            <Home className="w-6 h-6" style={accentStyle(isLight)} />
+            Room Management & Environmental Monitoring
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
-            Monitor micro-climates, humidity levels, and trigger instant room scenes.
+          <p className="text-xs mt-1" style={mutedStyle(isLight)}>
+            {rooms.length} registered rooms • Climate telemetry and device routing
           </p>
-        </div>
-
-        {/* Scene Presets Bar */}
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            onClick={() => handleApplyScene('Movie Night')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-500/20 border border-purple-500/40 text-purple-300 text-xs font-bold hover:bg-purple-500/30 transition-all"
-          >
-            <Film className="w-3.5 h-3.5" /> Movie Night
-          </button>
-          <button
-            onClick={() => handleApplyScene('Sleep Mode')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/20 border border-blue-500/40 text-blue-300 text-xs font-bold hover:bg-blue-500/30 transition-all"
-          >
-            <Moon className="w-3.5 h-3.5" /> Sleep Mode
-          </button>
-          <button
-            onClick={() => handleApplyScene('Leaving Home')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-bold hover:bg-amber-500/30 transition-all"
-          >
-            <LeaveIcon className="w-3.5 h-3.5" /> Leaving Home
-          </button>
         </div>
       </div>
 
-      {/* Room Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        {rooms.map(room => {
-          const roomDevs = devices.filter(d => d.room === room.name);
-          const activeDevs = roomDevs.filter(d => d.state);
+      {/* Room Cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {rooms.map((room) => {
+          const roomDevices = devices.filter(d => d.room === room.name);
+          const activeDevices = roomDevices.filter(d => d.state);
 
           return (
-            <div key={room._id || room.name} className="glass-panel p-6 border border-slate-800 space-y-4">
-              {/* Room Title & Status */}
+            <div key={room._id || room.name} className="p-6 rounded-2xl space-y-5" style={panel(isLight)}>
+              {/* Room Header */}
               <div className="flex items-center justify-between">
-                <h3 className="text-base font-bold text-slate-100">{room.name}</h3>
-                <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-                  {room.status || 'Optimal'}
+                <div>
+                  <h3 className="text-lg font-extrabold" style={headerStyle(isLight)}>{room.name}</h3>
+                  <p className="text-xs font-medium mt-0.5" style={mutedStyle(isLight)}>
+                    {roomDevices.length} devices • {activeDevices.length} active
+                  </p>
+                </div>
+                <span className="text-[10px] font-bold uppercase px-2.5 py-1 rounded-lg" style={badge(activeDevices.length > 0 ? 'success' : 'info', isLight)}>
+                  {activeDevices.length > 0 ? `${activeDevices.length} ON` : 'All Off'}
                 </span>
               </div>
 
-              {/* Climate Telemetry */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <div className="text-[10px] text-slate-400 flex items-center gap-1">
-                    <Thermometer className="w-3.5 h-3.5 text-amber-400" /> Temperature
-                  </div>
-                  <div className="text-lg font-extrabold text-amber-300 mt-1">{room.temperature}°C</div>
+              {/* Climate Indicators */}
+              <div className="flex items-center gap-4 p-3 rounded-xl" style={subPanel(isLight)}>
+                <div className="flex items-center gap-2">
+                  <Thermometer className="w-4 h-4" style={{ color: isLight ? P.amber : '#fbbf24' }} />
+                  <span className="text-sm font-black" style={{ color: isLight ? P.amber : '#fbbf24' }}>{room.temperature}°C</span>
                 </div>
-                <div className="p-3 rounded-xl bg-slate-900/60 border border-slate-800">
-                  <div className="text-[10px] text-slate-400 flex items-center gap-1">
-                    <Droplets className="w-3.5 h-3.5 text-cyan-400" /> Humidity
+                {room.humidity && (
+                  <div className="flex items-center gap-2">
+                    <Droplets className="w-4 h-4" style={{ color: isLight ? '#4a7a9b' : '#38bdf8' }} />
+                    <span className="text-sm font-bold" style={{ color: isLight ? '#4a7a9b' : '#38bdf8' }}>{room.humidity}%</span>
                   </div>
-                  <div className="text-lg font-extrabold text-cyan-300 mt-1">{room.humidity}%</div>
+                )}
+                <div className="text-[10px] font-bold uppercase px-2 py-0.5 rounded" style={badge('success', isLight)}>
+                  Climate OK
                 </div>
               </div>
 
-              {/* Active Devices in this Room */}
-              <div>
-                <div className="text-[10px] uppercase font-bold text-slate-400 hud-title mb-2">
-                  Room Appliances ({activeDevs.length}/{roomDevs.length} Active)
-                </div>
-                <div className="space-y-2">
-                  {roomDevs.map(dev => (
-                    <div key={dev._id} className="flex items-center justify-between p-2.5 rounded-xl bg-slate-900/40 border border-slate-800 text-xs">
-                      <div className="flex items-center gap-2">
-                        <Lightbulb className={`w-4 h-4 ${dev.state ? 'text-amber-400' : 'text-slate-600'}`} />
-                        <span className="text-slate-200 font-medium">{dev.name}</span>
-                      </div>
-                      <button
-                        onClick={() => toggleDevice(dev._id)}
-                        className={`px-3 py-1 rounded-lg text-[10px] font-bold transition-all ${
-                          dev.state ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20' : 'bg-slate-800 text-slate-400'
-                        }`}
-                      >
-                        {dev.state ? 'ON' : 'OFF'}
+              {/* Scene Presets */}
+              {room.scenes && room.scenes.length > 0 && (
+                <div>
+                  <div className="text-[10px] font-bold uppercase mb-2" style={mutedStyle(isLight)}>Scene Presets</div>
+                  <div className="flex flex-wrap gap-2">
+                    {room.scenes.map((scene, i) => (
+                      <button key={i} className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all" style={{
+                        background: isLight ? 'rgba(246,226,233,0.55)' : 'rgba(139,92,246,0.15)',
+                        color: isLight ? P.rose : '#a78bfa',
+                        border: isLight ? '1px solid rgba(192,104,123,0.30)' : '1px solid rgba(139,92,246,0.30)',
+                      }}>
+                        {scene}
                       </button>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
+              )}
+
+              {/* Room Devices */}
+              <div className="space-y-2.5">
+                <div className="text-[10px] font-bold uppercase" style={mutedStyle(isLight)}>Devices</div>
+                {roomDevices.map(device => {
+                  const DevIcon = getDeviceIcon(device);
+                  return (
+                    <div key={device._id} className="flex items-center justify-between p-3.5 rounded-xl border transition-all" style={{
+                      background: device.state
+                        ? (isLight ? 'rgba(184,207,179,0.15)' : 'rgba(6,182,212,0.06)')
+                        : (isLight ? 'rgba(240,236,226,0.40)' : 'rgba(15,23,42,0.50)'),
+                      border: device.state
+                        ? (isLight ? '1px solid rgba(132,162,130,0.40)' : '1px solid rgba(6,182,212,0.30)')
+                        : (isLight ? '1px solid rgba(184,207,179,0.25)' : '1px solid rgba(71,85,105,0.30)'),
+                    }}>
+                      <div className="flex items-center gap-3">
+                        <div className="p-2 rounded-xl" style={{
+                          background: device.state ? (isLight ? 'rgba(132,162,130,0.20)' : 'rgba(6,182,212,0.15)') : 'transparent',
+                          color: device.state ? (isLight ? P.olive : '#22d3ee') : (isLight ? P.textMuted : '#64748b'),
+                        }}>
+                          <DevIcon className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <div className="text-xs font-bold" style={headerStyle(isLight)}>{device.name}</div>
+                          <div className="text-[10px]" style={mutedStyle(isLight)}>{device.powerWatts}W • {device.category}</div>
+                        </div>
+                      </div>
+                      <label className="switch">
+                        <input type="checkbox" checked={device.state} onChange={() => toggleDevice(device._id)} />
+                        <span className="slider" />
+                      </label>
+                    </div>
+                  );
+                })}
+                {roomDevices.length === 0 && (
+                  <p className="text-xs py-4 text-center" style={mutedStyle(isLight)}>No devices registered in this room.</p>
+                )}
               </div>
             </div>
           );

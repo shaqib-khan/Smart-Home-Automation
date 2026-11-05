@@ -41,7 +41,7 @@ export default function App() {
 
   return (
     <AppProvider>
-      <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300 overflow-x-hidden">
+      <div className="min-h-screen flex flex-col text-[var(--text-primary)] transition-colors duration-300 overflow-x-hidden">
         <Navbar mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />
         <div className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pb-12 flex flex-col lg:flex-row gap-6">
           <Sidebar mobileMenuOpen={mobileMenuOpen} setMobileMenuOpen={setMobileMenuOpen} />

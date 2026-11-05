@@ -30,7 +30,7 @@ export const ActivityReports = () => {
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `alexus_smarthome_report_${period}_${Date.now()}.csv`;
+    a.download = `nexus_smarthome_report_${period}_${Date.now()}.csv`;
     a.click();
   };
 
