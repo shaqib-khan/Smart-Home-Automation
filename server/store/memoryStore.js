@@ -1,5 +1,7 @@
 // In-Memory Data Store Fallback when MongoDB is disconnected or unavailable
 
+const bcrypt = require('bcryptjs');
+
 class MemoryStore {
   constructor() {
     this.users = [];
@@ -25,8 +27,16 @@ class MemoryStore {
         _id: 'usr_admin_1',
         name: 'Nexus Admin',
         email: 'admin@nexus.io',
-        passwordHash: '$2a$10$eE0mQ.W95o/jS0QxVqA3e.u6.K.V84mY9g5W3K11y4v0.w7x.5a8i', // password: admin123
+        passwordHash: bcrypt.hashSync('admin123', 10),
         role: 'admin',
+        createdAt: new Date().toISOString()
+      },
+      {
+        _id: 'usr_resident_1',
+        name: 'Alex Resident',
+        email: 'user@nexus.io',
+        passwordHash: bcrypt.hashSync('user123', 10),
+        role: 'user',
         createdAt: new Date().toISOString()
       }
     ];

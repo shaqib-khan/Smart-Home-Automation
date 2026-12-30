@@ -1,6 +1,8 @@
 // Tremor DonutChart [v1.0.0] - React Component
 
 import React, { useState, useRef, forwardRef } from "react";
+import { useApp } from "../../context/AppContext";
+import { P } from "../../utils/palette";
 import {
   Pie,
   PieChart as ReChartsDonutChart,
@@ -36,10 +38,14 @@ const parseLabelInput = (labelInput, valueFormatter, data, valueKey) =>
 
 //#region Tooltip
 
-const ChartTooltip = ({ active, payload, valueFormatter }) => {
+const ChartTooltip = ({ active, payload, valueFormatter, isLight }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="rounded-xl border border-slate-700/80 bg-slate-950/95 p-3 text-xs shadow-2xl backdrop-blur-md">
+      <div className="rounded-xl p-3 text-xs shadow-2xl backdrop-blur-md" style={{
+        background: isLight ? 'rgba(255, 255, 255, 0.98)' : 'rgba(30, 48, 38, 0.96)',
+        border: isLight ? '1px solid rgba(0, 0, 0, 0.55)' : '1px solid rgba(0, 0, 0, 0.25)',
+        color: isLight ? P.textPrimary : P.darkTextPrimary,
+      }}>
         <div className="space-y-1.5">
           {payload.map(({ value, category, color }, index) => (
             <div
@@ -54,11 +60,11 @@ const ChartTooltip = ({ active, payload, valueFormatter }) => {
                     getColorClassName(color, "bg")
                   )}
                 />
-                <p className="text-right whitespace-nowrap text-slate-300">
+                <p className="text-right whitespace-nowrap" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>
                   {category}
                 </p>
               </div>
-              <p className="text-right font-extrabold text-cyan-400 tabular-nums">
+              <p className="text-right font-extrabold tabular-nums" style={{ color: isLight ? P.oliveDark : P.sage }}>
                 {valueFormatter ? valueFormatter(value) : value}
               </p>
             </div>
@@ -110,6 +116,8 @@ export const DonutChart = forwardRef(
     },
     forwardedRef
   ) => {
+    const { theme } = useApp ? useApp() : { theme: 'light' };
+    const isLight = theme === 'light';
     const [activeIndex, setActiveIndex] = useState(undefined);
     const isDonut = variant === "donut";
     const parsedLabelInput = parseLabelInput(label, valueFormatter, data, value);
@@ -157,7 +165,8 @@ export const DonutChart = forwardRef(
           >
             {showLabel && isDonut && (
               <text
-                className="fill-slate-100 font-extrabold text-sm"
+                className="font-extrabold text-sm"
+                style={{ fill: isLight ? P.textPrimary : P.darkTextPrimary }}
                 x="50%"
                 y="50%"
                 textAnchor="middle"
@@ -168,7 +177,8 @@ export const DonutChart = forwardRef(
             )}
             <Pie
               className={cx(
-                "stroke-slate-950 [&_.recharts-pie-sector]:outline-none",
+                isLight ? "stroke-[#FFFFFF]" : "stroke-[#000000]",
+                "[&_.recharts-pie-sector]:outline-none",
                 onValueChange ? "cursor-pointer" : "cursor-default"
               )}
               data={parseData(data, categoryColors, category)}
@@ -224,6 +234,7 @@ export const DonutChart = forwardRef(
                         active={active}
                         payload={cleanPayload}
                         valueFormatter={valueFormatter}
+                        isLight={isLight}
                       />
                     )
                   ) : null;

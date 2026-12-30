@@ -5,6 +5,7 @@ import {
   Eye, EyeOff, Zap, Droplets, Car, Home, Layers, RefreshCw, CheckCircle2, AlertCircle
 } from 'lucide-react';
 import * as THREE from 'three';
+import { P, panel, subPanel, headerStyle, mutedStyle, accentStyle } from '../../utils/palette';
 
 // Room Camera Target Configurations for Smooth Room Navigation
 const ROOM_CAMERA_POSITIONS = {
@@ -18,7 +19,8 @@ const ROOM_CAMERA_POSITIONS = {
 
 export const HouseFloorPlan = () => {
   const mountRef = useRef(null);
-  const { devices, rooms, toggleDevice } = useApp();
+  const { devices, rooms, toggleDevice, theme } = useApp();
+  const isLight = theme === 'light';
   const [selectedRoom, setSelectedRoom] = useState('Overview');
   const [showOverlayCard, setShowOverlayCard] = useState(true);
   const [hoveredDevice, setHoveredDevice] = useState(null);
@@ -54,8 +56,9 @@ export const HouseFloorPlan = () => {
     // --- Scene Setup ---
     const scene = new THREE.Scene();
     sceneRef.current = scene;
-    scene.background = new THREE.Color(0x060913);
-    scene.fog = new THREE.FogExp2(0x060913, 0.012);
+    const initialBgColor = isLight ? 0xFEFAF3 : 0x17231D;
+    scene.background = new THREE.Color(initialBgColor);
+    scene.fog = new THREE.FogExp2(initialBgColor, 0.012);
 
     // --- Camera Setup ---
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
@@ -76,10 +79,10 @@ export const HouseFloorPlan = () => {
     currentMount.appendChild(renderer.domElement);
 
     // --- Lighting System ---
-    const ambientLight = new THREE.AmbientLight(0x1e293b, 1.8);
+    const ambientLight = new THREE.AmbientLight(isLight ? 0xE8F0E6 : 0x1E3026, 1.8);
     scene.add(ambientLight);
 
-    const mainDirectionalLight = new THREE.DirectionalLight(0x38bdf8, 2.0);
+    const mainDirectionalLight = new THREE.DirectionalLight(isLight ? 0x84A282 : 0xB8CFB3, 2.0);
     mainDirectionalLight.position.set(25, 35, 20);
     mainDirectionalLight.castShadow = true;
     mainDirectionalLight.shadow.mapSize.width = 2048;
@@ -93,21 +96,21 @@ export const HouseFloorPlan = () => {
     mainDirectionalLight.shadow.bias = -0.0005;
     scene.add(mainDirectionalLight);
 
-    const blueFillLight = new THREE.DirectionalLight(0x8b5cf6, 0.8);
-    blueFillLight.position.set(-20, 20, -15);
-    scene.add(blueFillLight);
+    const fillLight = new THREE.DirectionalLight(0xF6E2E9, 0.8);
+    fillLight.position.set(-20, 20, -15);
+    scene.add(fillLight);
 
     // --- Grid & Ground Slab ---
-    const gridHelper = new THREE.GridHelper(40, 40, 0x06b6d4, 0x1e293b);
+    const gridHelper = new THREE.GridHelper(40, 40, 0x84A282, isLight ? 0xD8E8D5 : 0x263A2E);
     gridHelper.position.y = -0.01;
     scene.add(gridHelper);
 
     // Villa Foundation Base Slab
     const foundationGeo = new THREE.BoxGeometry(32, 0.4, 26);
     const foundationMat = new THREE.MeshStandardMaterial({
-      color: 0x0b1120,
+      color: isLight ? 0xF0ECE2 : 0x1E3026,
       roughness: 0.4,
-      metalness: 0.6
+      metalness: 0.5
     });
     const foundationMesh = new THREE.Mesh(foundationGeo, foundationMat);
     foundationMesh.position.set(0, -0.2, 1.5);
@@ -116,24 +119,24 @@ export const HouseFloorPlan = () => {
 
     // Baseboard Glow Border
     const foundationBorderGeo = new THREE.BoxGeometry(32.4, 0.1, 26.4);
-    const foundationBorderMat = new THREE.MeshBasicMaterial({ color: 0x06b6d4, transparent: true, opacity: 0.25 });
+    const foundationBorderMat = new THREE.MeshBasicMaterial({ color: 0x84A282, transparent: true, opacity: 0.35 });
     const foundationBorderMesh = new THREE.Mesh(foundationBorderGeo, foundationBorderMat);
     foundationBorderMesh.position.set(0, -0.42, 1.5);
     scene.add(foundationBorderMesh);
 
     // --- Materials Palette ---
     const wallMat = new THREE.MeshStandardMaterial({
-      color: 0x1e293b,
+      color: isLight ? 0x8FA68B : 0x263A2E,
       roughness: 0.3,
       metalness: 0.2,
       transparent: true,
       opacity: 0.75
     });
 
-    const wallTrimMat = new THREE.MeshStandardMaterial({ color: 0x06b6d4, roughness: 0.2, metalness: 0.8 });
-    const woodMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 });
-    const metalMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.9, roughness: 0.2 });
-    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.3, roughness: 0.1 });
+    const wallTrimMat = new THREE.MeshStandardMaterial({ color: 0x84A282, roughness: 0.2, metalness: 0.7 });
+    const woodMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x6E5A44 : 0x3D4A3C, roughness: 0.6 });
+    const metalMat = new THREE.MeshStandardMaterial({ color: isLight ? 0x8FA68B : 0x4D6352, metalness: 0.8, roughness: 0.2 });
+    const glassMat = new THREE.MeshPhysicalMaterial({ color: 0xB8CFB3, transparent: true, opacity: 0.35, roughness: 0.1 });
 
     const clickableMeshes = [];
 
@@ -163,11 +166,11 @@ export const HouseFloorPlan = () => {
 
     // --- Room Floor Tiles & Ceiling PointLights ---
     const roomConfigs = [
-      { name: 'Living Room', x: -8, z: -5, w: 14, d: 10, color: 0x0284c7, lightColor: 0xffea9f },
-      { name: 'Bedroom', x: 7, z: -5, w: 16, d: 10, color: 0x7c3aed, lightColor: 0x38bdf8 },
-      { name: 'Kitchen', x: -8, z: 7.2, w: 14, d: 12, color: 0x0d9488, lightColor: 0xffffff },
-      { name: 'Bathroom', x: 7, z: 2.1, w: 16, d: 5, color: 0x2563eb, lightColor: 0x60a5fa },
-      { name: 'Garage', x: 7, z: 9.1, w: 16, d: 8.5, color: 0x334155, lightColor: 0xf59e0b }
+      { name: 'Living Room', x: -8, z: -5, w: 14, d: 10, color: 0x84A282, lightColor: 0xFEFAF3 },
+      { name: 'Bedroom', x: 7, z: -5, w: 16, d: 10, color: 0xF6E2E9, lightColor: 0xFEFAF3 },
+      { name: 'Kitchen', x: -8, z: 7.2, w: 14, d: 12, color: 0x6A8A68, lightColor: 0xFEFAF3 },
+      { name: 'Bathroom', x: 7, z: 2.1, w: 16, d: 5, color: 0xB8CFB3, lightColor: 0xFEFAF3 },
+      { name: 'Garage', x: 7, z: 9.1, w: 16, d: 8.5, color: 0x263A2E, lightColor: 0xFDF8F5 }
     ];
 
     roomConfigs.forEach(rc => {
@@ -231,7 +234,7 @@ export const HouseFloorPlan = () => {
 
     // Cushion Top
     const cushionGeo = new THREE.BoxGeometry(5.0, 0.35, 2.0);
-    const cushionMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.7 });
+    const cushionMat = new THREE.MeshStandardMaterial({ color: 0xF6E2E9, roughness: 0.7 });
     const cushionMesh = new THREE.Mesh(cushionGeo, cushionMat);
     cushionMesh.position.y = 0.55;
     sofaGroup.add(cushionMesh);
@@ -325,8 +328,8 @@ export const HouseFloorPlan = () => {
     const fanBladesGroup = new THREE.Group();
     fanBladesGroup.position.y = -0.78;
 
-    const bladeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.6 });
-    const bladeAccentMat = new THREE.MeshBasicMaterial({ color: 0x06b6d4 });
+    const bladeMat = new THREE.MeshStandardMaterial({ color: 0x1E3026, roughness: 0.4, metalness: 0.6 });
+    const bladeAccentMat = new THREE.MeshBasicMaterial({ color: 0x84A282 });
 
     const bladeCount = 5;
     for (let i = 0; i < bladeCount; i++) {
@@ -371,7 +374,7 @@ export const HouseFloorPlan = () => {
     smartPlugGroup.add(plugBodyMesh);
 
     const plugLedGeo = new THREE.SphereGeometry(0.05, 12, 12);
-    const plugLedMat = new THREE.MeshBasicMaterial({ color: 0x06b6d4 });
+    const plugLedMat = new THREE.MeshBasicMaterial({ color: 0x84A282 });
     const plugLedMesh = new THREE.Mesh(plugLedGeo, plugLedMat);
     plugLedMesh.position.set(-0.28, 0.08, 0.08);
     plugLedMesh.userData = { deviceName: 'Smart Plug' };
@@ -407,7 +410,7 @@ export const HouseFloorPlan = () => {
 
     // Mattress & Duvet
     const mattressGeo = new THREE.BoxGeometry(4.0, 0.45, 4.2);
-    const mattressMat = new THREE.MeshStandardMaterial({ color: 0x7c3aed, roughness: 0.6 });
+    const mattressMat = new THREE.MeshStandardMaterial({ color: 0xB8CFB3, roughness: 0.6 });
     const mattressMesh = new THREE.Mesh(mattressGeo, mattressMat);
     mattressMesh.position.y = 0.65;
     bedGroup.add(mattressMesh);
@@ -462,7 +465,7 @@ export const HouseFloorPlan = () => {
 
     for (let k = 0; k < 6; k++) {
       const streamGeo = new THREE.ConeGeometry(0.12, 1.2, 12);
-      const streamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.35 });
+      const streamMat = new THREE.MeshBasicMaterial({ color: 0xB8CFB3, transparent: true, opacity: 0.35 });
       const streamMesh = new THREE.Mesh(streamGeo, streamMat);
       streamMesh.rotation.x = Math.PI / 1.3;
       streamMesh.position.set(-1.0 + k * 0.4, -0.4, 0.3);
@@ -488,7 +491,7 @@ export const HouseFloorPlan = () => {
     counterGroup.position.set(kitchX - 3.5, 0.1, kitchZ);
 
     const counterBaseGeo = new THREE.BoxGeometry(1.6, 1.0, 8.0);
-    const counterBaseMat = new THREE.MeshStandardMaterial({ color: 0x0d9488, roughness: 0.4 });
+    const counterBaseMat = new THREE.MeshStandardMaterial({ color: 0x6A8A68, roughness: 0.4 });
     const counterBase = new THREE.Mesh(counterBaseGeo, counterBaseMat);
     counterBase.position.y = 0.5;
     counterBase.castShadow = true;
@@ -540,7 +543,7 @@ export const HouseFloorPlan = () => {
 
     // Mirror
     const mirrorGeo = new THREE.BoxGeometry(0.1, 1.8, 1.6);
-    const mirrorMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.95, roughness: 0.05 });
+    const mirrorMat = new THREE.MeshStandardMaterial({ color: 0xB8CFB3, metalness: 0.95, roughness: 0.05 });
     const mirrorMesh = new THREE.Mesh(mirrorGeo, mirrorMat);
     mirrorMesh.position.set(-0.55, 2.0, 0);
     basinGroup.add(mirrorMesh);
@@ -558,20 +561,20 @@ export const HouseFloorPlan = () => {
     pumpGroup.position.set(bathX + 5.5, 0.1, bathZ);
 
     const pumpBaseGeo = new THREE.BoxGeometry(1.4, 1.0, 1.2);
-    const pumpBaseMat = new THREE.MeshStandardMaterial({ color: 0x2563eb, roughness: 0.4, metalness: 0.6 });
+    const pumpBaseMat = new THREE.MeshStandardMaterial({ color: 0x6A8A68, roughness: 0.4, metalness: 0.6 });
     const pumpBaseMesh = new THREE.Mesh(pumpBaseGeo, pumpBaseMat);
     pumpBaseMesh.position.y = 0.5;
     pumpBaseMesh.castShadow = true;
     pumpGroup.add(pumpBaseMesh);
 
     const pumpCylinderGeo = new THREE.CylinderGeometry(0.4, 0.4, 1.2, 20);
-    const pumpCylinderMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.8 });
+    const pumpCylinderMat = new THREE.MeshStandardMaterial({ color: 0x84A282, metalness: 0.8 });
     const pumpCylinderMesh = new THREE.Mesh(pumpCylinderGeo, pumpCylinderMat);
     pumpCylinderMesh.position.set(0, 1.2, 0);
     pumpGroup.add(pumpCylinderMesh);
 
     const pumpGaugeGeo = new THREE.SphereGeometry(0.18, 16, 16);
-    const pumpGaugeMat = new THREE.MeshBasicMaterial({ color: 0x06b6d4 });
+    const pumpGaugeMat = new THREE.MeshBasicMaterial({ color: 0x84A282 });
     const pumpGaugeMesh = new THREE.Mesh(pumpGaugeGeo, pumpGaugeMat);
     pumpGaugeMesh.position.set(0.6, 1.2, 0);
     pumpGaugeMesh.userData = { deviceName: 'Water Pump' };
@@ -579,7 +582,7 @@ export const HouseFloorPlan = () => {
 
     // Water Flow Stream Visualization
     const waterStreamGeo = new THREE.CylinderGeometry(0.08, 0.08, 1.8, 12);
-    const waterStreamMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.0 });
+    const waterStreamMat = new THREE.MeshBasicMaterial({ color: 0xB8CFB3, transparent: true, opacity: 0.0 });
     const waterStreamMesh = new THREE.Mesh(waterStreamGeo, waterStreamMat);
     waterStreamMesh.position.set(0, 2.1, 0);
     pumpGroup.add(waterStreamMesh);
@@ -597,7 +600,7 @@ export const HouseFloorPlan = () => {
 
     // GARAGE DOOR (Interactive Segmented Panel Door)
     const garDoorGeo = new THREE.BoxGeometry(9.8, 2.6, 0.2);
-    const garDoorMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.3, metalness: 0.7, transparent: true, opacity: 0.9 });
+    const garDoorMat = new THREE.MeshStandardMaterial({ color: 0x84A282, roughness: 0.3, metalness: 0.6, transparent: true, opacity: 0.9 });
     const garDoorMesh = new THREE.Mesh(garDoorGeo, garDoorMat);
     garDoorMesh.position.set(garX, 1.3, garZ + 4.1);
     garDoorMesh.castShadow = true;
@@ -614,7 +617,7 @@ export const HouseFloorPlan = () => {
 
     // Body Base Chassis
     const carBodyGeo = new THREE.BoxGeometry(3.6, 0.9, 6.8);
-    const carBodyMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2, metalness: 0.9 });
+    const carBodyMat = new THREE.MeshStandardMaterial({ color: 0x6A8A68, roughness: 0.2, metalness: 0.8 });
     const carBodyMesh = new THREE.Mesh(carBodyGeo, carBodyMat);
     carBodyMesh.position.y = 0.65;
     carBodyMesh.castShadow = true;
@@ -816,6 +819,15 @@ export const HouseFloorPlan = () => {
     targetCamLookRef.current.set(...config.target);
   }, [selectedRoom]);
 
+  // Synchronize Three.js Scene Background on Theme Switch
+  useEffect(() => {
+    if (sceneRef.current) {
+      const bgColor = theme === 'light' ? 0xFEFAF3 : 0x17231D;
+      sceneRef.current.background = new THREE.Color(bgColor);
+      sceneRef.current.fog = new THREE.FogExp2(bgColor, 0.012);
+    }
+  }, [theme]);
+
   // Synchronize 3D Object Materials & States with App Context Device Array
   useEffect(() => {
     if (!roomLightsRef.current) return;
@@ -837,13 +849,13 @@ export const HouseFloorPlan = () => {
     // B. Smart TV Screen Glow
     const tvDev = devices.find(d => d.name.includes('Smart TV'));
     if (tvScreenMatRef.current) {
-      tvScreenMatRef.current.color.setHex((tvDev && tvDev.state) ? 0x38bdf8 : 0x090d16);
+      tvScreenMatRef.current.color.setHex((tvDev && tvDev.state) ? 0xFEFAF3 : 0x17231D);
     }
 
     // C. Air Conditioner LED Display & Airflow Stream
     const acDev = devices.find(d => d.name.includes('Air Conditioner'));
     if (acGlowRef.current) {
-      acGlowRef.current.color.setHex((acDev && acDev.state) ? 0x06b6d4 : 0x090d16);
+      acGlowRef.current.color.setHex((acDev && acDev.state) ? 0x84A282 : 0x17231D);
     }
     if (acAirflowGroupRef.current) {
       acAirflowGroupRef.current.visible = !!(acDev && acDev.state);
@@ -852,7 +864,7 @@ export const HouseFloorPlan = () => {
     // D. Smart Plug Active LED
     const plugDev = devices.find(d => d.name.includes('Smart Plug'));
     if (smartPlugLedRef.current) {
-      smartPlugLedRef.current.color.setHex((plugDev && plugDev.state) ? 0x06b6d4 : 0x334155);
+      smartPlugLedRef.current.color.setHex((plugDev && plugDev.state) ? 0x84A282 : 0x304638);
     }
 
     // E. Water Pump Stream
@@ -874,28 +886,36 @@ export const HouseFloorPlan = () => {
   return (
     <div className="space-y-6">
       {/* Header HUD */}
-      <div className="glass-panel p-4 sm:p-6 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-4 shadow-2xl">
+      <div className="p-4 sm:p-6 flex flex-wrap items-center justify-between gap-4 transition-colors" style={panel(isLight)}>
         <div>
-          <h2 className="hud-title text-lg sm:text-xl font-extrabold text-cyan-400 flex items-center gap-2.5 sm:gap-3">
-            <Box className="w-5 h-5 sm:w-6 sm:h-6 text-cyan-400" />
+          <h2 className="hud-title text-lg sm:text-xl font-extrabold flex items-center gap-2.5 sm:gap-3" style={{ color: isLight ? P.oliveDark : P.sage }}>
+            <Box className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: isLight ? P.oliveDark : P.sage }} />
             3D Interactive Villa Digital Twin
           </h2>
-          <p className="text-xs text-slate-300 mt-1 font-medium">
+          <p className="text-xs mt-1 font-medium" style={mutedStyle(isLight)}>
             Complete 5-room villa floor plan. Click any 3D appliance or use the UI controls to command your home in real time!
           </p>
         </div>
 
         {/* Room Navigation Tabs */}
-        <div className="flex items-center gap-1.5 sm:gap-2 bg-slate-950/80 p-1.5 rounded-2xl border border-slate-800 max-w-full overflow-x-auto whitespace-nowrap">
+        <div className="flex items-center gap-1.5 sm:gap-2 p-1.5 rounded-2xl max-w-full overflow-x-auto whitespace-nowrap" style={{
+          background: isLight ? 'rgba(0, 0, 0, 0.20)' : P.darkElevated,
+          border: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : `1px solid ${P.darkBorder}`,
+        }}>
           {['Overview', 'Living Room', 'Bedroom', 'Kitchen', 'Bathroom', 'Garage'].map(rm => (
             <button
               key={rm}
               onClick={() => setSelectedRoom(rm)}
-              className={`px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all flex-shrink-0 ${
-                selectedRoom === rm
-                  ? 'bg-cyan-400 text-slate-950 shadow-lg shadow-cyan-500/30 scale-105'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-900'
-              }`}
+              className="px-3 sm:px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition-all flex-shrink-0"
+              style={selectedRoom === rm ? {
+                background: P.olive,
+                color: '#FFFFFF',
+                boxShadow: '0 4px 12px rgba(0, 113, 227, 0.35)',
+                transform: 'scale(1.04)',
+              } : {
+                color: isLight ? P.textSecondary : P.darkTextSecondary,
+                background: 'transparent',
+              }}
             >
               {rm}
             </button>
@@ -904,23 +924,36 @@ export const HouseFloorPlan = () => {
       </div>
 
       {/* 3D WebGL Canvas Viewport */}
-      <div className="relative glass-panel rounded-3xl overflow-hidden border border-cyan-500/40 shadow-2xl min-h-[460px] sm:min-h-[540px]">
+      <div className="relative rounded-3xl overflow-hidden shadow-2xl min-h-[460px] sm:min-h-[540px] transition-colors" style={{
+        background: isLight ? '#FFFFFF' : '#000000',
+        border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+      }}>
         <div ref={mountRef} className="w-full h-[460px] sm:h-[540px] lg:h-[600px] cursor-grab active:cursor-grabbing" />
 
         {/* Live Telemetry Info Badge (Top Left) */}
-        <div className="absolute top-4 left-4 bg-slate-950/90 backdrop-blur-md p-3.5 rounded-2xl border border-cyan-500/40 text-xs space-y-1.5 shadow-2xl pointer-events-none z-10">
-          <div className="text-[10px] uppercase font-black text-cyan-400 hud-title flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" /> WebGL 3D Villa Spatial Mesh
+        <div className="absolute top-4 left-4 p-3.5 rounded-2xl text-xs space-y-1.5 shadow-2xl pointer-events-none z-10 transition-colors" style={{
+          background: isLight ? 'rgba(255, 255, 255, 0.95)' : 'rgba(30, 48, 38, 0.92)',
+          border: isLight ? '1px solid rgba(0, 113, 227, 0.40)' : `1px solid ${P.darkBorder}`,
+          backdropFilter: 'blur(10px)',
+          WebkitBackdropFilter: 'blur(10px)',
+        }}>
+          <div className="text-[10px] uppercase font-black hud-title flex items-center gap-1.5" style={{ color: isLight ? P.oliveDark : P.sage }}>
+            <Sparkles className="w-3.5 h-3.5" style={{ color: isLight ? P.oliveDark : P.sage }} /> WebGL 3D Villa Spatial Mesh
           </div>
-          <div className="flex items-center gap-2 text-slate-200 font-bold text-[11px]">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping flex-shrink-0"></span>
+          <div className="flex items-center gap-2 font-bold text-[11px]" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+            <span className="w-2.5 h-2.5 rounded-full animate-ping flex-shrink-0" style={{ background: P.olive }}></span>
             <span>Click 3D Objects / Drag & Scroll to Rotate & Zoom</span>
           </div>
         </div>
 
         {/* Hover Tooltip Overlay */}
         {hoveredDevice && (
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-cyan-500/90 text-slate-950 px-4 py-1.5 rounded-full text-xs font-black shadow-2xl backdrop-blur-md border border-cyan-300 animate-in fade-in z-20 pointer-events-none">
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full text-xs font-black shadow-2xl backdrop-blur-md animate-in fade-in z-20 pointer-events-none" style={{
+            background: P.olive,
+            color: '#FFFFFF',
+            border: '1px solid rgba(255, 255, 255, 0.40)',
+            boxShadow: '0 4px 16px rgba(0, 113, 227, 0.40)',
+          }}>
             {hoveredDevice} • Click to toggle
           </div>
         )}
@@ -938,13 +971,19 @@ export const HouseFloorPlan = () => {
             >
               <button
                 onClick={() => toggleDevice(dev._id)}
-                className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold backdrop-blur-md border shadow-xl transition-all flex items-center gap-1.5 whitespace-nowrap ${
-                  dev.state
-                    ? 'bg-emerald-500/85 text-white border-emerald-400 shadow-emerald-500/30'
-                    : 'bg-slate-950/85 text-slate-400 border-slate-700 hover:text-slate-200'
-                }`}
+                className="px-2.5 py-1 rounded-full text-[10px] font-extrabold backdrop-blur-md border shadow-xl transition-all flex items-center gap-1.5 whitespace-nowrap"
+                style={dev.state ? {
+                  background: P.olive,
+                  color: '#FFFFFF',
+                  borderColor: 'rgba(255, 255, 255, 0.40)',
+                  boxShadow: '0 4px 14px rgba(0, 113, 227, 0.35)',
+                } : {
+                  background: isLight ? 'rgba(255, 255, 255, 0.95)' : 'rgba(30, 48, 38, 0.92)',
+                  color: isLight ? P.textSecondary : P.darkTextSecondary,
+                  border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+                }}
               >
-                <span className={`w-1.5 h-1.5 rounded-full ${dev.state ? 'bg-white' : 'bg-slate-500'}`}></span>
+                <span className="w-1.5 h-1.5 rounded-full" style={{ background: dev.state ? '#FFFFFF' : (isLight ? '#86868B' : '#6E6E73') }}></span>
                 <span>{dev.name} — {dev.name.includes('Door') ? (dev.state ? 'OPEN' : 'CLOSED') : (dev.state ? 'ON' : 'OFF')}</span>
               </button>
             </div>
@@ -954,7 +993,12 @@ export const HouseFloorPlan = () => {
         {/* Toggle Panel Button (Top Right) */}
         <button
           onClick={() => setShowOverlayCard(!showOverlayCard)}
-          className="absolute top-4 right-4 bg-slate-950/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-cyan-500/40 text-xs font-black text-cyan-300 shadow-2xl hover:bg-cyan-500/20 transition-all flex items-center gap-1.5 z-20"
+          className="absolute top-4 right-4 backdrop-blur-md px-3.5 py-2 rounded-xl text-xs font-black shadow-2xl transition-all flex items-center gap-1.5 z-20"
+          style={{
+            background: isLight ? 'rgba(255, 255, 255, 0.95)' : 'rgba(30, 48, 38, 0.92)',
+            border: isLight ? '1px solid rgba(0, 113, 227, 0.40)' : `1px solid ${P.darkBorder}`,
+            color: isLight ? P.oliveDark : P.sage,
+          }}
         >
           {showOverlayCard ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           <span className="hidden xs:inline">{showOverlayCard ? 'Hide Controls' : 'Show Controls'}</span>
@@ -962,30 +1006,50 @@ export const HouseFloorPlan = () => {
 
         {/* Floating Desktop Dashboard Control Panel */}
         {showOverlayCard && (
-          <div className="hidden sm:block absolute bottom-5 right-5 w-80 glass-panel p-5 border border-cyan-500/40 shadow-2xl animate-in fade-in z-20 max-h-[460px] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-700/60 mb-3">
+          <div className="hidden sm:block absolute bottom-5 right-5 w-80 p-5 shadow-2xl animate-in fade-in z-20 max-h-[460px] overflow-y-auto rounded-3xl" style={{
+            background: isLight ? 'rgba(255, 255, 255, 0.98)' : 'rgba(30, 48, 38, 0.96)',
+            border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+            backdropFilter: 'blur(14px)',
+            WebkitBackdropFilter: 'blur(14px)',
+          }}>
+            <div className="flex items-center justify-between pb-3 mb-3" style={{
+              borderBottom: isLight ? '1px solid rgba(0, 0, 0, 0.45)' : `1px solid ${P.darkBorder}`
+            }}>
               <div>
-                <h4 className="hud-title text-sm font-black text-cyan-300">{selectedRoom} Control Panel</h4>
-                <div className="text-[10px] text-slate-400">NEXUS Smart Automation</div>
+                <h4 className="hud-title text-sm font-black" style={{ color: isLight ? P.oliveDark : P.sage }}>{selectedRoom} Control Panel</h4>
+                <div className="text-[10px]" style={mutedStyle(isLight)}>NEXUS Smart Automation</div>
               </div>
-              <span className="text-[10px] font-black px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+              <span className="text-[10px] font-black px-2.5 py-1 rounded-lg" style={{
+                background: isLight ? 'rgba(0, 113, 227, 0.20)' : 'rgba(0, 113, 227, 0.25)',
+                color: isLight ? P.oliveDark : P.sage,
+                border: isLight ? '1px solid rgba(0, 113, 227, 0.40)' : `1px solid ${P.darkBorder}`,
+              }}>
                 {activeRoomData.status || 'Optimal'}
               </span>
             </div>
 
             <div className="space-y-2">
-              <div className="text-[10px] font-black uppercase text-slate-400 hud-title">Active Devices ({roomDevices.length})</div>
+              <div className="text-[10px] font-black uppercase hud-title" style={mutedStyle(isLight)}>Active Devices ({roomDevices.length})</div>
               {roomDevices.map(d => (
-                <div key={d._id} className="flex items-center justify-between p-3 rounded-2xl bg-slate-950/80 border border-slate-800/80 text-xs hover:border-cyan-500/40 transition-all">
+                <div key={d._id} className="flex items-center justify-between p-3 rounded-2xl text-xs transition-all" style={{
+                  background: isLight ? 'rgba(0, 0, 0, 0.16)' : P.darkCard,
+                  border: isLight ? '1px solid rgba(0, 113, 227, 0.30)' : `1px solid ${P.darkBorder}`,
+                }}>
                   <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                    <span className={`w-2 h-2 rounded-full flex-shrink-0 ${d.state ? 'bg-cyan-400 shadow-sm shadow-cyan-400' : 'bg-slate-600'}`}></span>
-                    <span className="font-bold text-slate-200 truncate text-xs">{d.name}</span>
+                    <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: d.state ? P.olive : (isLight ? '#D2D2D7' : '#4E6B57') }}></span>
+                    <span className="font-bold truncate text-xs" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{d.name}</span>
                   </div>
                   <button
                     onClick={() => toggleDevice(d._id)}
-                    className={`px-3.5 py-1.5 rounded-xl text-[10px] font-black transition-all flex-shrink-0 ${
-                      d.state ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/30' : 'bg-slate-800 text-slate-400 hover:text-slate-200'
-                    }`}
+                    className="px-3.5 py-1.5 rounded-xl text-[10px] font-black transition-all flex-shrink-0"
+                    style={d.state ? {
+                      background: P.olive,
+                      color: '#FFFFFF',
+                      boxShadow: '0 3px 10px rgba(0, 113, 227, 0.35)',
+                    } : {
+                      background: isLight ? 'rgba(0, 0, 0, 0.25)' : P.darkElevated,
+                      color: isLight ? P.textMuted : P.darkTextMuted,
+                    }}
                   >
                     {d.name.includes('Door') ? (d.state ? 'OPEN' : 'CLOSED') : (d.state ? 'ON' : 'OFF')}
                   </button>
@@ -998,23 +1062,37 @@ export const HouseFloorPlan = () => {
 
       {/* Mobile Telemetry Panel */}
       {showOverlayCard && (
-        <div className="sm:hidden glass-panel p-4 border border-cyan-500/30 rounded-2xl space-y-3">
-          <div className="flex items-center justify-between pb-2 border-b border-slate-700/60">
-            <h4 className="hud-title text-xs font-black text-cyan-300">{selectedRoom} Controls</h4>
-            <span className="text-[9px] font-black px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
+        <div className="sm:hidden p-4 rounded-2xl space-y-3" style={panel(isLight)}>
+          <div className="flex items-center justify-between pb-2" style={{
+            borderBottom: isLight ? '1px solid rgba(0, 0, 0, 0.45)' : `1px solid ${P.darkBorder}`
+          }}>
+            <h4 className="hud-title text-xs font-black" style={{ color: isLight ? P.oliveDark : P.sage }}>{selectedRoom} Controls</h4>
+            <span className="text-[9px] font-black px-2 py-0.5 rounded-md" style={{
+              background: isLight ? 'rgba(0, 113, 227, 0.20)' : 'rgba(0, 113, 227, 0.25)',
+              color: isLight ? P.oliveDark : P.sage,
+              border: isLight ? '1px solid rgba(0, 113, 227, 0.40)' : `1px solid ${P.darkBorder}`,
+            }}>
               {activeRoomData.status || 'Optimal'}
             </span>
           </div>
 
           <div className="space-y-1.5">
             {roomDevices.map(d => (
-              <div key={d._id} className="flex items-center justify-between p-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs">
-                <span className="font-bold text-slate-200 truncate pr-2 text-xs">{d.name}</span>
+              <div key={d._id} className="flex items-center justify-between p-2.5 rounded-xl text-xs" style={{
+                background: isLight ? 'rgba(0, 0, 0, 0.16)' : P.darkCard,
+                border: isLight ? '1px solid rgba(0, 113, 227, 0.30)' : `1px solid ${P.darkBorder}`,
+              }}>
+                <span className="font-bold truncate pr-2 text-xs" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{d.name}</span>
                 <button
                   onClick={() => toggleDevice(d._id)}
-                  className={`px-3 py-1 rounded-lg text-[10px] font-black transition-all flex-shrink-0 ${
-                    d.state ? 'bg-cyan-400 text-slate-950 shadow-md shadow-cyan-500/30' : 'bg-slate-800 text-slate-400'
-                  }`}
+                  className="px-3 py-1 rounded-lg text-[10px] font-black transition-all flex-shrink-0"
+                  style={d.state ? {
+                    background: P.olive,
+                    color: '#FFFFFF',
+                  } : {
+                    background: isLight ? 'rgba(0, 0, 0, 0.25)' : P.darkElevated,
+                    color: isLight ? P.textMuted : P.darkTextMuted,
+                  }}
                 >
                   {d.name.includes('Door') ? (d.state ? 'OPEN' : 'CLOSED') : (d.state ? 'ON' : 'OFF')}
                 </button>

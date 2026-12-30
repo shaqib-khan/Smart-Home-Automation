@@ -2,6 +2,8 @@
 
 import React, { useState, useRef, useEffect, useCallback, forwardRef, useId } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useApp } from "../../context/AppContext";
+import { P } from "../../utils/palette";
 import {
   Area,
   CartesianGrid,
@@ -28,14 +30,14 @@ import { useOnWindowResize } from "../../utils/useOnWindowResize";
 
 //#region Legend
 
-const LegendItem = ({ name, color, onClick, activeLegend }) => {
+const LegendItem = ({ name, color, onClick, activeLegend, isLight }) => {
   const hasOnValueChange = !!onClick;
   return (
     <li
       className={cx(
         "group inline-flex flex-nowrap items-center gap-1.5 rounded-sm px-2 py-1 whitespace-nowrap transition",
         hasOnValueChange
-          ? "cursor-pointer hover:bg-slate-800/80"
+          ? isLight ? "cursor-pointer hover:bg-black/5" : "cursor-pointer hover:bg-white/10"
           : "cursor-default"
       )}
       onClick={(e) => {
@@ -53,10 +55,10 @@ const LegendItem = ({ name, color, onClick, activeLegend }) => {
       />
       <p
         className={cx(
-          "truncate text-xs whitespace-nowrap text-slate-300",
-          hasOnValueChange && "group-hover:text-slate-100",
+          "truncate text-xs whitespace-nowrap",
           activeLegend && activeLegend !== name ? "opacity-40" : "opacity-100"
         )}
+        style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}
       >
         {name}
       </p>
@@ -92,8 +94,8 @@ const ScrollButton = ({ icon: Icon, onClick, disabled }) => {
       className={cx(
         "group inline-flex size-5 items-center justify-center truncate rounded-sm transition",
         disabled
-          ? "cursor-not-allowed text-slate-600"
-          : "cursor-pointer text-slate-300 hover:bg-slate-800 hover:text-slate-100"
+          ? "cursor-not-allowed opacity-40 text-theme-muted"
+          : "cursor-pointer text-theme-secondary hover:bg-theme-elevated hover:text-theme-primary"
       )}
       disabled={disabled}
       onClick={(e) => {
@@ -238,7 +240,10 @@ const Legend = forwardRef((props, ref) => {
         ))}
       </div>
       {enableLegendSlider && (hasScroll?.right || hasScroll?.left) ? (
-        <div className="absolute top-0 right-0 bottom-0 flex h-full items-center justify-center pr-1 bg-slate-950">
+        <div className={cx(
+          "absolute top-0 right-0 bottom-0 flex h-full items-center justify-center pr-1",
+          isLight ? "bg-[#FFFFFF]" : "bg-[#161617]"
+        )}>
           <ScrollButton
             icon={ChevronLeft}
             onClick={() => {
@@ -307,12 +312,16 @@ const ChartLegend = (
 
 //#region Tooltip
 
-const ChartTooltip = ({ active, payload, label, valueFormatter }) => {
+const ChartTooltip = ({ active, payload, label, valueFormatter, isLight }) => {
   if (active && payload && payload.length) {
     return (
-      <div className="rounded-xl border border-slate-700/80 bg-slate-950/95 p-3 text-xs shadow-2xl backdrop-blur-md">
-        <div className="border-b border-slate-800 pb-1.5 mb-1.5">
-          <p className="font-bold text-slate-200 hud-title">{label}</p>
+      <div className="rounded-xl p-3 text-xs shadow-2xl backdrop-blur-md" style={{
+        background: isLight ? 'rgba(255, 255, 255, 0.98)' : 'rgba(30, 48, 38, 0.96)',
+        border: isLight ? '1px solid rgba(0, 0, 0, 0.55)' : '1px solid rgba(0, 0, 0, 0.25)',
+        color: isLight ? P.textPrimary : P.darkTextPrimary,
+      }}>
+        <div className="pb-1.5 mb-1.5" style={{ borderBottom: isLight ? '1px solid rgba(0, 0, 0, 0.45)' : '1px solid rgba(0, 0, 0, 0.20)' }}>
+          <p className="font-bold hud-title" style={{ color: isLight ? P.oliveDark : P.sage }}>{label}</p>
         </div>
         <div className="space-y-1.5">
           {payload.map(({ value, category, color }, index) => (
@@ -322,9 +331,9 @@ const ChartTooltip = ({ active, payload, label, valueFormatter }) => {
                   aria-hidden="true"
                   className={cx("h-[3px] w-3.5 shrink-0 rounded-full", getColorClassName(color, "bg"))}
                 />
-                <p className="text-right whitespace-nowrap text-slate-300">{category}</p>
+                <p className="text-right whitespace-nowrap" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>{category}</p>
               </div>
-              <p className="text-right font-extrabold text-cyan-400 tabular-nums">
+              <p className="text-right font-extrabold tabular-nums" style={{ color: isLight ? P.oliveDark : P.sage }}>
                 {valueFormatter ? valueFormatter(value) : value}
               </p>
             </div>
@@ -339,6 +348,8 @@ const ChartTooltip = ({ active, payload, label, valueFormatter }) => {
 //#region AreaChart
 
 export const AreaChart = forwardRef((props, ref) => {
+  const { theme } = useApp ? useApp() : { theme: 'light' };
+  const isLight = theme === 'light';
   const {
     data = [],
     categories = [],
@@ -475,22 +486,27 @@ export const AreaChart = forwardRef((props, ref) => {
           stackOffset={type === "percent" ? "expand" : undefined}
         >
           {showGridLines ? (
-            <CartesianGrid className="stroke-slate-800 stroke-1" horizontal={true} vertical={false} />
+            <CartesianGrid
+              stroke={isLight ? '#E5E5EA' : 'rgba(0, 0, 0, 0.20)'}
+              strokeDasharray="3 3"
+              horizontal={true}
+              vertical={false}
+            />
           ) : null}
           <XAxis
             padding={{ left: paddingValue, right: paddingValue }}
             hide={!showXAxis}
             dataKey={index}
             interval={startEndOnly ? "preserveStartEnd" : intervalType}
-            tick={{ transform: "translate(0, 6)" }}
+            tick={{ transform: "translate(0, 6)", fill: isLight ? '#6E6E73' : '#0A84FF' }}
             ticks={startEndOnly ? [data[0]?.[index], data[data.length - 1]?.[index]] : undefined}
-            className="text-xs fill-slate-400"
+            className="text-xs"
             tickLine={false}
             axisLine={false}
             minTickGap={tickGap}
           >
             {xAxisLabel && (
-              <Label position="insideBottom" offset={-20} className="fill-slate-300 text-sm font-medium">
+              <Label position="insideBottom" offset={-20} className="text-sm font-medium" style={{ fill: isLight ? P.textPrimary : P.darkTextPrimary }}>
                 {xAxisLabel}
               </Label>
             )}
@@ -502,18 +518,18 @@ export const AreaChart = forwardRef((props, ref) => {
             tickLine={false}
             type="number"
             domain={yAxisDomain}
-            tick={{ transform: "translate(-3, 0)" }}
-            className="text-xs fill-slate-400"
+            tick={{ transform: "translate(-3, 0)", fill: isLight ? '#6E6E73' : '#0A84FF' }}
+            className="text-xs"
             tickFormatter={type === "percent" ? valueToPercent : valueFormatter}
             allowDecimals={allowDecimals}
           >
             {yAxisLabel && (
               <Label
                 position="insideLeft"
-                style={{ textAnchor: "middle" }}
+                style={{ textAnchor: "middle", fill: isLight ? P.textPrimary : P.darkTextPrimary }}
                 angle={-90}
                 offset={-15}
-                className="fill-slate-300 text-sm font-medium"
+                className="text-sm font-medium"
               >
                 {yAxisLabel}
               </Label>
@@ -523,7 +539,7 @@ export const AreaChart = forwardRef((props, ref) => {
             wrapperStyle={{ outline: "none" }}
             isAnimationActive={true}
             animationDuration={100}
-            cursor={{ stroke: "#06b6d4", strokeWidth: 1.5, strokeDasharray: "3 3" }}
+            cursor={{ stroke: P.olive, strokeWidth: 1.5, strokeDasharray: "3 3" }}
             offset={20}
             position={{ y: 0 }}
             content={({ active, payload, label }) => {
@@ -553,6 +569,7 @@ export const AreaChart = forwardRef((props, ref) => {
                     payload={cleanPayload}
                     label={label}
                     valueFormatter={valueFormatter}
+                    isLight={isLight}
                   />
                 )
               ) : null;
@@ -607,7 +624,7 @@ export const AreaChart = forwardRef((props, ref) => {
                     return (
                       <Dot
                         className={cx(
-                          "stroke-slate-950",
+                          isLight ? "stroke-[#FFFFFF]" : "stroke-[#161617]",
                           onValueChange ? "cursor-pointer" : "",
                           getColorClassName(categoryColors.get(dataKey), "fill")
                         )}
@@ -641,7 +658,7 @@ export const AreaChart = forwardRef((props, ref) => {
                           strokeLinejoin={strokeLinejoin}
                           strokeWidth={strokeWidth}
                           className={cx(
-                            "stroke-slate-950",
+                            isLight ? "stroke-[#FFFFFF]" : "stroke-[#161617]",
                             onValueChange ? "cursor-pointer" : "",
                             getColorClassName(categoryColors.get(dataKey), "fill")
                           )}

@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Sliders, Plus, Play, Trash2, Zap, CheckCircle2 } from 'lucide-react';
+import { Sliders, Plus, Play } from 'lucide-react';
+import { P, panel, subPanel, headerStyle, mutedStyle, accentStyle, modalOverlay, inputStyle } from '../../utils/palette';
 
 export const RuleEngine = () => {
-  const { rules, fetchRules, devices, toggleDevice, addToast } = useApp();
+  const { rules, fetchRules, devices, toggleDevice, addToast, theme } = useApp();
+  const isLight = theme === 'light';
   const [showAddModal, setShowAddModal] = useState(false);
   const [ruleName, setRuleName] = useState('');
   const [triggerCondition, setTriggerCondition] = useState('IF Time = 6 PM');
@@ -22,7 +24,7 @@ export const RuleEngine = () => {
 
   const handleTestRule = (rule) => {
     toggleDevice(rule.targetDeviceId);
-    addToast(`⚡ Manually Executed Rule: "${rule.name}"`, 'success');
+    addToast(`Manually executed rule: "${rule.name}"`, 'success');
   };
 
   const handleCreateRule = async (e) => {
@@ -57,20 +59,25 @@ export const RuleEngine = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="glass-panel p-6 border border-blue-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 flex flex-wrap items-center justify-between gap-4 transition-colors" style={panel(isLight)}>
         <div>
-          <h2 className="hud-title text-xl font-bold text-cyan-400 flex items-center gap-3">
-            <Sliders className="w-6 h-6 text-cyan-400" />
+          <h2 className="hud-title text-xl font-bold flex items-center gap-3" style={{ color: isLight ? P.oliveDark : P.sage }}>
+            <Sliders className="w-6 h-6" style={{ color: isLight ? P.oliveDark : P.sage }} />
             Automation IF-THEN Logic Engine
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs mt-1" style={mutedStyle(isLight)}>
             Program autonomous micro-rules based on time, temperature, and motion triggers.
           </p>
         </div>
 
         <button
           onClick={() => setShowAddModal(true)}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/25 transition-all hover:scale-105"
+          className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold shadow-md transition-all hover:scale-105"
+          style={{
+            background: `linear-gradient(135deg, ${P.olive}, ${P.oliveDark})`,
+            color: '#FFFFFF',
+            boxShadow: '0 4px 16px rgba(0, 113, 227, 0.30)',
+          }}
         >
           <Plus className="w-4 h-4" /> Create Rule
         </button>
@@ -79,9 +86,9 @@ export const RuleEngine = () => {
       {/* Rules Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {rules.map(rule => (
-          <div key={rule._id} className="glass-panel p-6 border border-slate-800 space-y-4 relative">
+          <div key={rule._id} className="p-6 space-y-4 relative transition-colors" style={panel(isLight)}>
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-100">{rule.name}</h3>
+              <h3 className="text-base font-bold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{rule.name}</h3>
               <label className="switch">
                 <input
                   type="checkbox"
@@ -94,22 +101,33 @@ export const RuleEngine = () => {
 
             {/* Condition Cards */}
             <div className="space-y-2 text-xs">
-              <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                <span className="text-[10px] text-cyan-400 font-bold uppercase hud-title block">IF CONDITION</span>
-                <span className="text-slate-200 font-semibold">{rule.trigger}</span>
+              <div className="p-2.5 rounded-xl transition-colors" style={{
+                background: isLight ? 'rgba(0, 0, 0, 0.16)' : P.darkElevated,
+                border: isLight ? '1px solid rgba(0, 113, 227, 0.30)' : `1px solid ${P.darkBorder}`,
+              }}>
+                <span className="text-[10px] font-bold uppercase hud-title block" style={{ color: isLight ? P.oliveDark : P.sage }}>IF CONDITION</span>
+                <span className="font-semibold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{rule.trigger}</span>
               </div>
-              <div className="p-2.5 rounded-xl bg-slate-900/60 border border-slate-800">
-                <span className="text-[10px] text-emerald-400 font-bold uppercase hud-title block">THEN ACTION</span>
-                <span className="text-slate-200 font-semibold">{rule.action}</span>
+              <div className="p-2.5 rounded-xl transition-colors" style={{
+                background: isLight ? 'rgba(0, 0, 0, 0.22)' : P.darkElevated,
+                border: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : `1px solid ${P.darkBorder}`,
+              }}>
+                <span className="text-[10px] font-bold uppercase hud-title block" style={{ color: isLight ? P.oliveDark : P.sage }}>THEN ACTION</span>
+                <span className="font-semibold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{rule.action}</span>
               </div>
             </div>
 
             {/* Test Trigger Button */}
             <button
               onClick={() => handleTestRule(rule)}
-              className="w-full flex items-center justify-center gap-2 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold transition-all"
+              className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold transition-all"
+              style={{
+                background: isLight ? 'rgba(0, 0, 0, 0.22)' : P.darkElevated,
+                border: isLight ? '1px solid rgba(0, 113, 227, 0.30)' : `1px solid ${P.darkBorder}`,
+                color: isLight ? P.textSecondary : P.darkTextSecondary,
+              }}
             >
-              <Play className="w-3.5 h-3.5 text-cyan-400" /> Test Rule Logic
+              <Play className="w-3.5 h-3.5" style={{ color: isLight ? P.oliveDark : P.sage }} /> Test Rule Logic
             </button>
           </div>
         ))}
@@ -119,33 +137,42 @@ export const RuleEngine = () => {
       {showAddModal && (
         <div 
           onClick={() => setShowAddModal(false)}
-          className="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={modalOverlay(isLight)}
         >
           <form 
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleCreateRule} 
-            className="glass-panel p-6 w-full max-w-md border border-cyan-500/40 shadow-2xl rounded-2xl space-y-4"
+            className="p-6 w-full max-w-md shadow-2xl rounded-2xl space-y-4 animate-in zoom-in-95"
+            style={{
+              background: isLight ? 'rgba(255, 255, 255, 0.98)' : P.darkSidebar,
+              border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+            }}
           >
-            <h3 className="hud-title text-lg font-bold text-cyan-400">Configure Automation Rule</h3>
+            <h3 className="hud-title text-lg font-bold" style={{ color: isLight ? P.oliveDark : P.sage }}>Configure Automation Rule</h3>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">Rule Name</label>
+              <label className="text-xs font-semibold block mb-1" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>Rule Name</label>
               <input
                 type="text"
                 required
                 placeholder="e.g. Night Cooling"
                 value={ruleName}
                 onChange={(e) => setRuleName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3 py-2 rounded-xl text-xs focus:outline-none"
+                style={inputStyle(isLight)}
               />
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">Trigger Condition (IF)</label>
+              <label className="text-xs font-semibold block mb-1" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>Trigger Condition (IF)</label>
               <select
                 value={triggerCondition}
                 onChange={(e) => setTriggerCondition(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3 py-2 rounded-xl text-xs focus:outline-none"
+                style={inputStyle(isLight)}
               >
                 <option value="IF Time = 6 PM">IF Time = 6:00 PM</option>
                 <option value="IF Temperature > 30°C">IF Temperature &gt; 30°C</option>
@@ -155,11 +182,12 @@ export const RuleEngine = () => {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-300 block mb-1">Target Appliance (THEN)</label>
+              <label className="text-xs font-semibold block mb-1" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>Target Appliance (THEN)</label>
               <select
                 value={targetDevice}
                 onChange={(e) => setTargetDevice(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-cyan-400"
+                className="w-full px-3 py-2 rounded-xl text-xs focus:outline-none"
+                style={inputStyle(isLight)}
               >
                 {devices.map(d => (
                   <option key={d._id} value={d._id}>{d.name} ({d.room})</option>
@@ -171,13 +199,22 @@ export const RuleEngine = () => {
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="py-2.5 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold"
+                className="py-2.5 rounded-xl text-xs font-bold transition-colors"
+                style={{
+                  background: isLight ? 'rgba(0, 0, 0, 0.22)' : P.darkElevated,
+                  color: isLight ? P.textSecondary : P.darkTextSecondary,
+                }}
               >
                 Cancel
               </button>
               <button
                 type="submit"
-                className="py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-xs shadow-lg shadow-cyan-500/25"
+                className="py-2.5 rounded-xl font-bold text-xs shadow-md transition-transform hover:scale-105"
+                style={{
+                  background: `linear-gradient(135deg, ${P.olive}, ${P.oliveDark})`,
+                  color: '#FFFFFF',
+                  boxShadow: '0 4px 16px rgba(0, 113, 227, 0.30)',
+                }}
               >
                 Save Automation
               </button>

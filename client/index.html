@@ -7,11 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>NEXUS - Smart Home Automation HUD | Lucknow, India</title>
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Inter (SF Pro fallback) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
     rel="stylesheet">
 
   <!-- FontAwesome Icons -->
@@ -26,26 +26,29 @@
         extend: {
           colors: {
             nexus: {
-              cream: '#FEFAF3',
-              pink: '#F6E2E9',
-              sage: '#B8CFB3',
-              olive: '#84A282',
-              950: '#101914',
-              900: '#17231D',
-              850: '#1E3026',
-              800: '#263A2E',
-              700: '#304638',
-              cyan: '#84A282',
-              blue: '#B8CFB3',
-              purple: '#F6E2E9',
-              emerald: '#84A282',
-              amber: '#C4974E',
-              rose: '#C0687B'
+              cream: '#F5F5F7',
+              pink: '#E8F2FF',
+              sage: '#34C759',
+              olive: '#0071E3',
+              appleBlue: '#0071E3',
+              appleDark: '#1D1D1F',
+              950: '#000000',
+              900: '#161617',
+              850: '#1D1D1F',
+              800: '#2C2C2E',
+              700: '#3A3A3C',
+              cyan: '#0071E3',
+              blue: '#0A84FF',
+              purple: '#5E5CE6',
+              emerald: '#34C759',
+              amber: '#FF9500',
+              rose: '#FF3B30'
             }
           },
           fontFamily: {
-            hud: ['Orbitron', 'sans-serif'],
-            sans: ['Outfit', 'Plus Jakarta Sans', 'sans-serif']
+            hud: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', 'sans-serif'],
+            serif: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"Inter"', 'sans-serif'],
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"Inter"', 'sans-serif']
           }
         }
       }
@@ -53,7 +56,7 @@
   </script>
 </head>
 
-<body class="min-h-screen font-sans selection:bg-[#84A282] selection:text-white">
+<body class="min-h-screen font-sans selection:bg-[#0071E3] selection:text-white">
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
 </body>

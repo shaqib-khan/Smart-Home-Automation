@@ -1,193 +1,173 @@
 :root {
-  /* Radius Base & Derived Scale */
-  --radius: 0.625rem;
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Radius Base & Derived Scale — Apple Human Interface */
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2rem;
 
   /* ============================================================
-     NEXUS PALETTE — ColorHunt #F6E2E9 / #FEFAF3 / #B8CFB3 / #84A282
+     APPLE.COM DESIGN SYSTEM PALETTE
+     Light: #F5F5F7 (Canvas) / #FFFFFF (Card) / #0071E3 (Apple Blue) / #1D1D1F (Text)
      ============================================================ */
-  --nh-soft-pink:   #F6E2E9;
-  --nh-warm-cream:  #FEFAF3;
-  --nh-sage-green:  #B8CFB3;
-  --nh-olive-green: #84A282;
+  --nh-soft-pink:   #E8F2FF;
+  --nh-warm-cream:  #F5F5F7;
+  --nh-sage-green:  #34C759;
+  --nh-olive-green: #0071E3;
 
-  /* Standard Theme Tokens (Default: Dark Mode for Smart Home HUD) */
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
+  /* Fonts */
+  --font-hud: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Apple Color Emoji', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Apple Color Emoji', sans-serif;
 
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* Default Theme Tokens (Light Mode - Apple.com) */
+  --background: #F5F5F7;
+  --foreground: #1D1D1F;
+  --card: #FFFFFF;
+  --card-foreground: #1D1D1F;
+  --popover: #FFFFFF;
+  --popover-foreground: #1D1D1F;
+  --primary: #0071E3;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8E8ED;
+  --secondary-foreground: #1D1D1F;
+  --muted: #F5F5F7;
+  --muted-foreground: #6E6E73;
+  --accent: rgba(0, 113, 227, 0.10);
+  --accent-foreground: #0071E3;
+  --destructive: #FF3B30;
+  --border: rgba(0, 0, 0, 0.08);
+  --input: #FFFFFF;
+  --ring: #0071E3;
 
-  /* Legacy & Glassmorphism Smart Home Tokens */
-  --bg-primary: #060913;
-  --bg-secondary: #0b1120;
-  --bg-card: rgba(15, 23, 42, 0.85);
-  --bg-card-hover: rgba(30, 41, 59, 0.95);
-  --glass-bg: rgba(11, 17, 32, 0.88);
-  --glass-border: rgba(56, 189, 248, 0.35);
-  --glass-border-glow: rgba(6, 182, 212, 0.7);
-  --text-primary: #ffffff;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --accent-cyan: #06b6d4;
-  --accent-blue: #3b82f6;
-  --accent-purple: #8b5cf6;
-  --accent-emerald: #10b981;
-  --accent-amber: #f59e0b;
-  --accent-rose: #f43f5e;
-  --glow-blue: 0 0 25px rgba(59, 130, 246, 0.35);
-  --glow-cyan: 0 0 30px rgba(6, 182, 212, 0.45);
-  --glow-rose: 0 0 30px rgba(244, 63, 94, 0.45);
-  --shadow-main: 0 20px 40px rgba(0, 0, 0, 0.6);
-  --font-hud: 'Orbitron', sans-serif;
-  --font-sans: 'Outfit', sans-serif;
-  --button-bg-secondary: rgba(30, 41, 59, 0.85);
-  --button-text-secondary: #ffffff;
-}
+  --chart-1: #0071E3;
+  --chart-2: #34C759;
+  --chart-3: #FF9500;
+  --chart-4: #5E5CE6;
+  --chart-5: #FF3B30;
 
-/* Light Mode Overrides — NEXUS Nature Palette */
-[data-theme='light'], html:not(.dark) {
-  /* Standard tokens — warm cream base */
-  --background: #FEFAF3;
-  --foreground: #2d3a2e;
-  --card: #ffffff;
-  --card-foreground: #2d3a2e;
-  --popover: #ffffff;
-  --popover-foreground: #2d3a2e;
-  --primary: #84A282;
-  --primary-foreground: #ffffff;
-  --secondary: #F6E2E9;
-  --secondary-foreground: #4a3040;
-  --muted: #f0ede4;
-  --muted-foreground: #6b7b6b;
-  --accent: #B8CFB3;
-  --accent-foreground: #2d3a2e;
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: #d8e8d5;
-  --input: #ede8dc;
-  --ring: #84A282;
+  --sidebar: rgba(255, 255, 255, 0.85);
+  --sidebar-foreground: #1D1D1F;
+  --sidebar-primary: #0071E3;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(0, 113, 227, 0.10);
+  --sidebar-accent-foreground: #0071E3;
+  --sidebar-border: rgba(0, 0, 0, 0.08);
+  --sidebar-ring: #0071E3;
 
-  --chart-1: #84A282;
-  --chart-2: #B8CFB3;
-  --chart-3: #F6E2E9;
-  --chart-4: #a8c4a5;
-  --chart-5: #c9b89e;
-
-  --sidebar: #FEFAF3;
-  --sidebar-foreground: #2d3a2e;
-  --sidebar-primary: #84A282;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #F6E2E9;
-  --sidebar-accent-foreground: #2d3a2e;
-  --sidebar-border: #d8e8d5;
-  --sidebar-ring: #84A282;
-
-  /* Legacy token overrides for nature palette */
-  --bg-primary:        var(--nh-warm-cream);
-  --bg-secondary:      #f5f0e8;
-  --bg-card:           rgba(255, 255, 255, 0.97);
-  --bg-card-hover:     rgba(184, 207, 179, 0.12);
-  --glass-bg:          rgba(254, 250, 243, 0.94);
-  --glass-border:      rgba(132, 162, 130, 0.35);
-  --glass-border-glow: rgba(132, 162, 130, 0.65);
-  --text-primary:      #1e2e1f;
-  --text-secondary:    #3d5240;
-  --text-muted:        #7a8f7b;
-  --accent-cyan:       var(--nh-olive-green);
-  --accent-blue:       var(--nh-sage-green);
-  --accent-purple:     var(--nh-soft-pink);
-  --accent-emerald:    var(--nh-olive-green);
-  --accent-amber:      #c4974e;
-  --accent-rose:       #c0687b;
-  --glow-blue:         0 0 20px rgba(132, 162, 130, 0.25);
-  --glow-cyan:         0 0 24px rgba(132, 162, 130, 0.35);
-  --glow-rose:         0 0 24px rgba(192, 104, 123, 0.35);
-  --shadow-main:       0 8px 32px rgba(45, 58, 46, 0.10);
-  --button-bg-secondary: var(--nh-sage-green);
-  --button-text-secondary: #1e2e1f;
-}
-
-/* Explicit Dark Mode Override Block */
-.dark, [data-theme='dark'] {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-
-  --bg-primary: #060913;
-  --bg-secondary: #0b1120;
-  --bg-card: rgba(15, 23, 42, 0.85);
-  --bg-card-hover: rgba(30, 41, 59, 0.95);
-  --glass-bg: rgba(11, 17, 32, 0.88);
-  --glass-border: rgba(56, 189, 248, 0.35);
-  --glass-border-glow: rgba(6, 182, 212, 0.7);
-  --text-primary: #ffffff;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --shadow-main: 0 20px 40px rgba(0, 0, 0, 0.6);
-  --button-bg-secondary: rgba(30, 41, 59, 0.85);
-  --button-text-secondary: #ffffff;
+  /* Surface Tokens */
+  --bg-primary: #F5F5F7;
+  --bg-secondary: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F5F5F7;
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-glow: rgba(0, 113, 227, 0.35);
+  --text-primary: #1D1D1F;
+  --text-secondary: #424245;
+  --text-muted: #6E6E73;
+  --accent-cyan: #0071E3;
+  --accent-blue: #0A84FF;
+  --accent-purple: #5E5CE6;
+  --accent-emerald: #34C759;
+  --accent-amber: #FF9500;
+  --accent-rose: #FF3B30;
+  --glow-olive: 0 4px 20px rgba(0, 113, 227, 0.18);
+  --shadow-main: 0 4px 24px rgba(0, 0, 0, 0.04);
+  --button-bg-secondary: #E8E8ED;
+  --button-text-secondary: #1D1D1F;
 }
 
 /* ====================================================================
-   SEMANTIC TAILWIND & CSS UTILITY CLASSES
+   DARK MODE — APPLE PRO OLED BLACK & DARK GRAY
+   ==================================================================== */
+.dark, [data-theme='dark'] {
+  --background: #000000;
+  --foreground: #F5F5F7;
+  --card: #1D1D1F;
+  --card-foreground: #F5F5F7;
+  --popover: #1D1D1F;
+  --popover-foreground: #F5F5F7;
+  --primary: #0A84FF;
+  --primary-foreground: #FFFFFF;
+  --secondary: #2C2C2E;
+  --secondary-foreground: #F5F5F7;
+  --muted: #161617;
+  --muted-foreground: #86868B;
+  --accent: rgba(10, 132, 255, 0.18);
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF453A;
+  --border: rgba(255, 255, 255, 0.10);
+  --input: #161617;
+  --ring: #0A84FF;
+
+  --chart-1: #0A84FF;
+  --chart-2: #30D158;
+  --chart-3: #FF9F0A;
+  --chart-4: #5E5CE6;
+  --chart-5: #FF453A;
+
+  --sidebar: rgba(22, 22, 23, 0.85);
+  --sidebar-foreground: #F5F5F7;
+  --sidebar-primary: #0A84FF;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: rgba(10, 132, 255, 0.18);
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: rgba(255, 255, 255, 0.10);
+  --sidebar-ring: #0A84FF;
+
+  /* Surface Tokens */
+  --bg-primary: #000000;
+  --bg-secondary: #161617;
+  --bg-card: #1D1D1F;
+  --bg-card-hover: #2C2C2E;
+  --glass-bg: rgba(29, 29, 31, 0.82);
+  --glass-border: rgba(255, 255, 255, 0.10);
+  --glass-border-glow: rgba(10, 132, 255, 0.45);
+  --text-primary: #F5F5F7;
+  --text-secondary: #D2D2D7;
+  --text-muted: #86868B;
+  --accent-cyan: #0A84FF;
+  --accent-blue: #64D2FF;
+  --accent-purple: #5E5CE6;
+  --accent-emerald: #30D158;
+  --accent-amber: #FF9F0A;
+  --accent-rose: #FF453A;
+  --glow-olive: 0 4px 24px rgba(10, 132, 255, 0.25);
+  --shadow-main: 0 8px 32px rgba(0, 0, 0, 0.55);
+  --button-bg-secondary: #2C2C2E;
+  --button-text-secondary: #F5F5F7;
+}
+
+/* Base Body Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  background-image: none;
+}
+
+/* Dark Mode Body Background — Pure Apple OLED Black */
+.dark body, [data-theme='dark'] body {
+  background-color: #000000;
+  background-image: none;
+}
+
+/* ====================================================================
+   SEMANTIC THEME TOKENS UTILITIES
    ==================================================================== */
 .bg-background { background-color: var(--background); }
 .text-foreground { color: var(--foreground); }
@@ -210,8 +190,6 @@
 .bg-accent { background-color: var(--accent); }
 .text-accent-foreground { color: var(--accent-foreground); }
 
-.bg-destructive { background-color: var(--destructive); }
-
 .border-border { border-color: var(--border); }
 .border-input { border-color: var(--input); }
 .ring-ring { outline-color: var(--ring); }
@@ -224,505 +202,43 @@
 .rounded-3xl { border-radius: var(--radius-3xl); }
 .rounded-4xl { border-radius: var(--radius-4xl); }
 
-.bg-sidebar { background-color: var(--sidebar); }
-.text-sidebar-foreground { color: var(--sidebar-foreground); }
-.bg-sidebar-primary { background-color: var(--sidebar-primary); }
-.text-sidebar-primary-foreground { color: var(--sidebar-primary-foreground); }
-.bg-sidebar-accent { background-color: var(--sidebar-accent); }
-.text-sidebar-accent-foreground { color: var(--sidebar-accent-foreground); }
-.border-sidebar-border { border-color: var(--sidebar-border); }
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  min-height: 100vh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.3s ease, color 0.3s ease;
-  background-image: 
-    radial-gradient(circle at 15% 15%, rgba(6, 182, 212, 0.2) 0%, transparent 45%),
-    radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.2) 0%, transparent 45%),
-    linear-gradient(to bottom, rgba(6, 9, 19, 0.72), rgba(6, 9, 19, 0.82)),
-    url('/alexus-bg.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-/* Light mode: warm nature-inspired background */
-[data-theme='light'] body {
-  background-image:
-    radial-gradient(circle at 10% 12%, rgba(184, 207, 179, 0.32) 0%, transparent 55%),
-    radial-gradient(circle at 85% 80%, rgba(246, 226, 233, 0.38) 0%, transparent 50%),
-    radial-gradient(circle at 50% 50%, rgba(132, 162, 130, 0.10) 0%, transparent 70%),
-    linear-gradient(160deg, rgba(254, 250, 243, 0.90) 0%, rgba(248, 244, 234, 0.96) 100%),
-    url('/alexus-bg.jpg');
-}
-
-/* Glassmorphism Crisp Panel Utilities */
+/* Apple Glass Panel Utility */
 .glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   border: 1px solid var(--glass-border);
   border-radius: 20px;
   box-shadow: var(--shadow-main);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.25s cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
 .glass-panel:hover {
   border-color: var(--glass-border-glow);
 }
 
-/* ====================================================================
-   COMPREHENSIVE LIGHT MODE OVERRIDES — NEXUS NATURE PALETTE
-   ==================================================================== */
-
-/* Glass panel in light mode */
-[data-theme='light'] .glass-panel {
-  background: rgba(254, 250, 243, 0.96);
-  box-shadow: 0 4px 24px rgba(45, 58, 46, 0.07), 0 1px 3px rgba(0, 0, 0, 0.03);
-  border-color: rgba(184, 207, 179, 0.55);
-}
-
-[data-theme='light'] .glass-panel:hover {
-  border-color: rgba(132, 162, 130, 0.75);
-  box-shadow: 0 8px 32px rgba(132, 162, 130, 0.14), 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-
-/* ---- Text color overrides ---- */
-[data-theme='light'] .text-slate-100,
-[data-theme='light'] .text-slate-200 {
-  color: #1e2e1f !important;
-}
-
-[data-theme='light'] .text-slate-300 {
-  color: #2d3a2e !important;
-}
-
-[data-theme='light'] .text-slate-400 {
-  color: #5a6b5b !important;
-}
-
-[data-theme='light'] .text-slate-500 {
-  color: #7a8f7b !important;
-}
-
-/* ---- Cyan (now Olive Green) accent tones ---- */
-[data-theme='light'] .text-cyan-300 {
-  color: #84A282 !important;
-}
-
-[data-theme='light'] .text-cyan-400 {
-  color: #6a8a68 !important;
-}
-
-[data-theme='light'] .cyan-gradient-text {
-  background: linear-gradient(135deg, #84A282, #6a8a68, #a8c4a5) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-/* ---- Amber / Purple / Emerald accent tones ---- */
-[data-theme='light'] .text-amber-300 {
-  color: #b8843a !important;
-}
-
-[data-theme='light'] .text-amber-400 {
-  color: #a06d28 !important;
-}
-
-[data-theme='light'] .text-purple-300 {
-  color: #c0687b !important;
-}
-
-[data-theme='light'] .text-purple-400 {
-  color: #a8556a !important;
-}
-
-[data-theme='light'] .text-emerald-300 {
-  color: #84A282 !important;
-}
-
-[data-theme='light'] .text-emerald-400 {
-  color: #6a8a68 !important;
-}
-
-/* ---- Background overrides for dark bg- classes ---- */
-[data-theme='light'] .bg-slate-900,
-[data-theme='light'] .bg-slate-950 {
-  background-color: #f0ece2 !important;
-}
-
-[data-theme='light'] [class*="bg-slate-900\/"],
-[data-theme='light'] [class*="bg-slate-950\/"] {
-  background-color: rgba(240, 236, 226, 0.90) !important;
-}
-
-[data-theme='light'] .bg-slate-800 {
-  background-color: #e6e1d5 !important;
-}
-
-[data-theme='light'] [class*="bg-slate-800\/"] {
-  background-color: rgba(230, 225, 213, 0.80) !important;
-}
-
-/* ---- Border overrides ---- */
-[data-theme='light'] .border-slate-700,
-[data-theme='light'] .border-slate-800 {
-  border-color: #d8e8d5 !important;
-}
-
-[data-theme='light'] [class*="border-slate-700\/"],
-[data-theme='light'] [class*="border-slate-800\/"] {
-  border-color: rgba(184, 207, 179, 0.70) !important;
-}
-
-[data-theme='light'] .border-cyan-500\/20,
-[data-theme='light'] .border-cyan-500\/30 {
-  border-color: rgba(132, 162, 130, 0.28) !important;
-}
-
-[data-theme='light'] .border-cyan-500\/40,
-[data-theme='light'] .border-cyan-500\/50,
-[data-theme='light'] .border-cyan-500\/60 {
-  border-color: rgba(132, 162, 130, 0.45) !important;
-}
-
-[data-theme='light'] .border-blue-500\/20,
-[data-theme='light'] .border-blue-500\/30 {
-  border-color: rgba(184, 207, 179, 0.45) !important;
-}
-
-/* ---- Alpha background overrides (colored tinted panels) ---- */
-[data-theme='light'] .bg-cyan-500\/10,
-[data-theme='light'] .bg-cyan-500\/20 {
-  background-color: rgba(184, 207, 179, 0.22) !important;
-}
-
-[data-theme='light'] .bg-amber-500\/10,
-[data-theme='light'] .bg-amber-500\/20 {
-  background-color: rgba(200, 155, 80, 0.10) !important;
-}
-
-[data-theme='light'] .bg-emerald-500\/10,
-[data-theme='light'] .bg-emerald-500\/20 {
-  background-color: rgba(132, 162, 130, 0.14) !important;
-}
-
-[data-theme='light'] .bg-purple-500\/10,
-[data-theme='light'] .bg-purple-500\/20 {
-  background-color: rgba(246, 226, 233, 0.50) !important;
-}
-
-[data-theme='light'] .bg-rose-500\/10,
-[data-theme='light'] .bg-rose-500\/15,
-[data-theme='light'] .bg-rose-500\/20 {
-  background-color: rgba(246, 226, 233, 0.55) !important;
-}
-
-[data-theme='light'] .bg-blue-500\/20 {
-  background-color: rgba(184, 207, 179, 0.20) !important;
-}
-
-[data-theme='light'] .bg-blue-600\/30 {
-  background-color: rgba(184, 207, 179, 0.25) !important;
-}
-
-/* ---- Buttons ---- */
-[data-theme='light'] button {
-  color: #1e2e1f;
-}
-
-/* Primary gradient buttons — Olive-to-Sage gradient */
-[data-theme='light'] .bg-gradient-to-r {
-  color: #1e2e1f;
-}
-
-/* ---- Inputs, selects, textareas ---- */
-[data-theme='light'] input,
-[data-theme='light'] select,
-[data-theme='light'] textarea {
-  background-color: #fdf8f0 !important;
-  color: #1e2e1f !important;
-  border-color: #c8dbc5 !important;
-}
-
-[data-theme='light'] input::placeholder,
-[data-theme='light'] textarea::placeholder {
-  color: #9aaf9b !important;
-}
-
-[data-theme='light'] input:focus,
-[data-theme='light'] select:focus,
-[data-theme='light'] textarea:focus {
-  border-color: #84A282 !important;
-  box-shadow: 0 0 0 3px rgba(132, 162, 130, 0.15) !important;
-}
-
-/* ---- Tables ---- */
-[data-theme='light'] table thead tr {
-  border-color: #d8e8d5 !important;
-}
-
-[data-theme='light'] table tbody tr:hover {
-  background-color: rgba(184, 207, 179, 0.12) !important;
-}
-
-[data-theme='light'] .divide-slate-800\/60> :not([hidden])~ :not([hidden]) {
-  border-color: #d8e8d5 !important;
-}
-
-[data-theme='light'] table td,
-[data-theme='light'] table th {
-  color: #2d3a2e;
-}
-
-[data-theme='light'] table td.font-bold,
-[data-theme='light'] table td .font-bold {
-  color: #1e2e1f;
-}
-
-/* ---- Modals ---- */
-[data-theme='light'] .bg-slate-950\/70 {
-  background-color: rgba(30, 46, 31, 0.30) !important;
-  backdrop-filter: blur(6px);
-}
-
-/* ---- Sidebar ---- */
-[data-theme='light'] aside .glass-panel {
-  background: rgba(254, 250, 243, 0.97) !important;
-  border-color: rgba(184, 207, 179, 0.55) !important;
-}
-
-/* Active sidebar item — Olive/Sage gradient */
-[data-theme='light'] nav button.bg-gradient-to-r {
-  background: linear-gradient(135deg, #84A282, #B8CFB3) !important;
-  color: #ffffff !important;
-  border-color: rgba(132, 162, 130, 0.50) !important;
-  box-shadow: 0 4px 14px rgba(132, 162, 130, 0.25) !important;
-}
-
-/* ---- Notification dropdown ---- */
-[data-theme='light'] .bg-slate-900\/80 {
-  background-color: #f5f0e8 !important;
-}
-
-/* ---- Progress bars & badges ---- */
-[data-theme='light'] .bg-slate-950.h-2,
-[data-theme='light'] .bg-slate-800.h-1\.5 {
-  background-color: #dde9da !important;
-}
-
-/* ---- Shadow overrides ---- */
-[data-theme='light'] .shadow-cyan-500\/10,
-[data-theme='light'] .shadow-cyan-500\/20,
-[data-theme='light'] .shadow-cyan-500\/25 {
-  --tw-shadow-color: rgba(132, 162, 130, 0.12);
-}
-
-[data-theme='light'] .shadow-blue-500\/25 {
-  --tw-shadow-color: rgba(184, 207, 179, 0.15);
-}
-
-/* ---- Glow effects — Olive Green in light mode ---- */
-[data-theme='light'] .pulse-active {
-  animation: pulse-glow-light 2s infinite ease-in-out;
-}
-
-@keyframes pulse-glow-light {
-  0%, 100% {
-    box-shadow: 0 0 8px rgba(132, 162, 130, 0.20);
-  }
-  50% {
-    box-shadow: 0 0 20px rgba(132, 162, 130, 0.40);
-  }
-}
-
-/* ---- Voice control mic area ---- */
-[data-theme='light'] .border-cyan-500\/30 {
-  border-color: rgba(132, 162, 130, 0.30) !important;
-}
-
-/* ---- Chat bubbles ---- */
-[data-theme='light'] .bg-slate-950\/90 {
-  background-color: #f0ece2 !important;
-}
-
-/* ---- Camera feed overlay ---- */
-[data-theme='light'] .scanline-overlay::after {
-  opacity: 0.3;
-}
-
-/* ---- Toggle switch in light mode — Olive Green ---- */
-[data-theme='light'] .slider {
-  background-color: #c8dbc5;
-  border-color: #b0c8ad;
-}
-
-[data-theme='light'] input:checked+.slider {
-  background-color: #84A282;
-  box-shadow: 0 0 10px rgba(132, 162, 130, 0.45);
-}
-
-[data-theme='light'] input:checked+.slider:before {
-  background-color: #ffffff;
-}
-
-/* ---- Range slider accent — Olive Green ---- */
-[data-theme='light'] input[type="range"] {
-  accent-color: #84A282 !important;
-}
-
-[data-theme='light'] input[type="range"]::-webkit-slider-runnable-track {
-  background: #d8e8d5 !important;
-}
-
-/* ---- Scrollbar in light mode ---- */
-[data-theme='light'] ::-webkit-scrollbar-track {
-  background: #f0ece2;
-}
-
-[data-theme='light'] ::-webkit-scrollbar-thumb {
-  background: rgba(132, 162, 130, 0.40);
-}
-
-/* ---- Navbar weather/clock widget ---- */
-[data-theme='light'] .bg-slate-900\/60 {
-  background-color: #f0ece2 !important;
-}
-
-/* ---- Animate bounce on weather icon — no change needed ---- */
-
-/* ---- Logo image border ---- */
-[data-theme='light'] .border-cyan-400\/50 {
-  border-color: rgba(132, 162, 130, 0.45) !important;
-}
-
-/* ---- Security alarm button active state ---- */
-[data-theme='light'] .bg-rose-600 {
-  background-color: #c0687b !important;
-  color: #ffffff !important;
-}
-
-/* ---- Active device card glow (sage green in light) ---- */
-[data-theme='light'] .shadow-lg.shadow-cyan-500\/10 {
-  box-shadow: 0 4px 16px rgba(132, 162, 130, 0.12) !important;
-}
-
-/* ---- User avatar in navbar ---- */
-[data-theme='light'] .bg-gradient-to-tr.from-cyan-400.to-blue-600 {
-  background: linear-gradient(135deg, #B8CFB3, #84A282) !important;
-  box-shadow: 0 2px 8px rgba(132, 162, 130, 0.25);
-}
-
-[data-theme='light'] .bg-slate-950.rounded-\[10px\] {
-  background-color: #f0ece2 !important;
-}
-
-/* ---- Sign-in CTA buttons — Olive-to-Sage gradient ---- */
-[data-theme='light'] .bg-gradient-to-r.from-cyan-500.to-blue-600,
-[data-theme='light'] .bg-gradient-to-r.from-cyan-400.via-cyan-500.to-blue-600,
-[data-theme='light'] .bg-gradient-to-r.from-cyan-400.to-blue-600,
-[data-theme='light'] .bg-gradient-to-r.from-cyan-300.to-blue-500 {
-  background: linear-gradient(135deg, #84A282, #B8CFB3) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 16px rgba(132, 162, 130, 0.30) !important;
-}
-
-/* ---- System Mesh & chart progress bar ---- */
-[data-theme='light'] .bg-gradient-to-r.from-cyan-400.to-emerald-400 {
-  background: linear-gradient(90deg, #84A282, #B8CFB3) !important;
-}
-
-/* ---- Device card active border ---- */
-[data-theme='light'] .border-cyan-500\/50 {
-  border-color: rgba(132, 162, 130, 0.55) !important;
-}
-
-/* ---- "ON" button in room device list ---- */
-[data-theme='light'] button.bg-cyan-500.text-slate-950 {
-  background-color: #84A282 !important;
-  color: #ffffff !important;
-}
-
-/* ---- Filter pill active ---- */
-[data-theme='light'] button.bg-cyan-500.font-bold.text-slate-950 {
-  background-color: #84A282 !important;
-  color: #ffffff !important;
-}
-
-/* ---- Notification badge ---- */
-[data-theme='light'] span.bg-cyan-400.text-slate-950 {
-  background-color: #84A282 !important;
-  color: #ffffff !important;
-}
-
-/* ---- Security badge secure state ---- */
-[data-theme='light'] .bg-emerald-500\/10.border-emerald-500\/40 {
-  background-color: rgba(184, 207, 179, 0.28) !important;
-  border-color: rgba(132, 162, 130, 0.45) !important;
-}
-
-/* ---- Soft pink for rose/alert soft states ---- */
-[data-theme='light'] .text-rose-400 {
-  color: #c0687b !important;
-}
-
-[data-theme='light'] .text-rose-300 {
-  color: #a8556a !important;
-}
-
-[data-theme='light'] .bg-rose-500\/20.border-rose-500\/60 {
-  background-color: rgba(246, 226, 233, 0.60) !important;
-  border-color: rgba(192, 104, 123, 0.50) !important;
-}
-
-/* ---- Sidebar logo banner ---- */
-[data-theme='light'] .bg-slate-950\/90.border-cyan-500\/40 {
-  background-color: rgba(240, 236, 226, 0.95) !important;
-  border-color: rgba(184, 207, 179, 0.55) !important;
-}
-
-/* ---- WelcomeNote dark right card ---- */
-[data-theme='light'] .bg-slate-950\/80 {
-  background-color: rgba(240, 236, 226, 0.95) !important;
-}
-
-/* ---- Camera feed container ---- */
-[data-theme='light'] .bg-slate-950.border-cyan-500\/30.overflow-hidden {
-  background-color: #e8e2d5 !important;
-  border-color: rgba(132, 162, 130, 0.35) !important;
-}
-
-/* ---- Camera selection tab active ---- */
-[data-theme='light'] .bg-cyan-500\/20.border-cyan-500\/60 {
-  background-color: rgba(184, 207, 179, 0.30) !important;
-  border-color: rgba(132, 162, 130, 0.55) !important;
-}
-
-/* ====================================================================
-   END LIGHT MODE OVERRIDES
-   ==================================================================== */
-
-/* Futuristic HUD Typography */
+/* Apple SF Pro Display Typography */
 .hud-title {
   font-family: var(--font-hud);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: -0.02em;
 }
 
+.editorial-eyebrow {
+  font-family: var(--font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Apple Gradient Text */
 .cyan-gradient-text {
-  background: linear-gradient(135deg, #0284c7, #06b6d4, #2563eb);
+  background: linear-gradient(135deg, #0071E3, #5E5CE6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .cyan-gradient-text {
+  background: linear-gradient(135deg, #0A84FF, #64D2FF);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -741,22 +257,19 @@ body {
   left: 0;
   bottom: 0;
   right: 0;
-  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.2) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.04), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.04));
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(132, 162, 130, 0.05), rgba(0, 0, 0, 0.02), rgba(184, 207, 179, 0.05));
   z-index: 2;
   background-size: 100% 4px, 8px 100%;
   pointer-events: none;
 }
 
-/* Animations */
+/* Pulse Glow Keyframes */
 @keyframes pulse-glow {
-
-  0%,
-  100% {
-    box-shadow: 0 0 12px rgba(6, 182, 212, 0.4);
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(132, 162, 130, 0.3);
   }
-
   50% {
-    box-shadow: 0 0 28px rgba(6, 182, 212, 0.85);
+    box-shadow: 0 0 24px rgba(132, 162, 130, 0.65);
   }
 }
 
@@ -765,17 +278,43 @@ body {
 }
 
 @keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 .spin-slow {
   animation: spin-slow 16s linear infinite;
+}
+
+/* Apple iPhone iOS Spring & Page Animations */
+@keyframes iosSpringIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes iosPageEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ios-spring-in {
+  animation: iosSpringIn 0.38s cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.ios-page-enter {
+  animation: iosPageEnter 0.32s cubic-bezier(0.32, 0.72, 0, 1) both;
 }
 
 /* Custom Scrollbars */
@@ -789,16 +328,20 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.4);
-  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.20);
+  border-radius: 980px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.35);
 }
 
 /* Toggle Switch */
 .switch {
   position: relative;
   display: inline-block;
-  width: 50px;
-  height: 28px;
+  width: 48px;
+  height: 26px;
 }
 
 .switch input {
@@ -814,7 +357,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(148, 163, 184, 0.5);
+  background-color: rgba(184, 207, 179, 0.40);
   transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 34px;
   border: 1px solid var(--glass-border);
@@ -823,41 +366,389 @@ body {
 .slider:before {
   position: absolute;
   content: "";
-  height: 20px;
-  width: 20px;
+  height: 18px;
+  width: 18px;
   left: 3px;
   bottom: 3px;
-  background-color: #ffffff;
+  background-color: #FFFFFF;
   transition: .3s cubic-bezier(0.4, 0, 0.2, 1);
   border-radius: 50%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
 }
 
-input:checked+.slider {
-  background-color: var(--accent-cyan);
-  box-shadow: 0 0 15px rgba(6, 182, 212, 0.6);
+input:checked + .slider {
+  background-color: #34C759;
+  box-shadow: none;
+  border-color: #34C759;
 }
 
-input:checked+.slider:before {
+input:checked + .slider:before {
   transform: translateX(22px);
-  background-color: #0f172a;
+  background-color: #FFFFFF;
+}
+
+/* Range Slider */
+input[type="range"] {
+  accent-color: #0071E3 !important;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  background: #E5E5EA;
+}
+
+.dark input[type="range"]::-webkit-slider-runnable-track {
+  background: #2C2C2E;
 }
 
 /* ====================================================================
-   MOBILE & TABLET RESPONSIVE SAFEGUARDS
+   DARK MODE COMPREHENSIVE COMPONENT OVERRIDES
+   Ensures EVERY existing route and component adheres to Forest & Nature Palette
    ==================================================================== */
+
+/* Background Overrides */
+.dark .bg-slate-950,
+.dark .bg-slate-950\/95,
+.dark .bg-slate-950\/90,
+.dark .bg-slate-950\/85,
+.dark .bg-slate-950\/80,
+.dark .bg-slate-950\/70,
+.dark .bg-slate-950\/60,
+.dark [class*="bg-slate-950"] {
+  background-color: #121D18 !important;
+}
+
+.dark .bg-slate-900,
+.dark .bg-slate-900\/95,
+.dark .bg-slate-900\/90,
+.dark .bg-slate-900\/80,
+.dark .bg-slate-900\/70,
+.dark .bg-slate-900\/60,
+.dark .bg-slate-900\/50,
+.dark .bg-slate-900\/40,
+.dark [class*="bg-slate-900"] {
+  background-color: #1E3026 !important;
+}
+
+.dark .bg-slate-800,
+.dark .bg-slate-800\/95,
+.dark .bg-slate-800\/80,
+.dark .bg-slate-800\/70,
+.dark .bg-slate-800\/60,
+.dark [class*="bg-slate-800"] {
+  background-color: #263A2E !important;
+}
+
+.dark .bg-slate-700,
+.dark [class*="bg-slate-700"] {
+  background-color: #304638 !important;
+}
+
+/* Text Overrides in Dark Mode */
+.dark .text-slate-100,
+.dark .text-slate-200 {
+  color: #FEFAF3 !important;
+}
+
+.dark .text-slate-300 {
+  color: #DDE8DA !important;
+}
+
+.dark .text-slate-400 {
+  color: #B8CFB3 !important;
+}
+
+.dark .text-slate-500 {
+  color: #8FA68B !important;
+}
+
+/* Borders in Dark Mode */
+.dark .border-slate-800,
+.dark .border-slate-700,
+.dark [class*="border-slate-800"],
+.dark [class*="border-slate-700"] {
+  border-color: rgba(184, 207, 179, 0.22) !important;
+}
+
+.dark .border-cyan-500\/20,
+.dark .border-cyan-500\/30,
+.dark .border-cyan-500\/40,
+.dark .border-cyan-500\/50,
+.dark .border-cyan-500\/60,
+.dark .border-cyan-400\/40,
+.dark .border-cyan-400\/50 {
+  border-color: rgba(132, 162, 130, 0.38) !important;
+}
+
+.dark .border-blue-500\/20,
+.dark .border-blue-500\/30,
+.dark .border-blue-500\/40 {
+  border-color: rgba(184, 207, 179, 0.25) !important;
+}
+
+/* Cyan Tokens to Olive / Sage in Dark Mode */
+.dark .text-cyan-400,
+.dark .text-cyan-300 {
+  color: #84A282 !important;
+}
+
+.dark .text-cyan-200 {
+  color: #B8CFB3 !important;
+}
+
+.dark .bg-cyan-500,
+.dark .bg-cyan-400 {
+  background-color: #84A282 !important;
+  color: #FEFAF3 !important;
+}
+
+.dark .bg-cyan-500\/10,
+.dark .bg-cyan-500\/15,
+.dark .bg-cyan-500\/20,
+.dark .bg-cyan-500\/25,
+.dark .bg-cyan-500\/30 {
+  background-color: rgba(132, 162, 130, 0.22) !important;
+}
+
+/* Amber / Emerald / Purple Tones in Dark Mode */
+.dark .text-emerald-400,
+.dark .text-emerald-300 {
+  color: #84A282 !important;
+}
+
+.dark .bg-emerald-500\/10,
+.dark .bg-emerald-500\/15,
+.dark .bg-emerald-500\/20 {
+  background-color: rgba(132, 162, 130, 0.20) !important;
+  border-color: rgba(132, 162, 130, 0.35) !important;
+}
+
+.dark .text-amber-400,
+.dark .text-amber-300 {
+  color: #C4974E !important;
+}
+
+.dark .bg-amber-500\/10,
+.dark .bg-amber-500\/15,
+.dark .bg-amber-500\/20 {
+  background-color: rgba(196, 151, 78, 0.18) !important;
+  border-color: rgba(196, 151, 78, 0.35) !important;
+}
+
+.dark .text-purple-400,
+.dark .text-purple-300 {
+  color: #F6E2E9 !important;
+}
+
+.dark .bg-purple-500\/10,
+.dark .bg-purple-500\/15,
+.dark .bg-purple-500\/20 {
+  background-color: rgba(246, 226, 233, 0.16) !important;
+  border-color: rgba(246, 226, 233, 0.30) !important;
+}
+
+/* Primary Button Gradients in Dark Mode */
+.dark .bg-gradient-to-r.from-cyan-500.to-blue-600,
+.dark .bg-gradient-to-r.from-cyan-400.via-cyan-500.to-blue-600,
+.dark .bg-gradient-to-r.from-cyan-400.to-blue-600,
+.dark .bg-gradient-to-r.from-cyan-300.to-blue-500 {
+  background: #0A84FF !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 14px rgba(10, 132, 255, 0.28) !important;
+}
+
+.dark .bg-gradient-to-r.from-cyan-500.to-blue-600:hover,
+.dark .bg-gradient-to-r.from-cyan-400.to-blue-600:hover {
+  background: #0071E3 !important;
+}
+
+/* Input Fields in Dark Mode */
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #161617 !important;
+  color: #F5F5F7 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: #86868B !important;
+}
+
+.dark input:focus,
+.dark select:focus,
+.dark textarea:focus {
+  border-color: #0A84FF !important;
+  box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25) !important;
+}
+
+/* Tables in Dark Mode */
+.dark table thead tr {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+.dark table tbody tr:hover {
+  background-color: rgba(48, 70, 56, 0.50) !important;
+}
+
+.dark .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(184, 207, 179, 0.20) !important;
+}
+
+.dark table td,
+.dark table th {
+  color: #DDE8DA;
+}
+
+/* Modals in Dark Mode */
+.dark .bg-slate-950\/70,
+.dark .bg-slate-950\/80 {
+  background-color: rgba(16, 25, 20, 0.75) !important;
+  backdrop-filter: blur(8px);
+}
+
+/* ====================================================================
+   LIGHT MODE COMPREHENSIVE COMPONENT OVERRIDES
+   Warm Cream #FEFAF3 / Soft Sage / Clean Surfaces / Soft Pink Selected Nav
+   ==================================================================== */
+[data-theme='light'] .text-slate-100,
+[data-theme='light'] .text-slate-200 {
+  color: #1E2E1F !important;
+}
+
+[data-theme='light'] .text-slate-300 {
+  color: #3D5240 !important;
+}
+
+[data-theme='light'] .text-slate-400 {
+  color: #6A806C !important;
+}
+
+[data-theme='light'] .text-slate-500 {
+  color: #8FA68B !important;
+}
+
+[data-theme='light'] .bg-slate-950,
+[data-theme='light'] .bg-slate-900 {
+  background-color: #F4F8F3 !important;
+}
+
+[data-theme='light'] [class*="bg-slate-950"],
+[data-theme='light'] [class*="bg-slate-900"] {
+  background-color: rgba(244, 248, 243, 0.94) !important;
+}
+
+[data-theme='light'] .bg-slate-800 {
+  background-color: #E8F0E6 !important;
+}
+
+[data-theme='light'] [class*="bg-slate-800"] {
+  background-color: rgba(232, 240, 230, 0.88) !important;
+}
+
+[data-theme='light'] .border-slate-800,
+[data-theme='light'] .border-slate-700,
+[data-theme='light'] [class*="border-slate-800"],
+[data-theme='light'] [class*="border-slate-700"] {
+  border-color: #D8E8D5 !important;
+}
+
+[data-theme='light'] .border-cyan-500\/20,
+[data-theme='light'] .border-cyan-500\/30,
+[data-theme='light'] .border-cyan-500\/40,
+[data-theme='light'] .border-cyan-500\/50,
+[data-theme='light'] .border-cyan-400\/40,
+[data-theme='light'] .border-cyan-400\/50 {
+  border-color: rgba(132, 162, 130, 0.35) !important;
+}
+
+[data-theme='light'] .border-blue-500\/20,
+[data-theme='light'] .border-blue-500\/30 {
+  border-color: rgba(184, 207, 179, 0.45) !important;
+}
+
+[data-theme='light'] .text-cyan-400,
+[data-theme='light'] .text-cyan-300 {
+  color: #84A282 !important;
+}
+
+[data-theme='light'] .bg-cyan-500,
+[data-theme='light'] .bg-cyan-400 {
+  background-color: #84A282 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme='light'] .bg-cyan-500\/10,
+[data-theme='light'] .bg-cyan-500\/15,
+[data-theme='light'] .bg-cyan-500\/20 {
+  background-color: rgba(184, 207, 179, 0.22) !important;
+}
+
+/* Primary Button Gradients in Light Mode */
+[data-theme='light'] .bg-gradient-to-r.from-cyan-500.to-blue-600,
+[data-theme='light'] .bg-gradient-to-r.from-cyan-400.via-cyan-500.to-blue-600,
+[data-theme='light'] .bg-gradient-to-r.from-cyan-400.to-blue-600,
+[data-theme='light'] .bg-gradient-to-r.from-cyan-300.to-blue-500 {
+  background: #0071E3 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 10px rgba(0, 113, 227, 0.25) !important;
+}
+
+[data-theme='light'] .bg-gradient-to-r.from-cyan-500.to-blue-600:hover,
+[data-theme='light'] .bg-gradient-to-r.from-cyan-400.to-blue-600:hover {
+  background: #0077ED !important;
+}
+
+/* Light Mode Inputs */
+[data-theme='light'] input,
+[data-theme='light'] select,
+[data-theme='light'] textarea {
+  background-color: #FFFFFF !important;
+  color: #1D1D1F !important;
+  border-color: #D2D2D7 !important;
+}
+
+[data-theme='light'] input::placeholder,
+[data-theme='light'] textarea::placeholder {
+  color: #86868B !important;
+}
+
+[data-theme='light'] input:focus,
+[data-theme='light'] select:focus,
+[data-theme='light'] textarea:focus {
+  border-color: #0071E3 !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18) !important;
+}
+
+/* Light Mode Tables */
+[data-theme='light'] table thead tr {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme='light'] table tbody tr:hover {
+  background-color: rgba(0, 113, 227, 0.04) !important;
+}
+
+[data-theme='light'] .divide-slate-800\/60 > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme='light'] table td,
+[data-theme='light'] table th {
+  color: #424245;
+}
+
+/* Mobile & Tablet Safeguards */
 html,
 body {
   max-width: 100vw;
   overflow-x: hidden;
 }
 
-/* Custom Horizontal Touch Scrollbar styling */
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Hide scrollbar utility for clean mobile button bars */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -867,7 +758,6 @@ body {
   scrollbar-width: none;
 }
 
-/* Touch optimization for mobile buttons & switches */
 @media (max-width: 640px) {
   .hud-title {
     letter-spacing: 0.04em;

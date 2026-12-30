@@ -2,12 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { soundEffects } from '../../utils/soundEffects';
 import { 
-  Mic, MicOff, Volume2, Sparkles, Cpu, CheckCircle2, 
-  Tv, Wind, Fan, DoorClosed, Lock, ShieldAlert, Send, Bot, User 
+  Mic, Sparkles, Fan, Wind, Tv, DoorClosed, Lock, Send, Bot, User, CheckCircle2 
 } from 'lucide-react';
+import { P, panel, subPanel, headerStyle, mutedStyle, accentStyle, inputStyle } from '../../utils/palette';
 
 export const VoiceControl = () => {
-  const { devices, toggleDevice, security, fetchSecurity } = useApp();
+  const { devices, toggleDevice, security, fetchSecurity, theme } = useApp();
+  const isLight = theme === 'light';
   const [isListening, setIsListening] = useState(false);
   const [voiceText, setVoiceText] = useState('');
   const [chatInput, setChatInput] = useState('');
@@ -32,7 +33,6 @@ export const VoiceControl = () => {
       const utterance = new SpeechSynthesisUtterance(text);
       
       const voices = window.speechSynthesis.getVoices();
-      // Select an attractive, sweet, warm female voice
       const sweetVoice = voices.find(v => 
         (v.name.includes('Google UK English Female') || 
          v.name.includes('Google US English') ||
@@ -49,7 +49,7 @@ export const VoiceControl = () => {
       }
 
       utterance.rate = 0.96;
-      utterance.pitch = 1.18; // Sweet, attractive, friendly pitch
+      utterance.pitch = 1.18;
       window.speechSynthesis.speak(utterance);
     }
   };
@@ -60,7 +60,6 @@ export const VoiceControl = () => {
     setVoiceText(rawCmd);
     setLastExecutedCmd(rawCmd);
     let matchedResponse = '';
-    let isSuccess = true;
     let isDeviceOn = true;
 
     // 1. Ceiling Fan Command
@@ -162,14 +161,12 @@ export const VoiceControl = () => {
       matchedResponse = `NEXUS AI Assistant processed command: "${rawCmd}". Virtual home telemetry updated.`;
     }
 
-    // Play synthesized sound effect
     soundEffects.playSuccessSound();
     soundEffects.playToggleSound(isDeviceOn);
 
     setAiResponse(matchedResponse);
     speakText(matchedResponse);
 
-    // Append to conversation chat history
     setChatHistory(prev => [
       ...prev,
       { sender: 'user', text: rawCmd },
@@ -220,13 +217,13 @@ export const VoiceControl = () => {
   return (
     <div className="space-y-6">
       {/* HUD Header */}
-      <div className="glass-panel p-6 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 flex flex-wrap items-center justify-between gap-4 transition-colors" style={panel(isLight)}>
         <div>
-          <h2 className="hud-title text-xl font-extrabold text-cyan-400 flex items-center gap-3">
-            <Bot className="w-6 h-6 text-cyan-400" />
+          <h2 className="hud-title text-xl font-extrabold flex items-center gap-3" style={{ color: isLight ? P.oliveDark : P.sage }}>
+            <Bot className="w-6 h-6" style={{ color: isLight ? P.oliveDark : P.sage }} />
             NEXUS AI Voice Assistant & Virtual Home HUD
           </h2>
-          <p className="text-xs text-slate-300 mt-1 font-medium">
+          <p className="text-xs mt-1 font-medium" style={mutedStyle(isLight)}>
             Natural voice chat AI integrated directly with 3D Virtual Home appliances & audio feedback chimes.
           </p>
         </div>
@@ -235,20 +232,28 @@ export const VoiceControl = () => {
       {/* Main HUD Section */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left Column: Mic Visualizer & Presets */}
-        <div className="lg:col-span-1 glass-panel p-6 border border-slate-800 flex flex-col items-center justify-between space-y-6 text-center">
-          <div className="hud-title text-xs font-black text-cyan-400 tracking-wider">
+        <div className="lg:col-span-1 p-6 flex flex-col items-center justify-between space-y-6 text-center transition-colors" style={panel(isLight)}>
+          <div className="hud-title text-xs font-black tracking-wider" style={{ color: isLight ? P.oliveDark : P.sage }}>
             {isListening ? 'VOICE RECOGNITION ACTIVE' : 'NEXUS AI VOICE ENGINE'}
           </div>
 
           <div className="relative">
             <div className={`w-36 h-36 rounded-full flex items-center justify-center border-4 transition-all duration-500 ${
               isListening
-                ? 'border-cyan-400 shadow-2xl shadow-cyan-400/80 scale-110 animate-pulse'
-                : 'border-cyan-500/30 bg-slate-950/80 hover:border-cyan-400/60'
-            }`}>
+                ? 'scale-110 animate-pulse'
+                : 'hover:scale-105'
+            }`} style={{
+              borderColor: isListening ? P.olive : (isLight ? 'rgba(0, 113, 227, 0.40)' : 'rgba(0, 0, 0, 0.30)'),
+              background: isLight ? 'rgba(255, 255, 255, 0.90)' : P.darkSidebar,
+              boxShadow: isListening ? '0 0 28px rgba(0, 113, 227, 0.65)' : 'none',
+            }}>
               <button
                 onClick={toggleListening}
-                className="w-24 h-24 rounded-full bg-gradient-to-tr from-cyan-400 via-cyan-500 to-blue-600 flex items-center justify-center text-slate-950 shadow-xl transition-transform hover:scale-105"
+                className="w-24 h-24 rounded-full flex items-center justify-center text-white shadow-xl transition-transform hover:scale-105"
+                style={{
+                  background: `linear-gradient(135deg, ${P.olive}, ${P.oliveDark})`,
+                  boxShadow: '0 4px 18px rgba(0, 113, 227, 0.40)',
+                }}
                 title="Click to Speak"
               >
                 {isListening ? <Mic className="w-10 h-10 animate-bounce" /> : <Mic className="w-10 h-10" />}
@@ -257,19 +262,19 @@ export const VoiceControl = () => {
           </div>
 
           <div className="space-y-2 w-full">
-            <div className="text-[11px] font-bold text-slate-400">
+            <div className="text-[11px] font-bold" style={mutedStyle(isLight)}>
               {isListening ? 'Speak now into microphone...' : 'Click microphone to speak or pick preset below'}
             </div>
             {lastExecutedCmd && (
-              <div className="text-[11px] text-emerald-400 font-bold flex items-center justify-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" /> "{lastExecutedCmd}"
+              <div className="text-[11px] font-bold flex items-center justify-center gap-1" style={{ color: isLight ? P.oliveDark : P.sage }}>
+                <CheckCircle2 className="w-3.5 h-3.5" /> "{lastExecutedCmd}"
               </div>
             )}
           </div>
 
           {/* Quick Voice Command Buttons */}
-          <div className="w-full pt-4 border-t border-slate-800">
-            <div className="text-[10px] uppercase font-black text-slate-400 hud-title mb-3">
+          <div className="w-full pt-4" style={{ borderTop: isLight ? '1px solid rgba(0, 0, 0, 0.45)' : `1px solid ${P.darkBorder}` }}>
+            <div className="text-[10px] uppercase font-black hud-title mb-3" style={mutedStyle(isLight)}>
               Instant Command Buttons
             </div>
             <div className="grid grid-cols-2 gap-2">
@@ -288,9 +293,20 @@ export const VoiceControl = () => {
                   <button
                     key={item.label}
                     onClick={() => executeVoiceCommand(item.cmd)}
-                    className="p-2.5 rounded-xl bg-slate-950/80 hover:bg-cyan-500/20 border border-slate-800 hover:border-cyan-500/40 text-[11px] font-bold text-slate-200 transition-all flex items-center justify-start gap-2 shadow-sm"
+                    className="p-2.5 rounded-xl text-[11px] font-bold transition-all flex items-center justify-start gap-2 shadow-sm"
+                    style={{
+                      background: isLight ? 'rgba(0, 0, 0, 0.18)' : P.darkCard,
+                      border: isLight ? '1px solid rgba(0, 113, 227, 0.30)' : `1px solid ${P.darkBorder}`,
+                      color: isLight ? P.textPrimary : P.darkTextPrimary,
+                    }}
+                    onMouseEnter={e => {
+                      e.currentTarget.style.background = isLight ? 'rgba(0, 0, 0, 0.32)' : P.darkCardHover;
+                    }}
+                    onMouseLeave={e => {
+                      e.currentTarget.style.background = isLight ? 'rgba(0, 0, 0, 0.18)' : P.darkCard;
+                    }}
                   >
-                    <Icon className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
+                    <Icon className="w-3.5 h-3.5 flex-shrink-0" style={{ color: isLight ? P.oliveDark : P.sage }} />
                     <span className="truncate">{item.label}</span>
                   </button>
                 );
@@ -300,12 +316,18 @@ export const VoiceControl = () => {
         </div>
 
         {/* Right Column: Interactive AI Voice Chat Trajectory Stream */}
-        <div className="lg:col-span-2 glass-panel p-6 border border-slate-800 flex flex-col justify-between h-[540px]">
-          <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
-            <div className="hud-title text-xs font-black text-cyan-400 flex items-center gap-2">
-              <Bot className="w-4 h-4 text-cyan-400" /> NEXUS AI Voice Assistant Chat Trajectory
+        <div className="lg:col-span-2 p-6 flex flex-col justify-between h-[540px] transition-colors" style={panel(isLight)}>
+          <div className="flex items-center justify-between pb-3 mb-3" style={{
+            borderBottom: isLight ? '1px solid rgba(0, 0, 0, 0.45)' : `1px solid ${P.darkBorder}`
+          }}>
+            <div className="hud-title text-xs font-black flex items-center gap-2" style={{ color: isLight ? P.oliveDark : P.sage }}>
+              <Bot className="w-4 h-4" /> NEXUS AI Voice Assistant Chat Trajectory
             </div>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold border border-emerald-500/40">
+            <span className="text-[10px] px-2 py-0.5 rounded font-bold" style={{
+              background: isLight ? 'rgba(0, 113, 227, 0.20)' : 'rgba(0, 113, 227, 0.25)',
+              color: isLight ? P.oliveDark : P.sage,
+              border: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : `1px solid ${P.darkBorder}`,
+            }}>
               Virtual Home Sync Active
             </span>
           </div>
@@ -317,16 +339,27 @@ export const VoiceControl = () => {
                 key={idx}
                 className={`flex items-start gap-3 ${msg.sender === 'user' ? 'flex-row-reverse' : ''}`}
               >
-                <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold ${
-                  msg.sender === 'user' ? 'bg-cyan-500 text-slate-950' : 'bg-blue-600/30 text-cyan-300 border border-cyan-500/40'
-                }`}>
+                <div className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold" style={msg.sender === 'user' ? {
+                  background: P.olive,
+                  color: '#FFFFFF',
+                } : {
+                  background: isLight ? 'rgba(0, 0, 0, 0.28)' : P.darkElevated,
+                  color: isLight ? P.oliveDark : P.sage,
+                  border: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : `1px solid ${P.darkBorder}`,
+                }}>
                   {msg.sender === 'user' ? <User className="w-4 h-4" /> : <Bot className="w-4 h-4" />}
                 </div>
-                <div className={`max-w-[80%] p-3.5 rounded-2xl text-xs leading-relaxed shadow-md ${
-                  msg.sender === 'user'
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-extrabold rounded-tr-none'
-                    : 'bg-slate-950/90 border border-slate-800 text-slate-100 font-medium rounded-tl-none'
-                }`}>
+                <div className="max-w-[80%] p-3.5 rounded-2xl text-xs leading-relaxed shadow-sm" style={msg.sender === 'user' ? {
+                  background: `linear-gradient(135deg, ${P.olive}, ${P.oliveDark})`,
+                  color: '#FFFFFF',
+                  fontWeight: '600',
+                  borderTopRightRadius: '0px',
+                } : {
+                  background: isLight ? 'rgba(255, 255, 255, 0.90)' : P.darkCard,
+                  border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+                  color: isLight ? P.textPrimary : P.darkTextPrimary,
+                  borderTopLeftRadius: '0px',
+                }}>
                   {msg.text}
                 </div>
               </div>
@@ -334,17 +367,25 @@ export const VoiceControl = () => {
           </div>
 
           {/* Chat Input Bar */}
-          <form onSubmit={handleChatSubmit} className="pt-4 border-t border-slate-800 flex items-center gap-2">
+          <form onSubmit={handleChatSubmit} className="pt-4 flex items-center gap-2" style={{
+            borderTop: isLight ? '1px solid rgba(0, 0, 0, 0.45)' : `1px solid ${P.darkBorder}`
+          }}>
             <input
               type="text"
               placeholder="Type or speak a command (e.g. 'Turn on ceiling fan', 'Turn off lights')..."
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
-              className="flex-1 px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+              className="flex-1 px-4 py-3 rounded-xl text-xs focus:outline-none"
+              style={inputStyle(isLight)}
             />
             <button
               type="submit"
-              className="px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-300 hover:to-blue-500 text-slate-950 font-extrabold text-xs shadow-lg shadow-cyan-500/25 transition-transform hover:scale-105 flex items-center gap-1.5"
+              className="px-5 py-3 rounded-xl font-extrabold text-xs shadow-md transition-transform hover:scale-105 flex items-center gap-1.5"
+              style={{
+                background: `linear-gradient(135deg, ${P.olive}, ${P.oliveDark})`,
+                color: '#FFFFFF',
+                boxShadow: '0 4px 16px rgba(0, 113, 227, 0.30)',
+              }}
             >
               <span>Send</span>
               <Send className="w-3.5 h-3.5" />

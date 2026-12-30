@@ -2,11 +2,13 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { 
   Shield, ShieldAlert, Lock, Unlock, Camera, 
-  AlertTriangle, BellRing, Eye, RefreshCw, Download, Radio, MapPin
+  AlertTriangle, BellRing, Download, Radio
 } from 'lucide-react';
+import { P, panel, subPanel, headerStyle, mutedStyle, modalOverlay, badge } from '../../utils/palette';
 
 export const SecurityPanel = () => {
-  const { security, fetchSecurity, addToast, notifications } = useApp();
+  const { security, fetchSecurity, addToast, notifications, theme } = useApp();
+  const isLight = theme === 'light';
   const [activeCam, setActiveCam] = useState('CAM-01: Front Entrance');
   const [showPinModal, setShowPinModal] = useState(false);
   const [inputPin, setInputPin] = useState('');
@@ -99,13 +101,13 @@ export const SecurityPanel = () => {
   return (
     <div className="space-y-6">
       {/* Security Header Banner */}
-      <div className="glass-panel p-6 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 flex flex-wrap items-center justify-between gap-4 transition-colors" style={panel(isLight)}>
         <div>
-          <h2 className="hud-title text-xl font-extrabold text-cyan-400 flex items-center gap-3">
-            <Shield className="w-6 h-6 text-cyan-400" />
+          <h2 className="hud-title text-xl font-extrabold flex items-center gap-3" style={{ color: isLight ? P.oliveDark : P.sage }}>
+            <Shield className="w-6 h-6" style={{ color: isLight ? P.oliveDark : P.sage }} />
             Home Perimeter Defense HUD • Lucknow Villa
           </h2>
-          <p className="text-xs text-slate-300 mt-1 font-medium">
+          <p className="text-xs mt-1 font-medium" style={mutedStyle(isLight)}>
             Biometric door locking, multi-angle camera feeds, and automated intruder warning system.
           </p>
         </div>
@@ -114,11 +116,16 @@ export const SecurityPanel = () => {
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
           <button
             onClick={() => setShowPinModal(true)}
-            className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-black transition-all shadow-lg ${
-              security.doorLocked
-                ? 'bg-emerald-500/20 border border-emerald-500/50 text-emerald-300'
-                : 'bg-rose-500/20 border border-rose-500/50 text-rose-300 animate-pulse'
-            }`}
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-black transition-all shadow-md"
+            style={security.doorLocked ? {
+              background: isLight ? 'rgba(0, 0, 0, 0.28)' : 'rgba(0, 113, 227, 0.25)',
+              border: isLight ? '1px solid rgba(0, 113, 227, 0.45)' : '1px solid rgba(0, 113, 227, 0.50)',
+              color: isLight ? P.oliveDark : P.sage,
+            } : {
+              background: isLight ? 'rgba(0, 113, 227, 0.70)' : 'rgba(255, 59, 48, 0.25)',
+              border: '1px solid rgba(255, 59, 48, 0.50)',
+              color: isLight ? P.roseDark : '#F6A5B5',
+            }}
           >
             {security.doorLocked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
             <span>{security.doorLocked ? 'Door Locked (Secure)' : 'Door Unlocked'}</span>
@@ -126,11 +133,17 @@ export const SecurityPanel = () => {
 
           <button
             onClick={handleToggleAlarm}
-            className={`flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-black border transition-all ${
-              security.alarmActive
-                ? 'bg-rose-600 text-white border-rose-400 shadow-lg shadow-rose-500/40'
-                : 'bg-slate-900 border-slate-700 text-slate-300 hover:bg-slate-800'
-            }`}
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-black border transition-all"
+            style={security.alarmActive ? {
+              background: P.rose,
+              color: '#FFFFFF',
+              borderColor: 'rgba(255, 255, 255, 0.4)',
+              boxShadow: '0 4px 14px rgba(255, 59, 48, 0.45)',
+            } : {
+              background: isLight ? 'rgba(0, 0, 0, 0.20)' : P.darkElevated,
+              borderColor: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : P.darkBorder,
+              color: isLight ? P.textSecondary : P.darkTextSecondary,
+            }}
           >
             <BellRing className="w-4 h-4" />
             <span>Alarm: {security.alarmActive ? 'ON (ACTIVE)' : 'OFF (STANDBY)'}</span>
@@ -138,7 +151,12 @@ export const SecurityPanel = () => {
 
           <button
             onClick={handleSimulateMotion}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30 text-xs font-black transition-all"
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-4 sm:px-5 py-2.5 rounded-2xl text-xs font-black transition-all"
+            style={{
+              background: isLight ? 'rgba(196, 151, 78, 0.16)' : 'rgba(196, 151, 78, 0.22)',
+              border: isLight ? '1px solid rgba(196, 151, 78, 0.35)' : '1px solid rgba(196, 151, 78, 0.40)',
+              color: isLight ? P.amberDark : '#E2B772',
+            }}
           >
             <AlertTriangle className="w-4 h-4" />
             <span>Simulate Motion Sensor</span>
@@ -149,47 +167,67 @@ export const SecurityPanel = () => {
       {/* Main Grid: Live Camera Stream Visualizer + Audit Logs */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Left 2 Cols: HUD Camera Stream Visualizer */}
-        <div className="lg:col-span-2 glass-panel p-4 sm:p-6 border border-slate-800 space-y-4">
+        <div className="lg:col-span-2 p-4 sm:p-6 space-y-4 transition-colors" style={panel(isLight)}>
           <div className="flex items-center justify-between">
-            <h3 className="hud-title text-sm font-extrabold text-cyan-400 flex items-center gap-2">
-              <Camera className="w-4 h-4 text-cyan-400" />
+            <h3 className="hud-title text-sm font-extrabold flex items-center gap-2" style={{ color: isLight ? P.oliveDark : P.sage }}>
+              <Camera className="w-4 h-4" style={{ color: isLight ? P.oliveDark : P.sage }} />
               {currentCam.name}
             </h3>
             <div className="flex items-center gap-3">
               <button
                 onClick={handleCaptureSnapshot}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-cyan-300 text-[11px] font-bold transition-all"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition-all"
+                style={{
+                  background: isLight ? 'rgba(0, 0, 0, 0.25)' : P.darkElevated,
+                  border: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : `1px solid ${P.darkBorder}`,
+                  color: isLight ? P.oliveDark : P.sage,
+                }}
               >
                 <Download className="w-3.5 h-3.5" /> Snapshot
               </button>
-              <span className="text-[10px] font-black px-2.5 py-1 rounded-md bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> {currentCam.status}
+              <span className="text-[10px] font-black px-2.5 py-1 rounded-md flex items-center gap-1.5" style={{
+                background: isLight ? 'rgba(0, 113, 227, 0.70)' : 'rgba(255, 59, 48, 0.22)',
+                color: isLight ? P.roseDark : '#F6A5B5',
+                border: isLight ? '1px solid rgba(255, 59, 48, 0.40)' : '1px solid rgba(255, 59, 48, 0.45)',
+              }}>
+                <span className="w-2 h-2 rounded-full animate-ping" style={{ background: P.rose }}></span> {currentCam.status}
               </span>
             </div>
           </div>
 
           {/* Camera Stream Visualizer */}
-          <div className="relative w-full h-64 sm:h-80 lg:h-96 rounded-3xl bg-slate-950 border border-cyan-500/30 overflow-hidden scanline-overlay flex items-center justify-center shadow-2xl">
+          <div className="relative w-full h-64 sm:h-80 lg:h-96 rounded-3xl overflow-hidden scanline-overlay flex items-center justify-center shadow-2xl transition-colors" style={{
+            background: isLight ? '#EAE3D2' : '#121D18',
+            border: isLight ? '1px solid rgba(0, 113, 227, 0.45)' : `1px solid ${P.darkBorder}`,
+          }}>
             <img
               src={currentCam.image}
               alt={currentCam.name}
-              className="w-full h-full object-cover opacity-60 filter contrast-125 saturate-75"
+              className="w-full h-full object-cover opacity-65 filter contrast-125 saturate-75"
             />
 
             {/* Target Crosshairs Overlay */}
-            <div className="absolute inset-0 border border-cyan-500/20 pointer-events-none flex items-center justify-center">
-              <div className="w-24 h-24 border border-cyan-400/40 rounded-full flex items-center justify-center">
-                <div className="w-3 h-3 bg-cyan-400 rounded-full animate-ping"></div>
+            <div className="absolute inset-0 pointer-events-none flex items-center justify-center" style={{
+              border: isLight ? '1px solid rgba(0, 113, 227, 0.25)' : '1px solid rgba(0, 0, 0, 0.20)'
+            }}>
+              <div className="w-24 h-24 rounded-full flex items-center justify-center" style={{
+                border: isLight ? '1px solid rgba(0, 113, 227, 0.50)' : '1px solid rgba(0, 0, 0, 0.45)'
+              }}>
+                <div className="w-3 h-3 rounded-full animate-ping" style={{ background: P.olive }}></div>
               </div>
             </div>
 
-            <div className="absolute top-4 left-4 text-[11px] hud-title text-cyan-300 font-bold bg-slate-950/80 px-3.5 py-1.5 rounded-xl border border-cyan-500/40 flex items-center gap-2">
-              <Radio className="w-3.5 h-3.5 text-rose-400 animate-pulse" />
+            <div className="absolute top-4 left-4 text-[11px] hud-title font-bold px-3.5 py-1.5 rounded-xl flex items-center gap-2" style={{
+              background: isLight ? 'rgba(255, 255, 255, 0.95)' : 'rgba(30, 48, 38, 0.92)',
+              border: isLight ? '1px solid rgba(0, 113, 227, 0.40)' : `1px solid ${P.darkBorder}`,
+              color: isLight ? P.textPrimary : P.darkTextPrimary,
+            }}>
+              <Radio className="w-3.5 h-3.5 animate-pulse" style={{ color: P.rose }} />
               <span>REC ● {currentCam.name} • Lucknow, UP</span>
             </div>
 
             {security.motionDetected && (
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-rose-600/90 text-white px-8 py-4 rounded-3xl font-black hud-title border-2 border-white animate-bounce shadow-2xl flex items-center gap-3">
+              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white px-8 py-4 rounded-3xl font-black hud-title border-2 border-white animate-bounce shadow-2xl flex items-center gap-3" style={{ background: P.rose }}>
                 <ShieldAlert className="w-7 h-7" /> INTRUDER MOTION DETECTED
               </div>
             )}
@@ -201,38 +239,50 @@ export const SecurityPanel = () => {
               <button
                 key={cam.id}
                 onClick={() => setActiveCam(cam.name)}
-                className={`p-3.5 rounded-2xl border text-left transition-all ${
-                  activeCam === cam.name
-                    ? 'bg-cyan-500/20 border-cyan-500/60 text-cyan-300 shadow-lg shadow-cyan-500/20'
-                    : 'bg-slate-950/60 border-slate-800 text-slate-400 hover:text-slate-200'
-                }`}
+                className="p-3.5 rounded-2xl border text-left transition-all"
+                style={activeCam === cam.name ? {
+                  background: isLight ? 'rgba(0, 0, 0, 0.28)' : P.darkElevated,
+                  borderColor: isLight ? 'rgba(0, 113, 227, 0.60)' : 'rgba(0, 113, 227, 0.60)',
+                  color: isLight ? P.oliveDark : P.sage,
+                  boxShadow: '0 4px 12px rgba(0, 113, 227, 0.20)',
+                } : {
+                  background: isLight ? 'rgba(244, 248, 243, 0.60)' : P.darkCard,
+                  borderColor: isLight ? 'rgba(0, 0, 0, 0.35)' : P.darkBorder,
+                  color: isLight ? P.textMuted : P.darkTextMuted,
+                }}
               >
                 <div className="text-xs font-black">{cam.id}</div>
-                <div className="text-[11px] text-slate-300 font-semibold mt-0.5">{cam.location}</div>
+                <div className="text-[11px] font-semibold mt-0.5 truncate" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>{cam.location}</div>
               </button>
             ))}
           </div>
         </div>
 
         {/* Right Col: Security Intruder Alerts & Event Log */}
-        <div className="glass-panel p-6 border border-slate-800 space-y-4">
-          <h3 className="hud-title text-sm font-extrabold text-cyan-400 flex items-center gap-2">
-            <ShieldAlert className="w-4 h-4 text-cyan-400" />
+        <div className="p-6 space-y-4 transition-colors" style={panel(isLight)}>
+          <h3 className="hud-title text-sm font-extrabold flex items-center gap-2" style={{ color: isLight ? P.oliveDark : P.sage }}>
+            <ShieldAlert className="w-4 h-4" style={{ color: isLight ? P.oliveDark : P.sage }} />
             Security Audit Logs
           </h3>
 
           <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
             {notifications.filter(n => n.type === 'SECURITY').map((n, idx) => (
-              <div key={n._id || idx} className="p-3.5 rounded-2xl bg-slate-950/80 border border-slate-800 text-xs">
-                <div className="flex items-center justify-between text-rose-400 font-bold mb-1">
+              <div key={n._id || idx} className="p-3.5 rounded-2xl text-xs transition-colors" style={{
+                background: isLight ? 'rgba(0, 0, 0, 0.16)' : P.darkCard,
+                border: isLight ? '1px solid rgba(0, 113, 227, 0.28)' : `1px solid ${P.darkBorder}`,
+              }}>
+                <div className="flex items-center justify-between font-bold mb-1" style={{ color: isLight ? P.roseDark : '#F6A5B5' }}>
                   <span>{n.type} ALERT</span>
-                  <span className="text-[10px] text-slate-400">
+                  <span className="text-[10px]" style={mutedStyle(isLight)}>
                     {new Date(n.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
-                <p className="text-slate-200 text-[11px] font-medium leading-relaxed">{n.message}</p>
+                <p className="text-[11px] font-medium leading-relaxed" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{n.message}</p>
               </div>
             ))}
+            {notifications.filter(n => n.type === 'SECURITY').length === 0 && (
+              <p className="text-xs text-center py-6" style={mutedStyle(isLight)}>No security alerts recorded. All perimeters secure.</p>
+            )}
           </div>
         </div>
       </div>
@@ -241,15 +291,22 @@ export const SecurityPanel = () => {
       {showPinModal && (
         <div 
           onClick={() => setShowPinModal(false)}
-          className="fixed inset-0 z-50 bg-slate-950/70 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4"
+          style={modalOverlay(isLight)}
         >
           <div 
             onClick={(e) => e.stopPropagation()}
-            className="glass-panel p-6 sm:p-8 w-full max-w-sm border border-cyan-500/40 shadow-2xl rounded-3xl space-y-5 animate-in zoom-in-95"
+            className="p-6 sm:p-8 w-full max-w-sm shadow-2xl rounded-3xl space-y-5 animate-in zoom-in-95"
+            style={{
+              background: isLight ? 'rgba(255, 255, 255, 0.98)' : P.darkSidebar,
+              border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+            }}
           >
             <div className="text-center space-y-1">
-              <h3 className="hud-title text-lg font-extrabold text-cyan-400">Door Lock Security PIN</h3>
-              <p className="text-xs text-slate-400 font-medium">Default Verification PIN Code: <strong className="text-cyan-300">1234</strong></p>
+              <h3 className="hud-title text-lg font-extrabold" style={{ color: isLight ? P.oliveDark : P.sage }}>Door Lock Security PIN</h3>
+              <p className="text-xs font-medium" style={mutedStyle(isLight)}>Default Verification PIN Code: <strong style={{ color: isLight ? P.oliveDark : P.sage }}>1234</strong></p>
             </div>
 
             <input
@@ -258,21 +315,35 @@ export const SecurityPanel = () => {
               placeholder="••••"
               value={inputPin}
               onChange={(e) => setInputPin(e.target.value)}
-              className="w-full text-center text-2xl font-black tracking-widest py-3.5 rounded-2xl bg-slate-950 border border-cyan-500/50 text-cyan-300 focus:outline-none"
+              className="w-full text-center text-2xl font-black tracking-widest py-3.5 rounded-2xl focus:outline-none"
+              style={{
+                background: isLight ? '#FFFFFF' : P.darkCard,
+                border: isLight ? '1px solid #D2D2D7' : '1px solid rgba(0, 113, 227, 0.45)',
+                color: isLight ? P.textPrimary : P.darkTextPrimary,
+              }}
             />
 
-            {pinError && <p className="text-xs text-rose-400 text-center font-bold">{pinError}</p>}
+            {pinError && <p className="text-xs text-center font-bold" style={{ color: P.rose }}>{pinError}</p>}
 
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => setShowPinModal(false)}
-                className="py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold"
+                className="py-3 rounded-2xl text-xs font-bold transition-colors"
+                style={{
+                  background: isLight ? 'rgba(0, 0, 0, 0.22)' : P.darkElevated,
+                  color: isLight ? P.textSecondary : P.darkTextSecondary,
+                }}
               >
                 Cancel
               </button>
               <button
                 onClick={handleToggleDoor}
-                className="py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-black text-xs shadow-lg shadow-cyan-500/25"
+                className="py-3 rounded-2xl text-xs font-black shadow-lg transition-transform hover:scale-105"
+                style={{
+                  background: `linear-gradient(135deg, ${P.olive}, ${P.oliveDark})`,
+                  color: '#FFFFFF',
+                  boxShadow: '0 4px 16px rgba(0, 113, 227, 0.30)',
+                }}
               >
                 Confirm Access
               </button>

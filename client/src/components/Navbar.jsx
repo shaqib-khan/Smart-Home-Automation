@@ -2,17 +2,23 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import {
   Sun, Moon, Bell, ShieldCheck, User, LogOut,
-  CloudSun, Zap, ShieldAlert, MapPin, Sparkles, Trash2, Menu, X, Leaf
+  CloudSun, ShieldAlert, MapPin, Sparkles, Trash2, Menu, X, Zap, Lock, Settings, PanelLeftOpen, PanelLeftClose
 } from 'lucide-react';
+import { P } from '../utils/palette';
 
-export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
+export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen, sidebarCollapsed, setSidebarCollapsed }) => {
   const {
     theme, setTheme, user, handleLogout,
-    setShowAuthModal, setAuthMode, notifications, clearNotifications, security
+    setShowAuthModal, setAuthMode, notifications, clearNotifications, security,
+    devices, toggleDevice, setActiveTab, setIsAdminPortal
   } = useApp();
 
   const [currentTime, setCurrentTime] = useState(new Date());
   const [showNotifications, setShowNotifications] = useState(false);
+  const [islandExpanded, setIslandExpanded] = useState(false);
+
+  const activeDevices = devices.filter(d => d.state);
+  const activeWatts = devices.reduce((sum, d) => sum + (d.state ? (d.powerWatts || 0) : 0), 0);
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
@@ -20,26 +26,25 @@ export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
   }, []);
 
   const unreadCount = notifications.filter(n => !n.read).length;
-
   const isLight = theme === 'light';
 
   return (
     <header style={{
-      background: isLight ? 'rgba(254,250,243,0.97)' : 'rgba(11,17,32,0.92)',
-      borderBottom: isLight ? '1px solid rgba(184,207,179,0.5)' : '1px solid rgba(56,189,248,0.2)',
-      backdropFilter: 'blur(12px)',
-      boxShadow: isLight ? '0 2px 20px rgba(45,58,46,0.07)' : '0 4px 24px rgba(0,0,0,0.4)',
-    }} className="sticky top-0 z-40 w-full px-3 sm:px-8 py-3 mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3 transition-all duration-300">
+      background: isLight ? 'rgba(255, 255, 255, 0.78)' : 'rgba(22, 22, 23, 0.80)',
+      borderBottom: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+      backdropFilter: 'saturate(180%) blur(20px)',
+      WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+    }} className="sticky top-0 z-40 w-full px-3 sm:px-8 py-3 mb-6 sm:mb-8 flex flex-wrap items-center justify-between gap-3 transition-colors duration-300">
 
-      {/* Brand & Mobile Toggle */}
-      <div className="flex items-center gap-3">
+      {/* Brand & Sidebar Toggle */}
+      <div className="flex items-center gap-2.5 sm:gap-3">
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="lg:hidden p-2 rounded-xl transition-all"
+          className="lg:hidden p-2 rounded-full transition-all active:scale-95"
           style={{
-            background: isLight ? 'rgba(184,207,179,0.25)' : 'rgba(30,41,59,0.8)',
-            border: isLight ? '1px solid rgba(132,162,130,0.4)' : '1px solid rgba(71,85,105,0.6)',
-            color: isLight ? '#84A282' : '#67e8f9',
+            background: isLight ? '#F5F5F7' : P.darkCard,
+            border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+            color: isLight ? P.textPrimary : P.darkTextPrimary,
           }}
           title="Toggle Navigation Menu"
           aria-label="Toggle navigation menu"
@@ -47,72 +52,140 @@ export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
           {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
 
+        {setSidebarCollapsed && (
+          <button
+            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
+            className="hidden lg:flex p-2 rounded-full transition-all active:scale-95 hover:opacity-80"
+            style={{
+              background: isLight ? '#F5F5F7' : P.darkCard,
+              border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+              color: isLight ? P.textPrimary : P.darkTextPrimary,
+            }}
+            title={sidebarCollapsed ? 'Show Sidebar' : 'Hide Sidebar'}
+            aria-label={sidebarCollapsed ? 'Show Sidebar' : 'Hide Sidebar'}
+          >
+            {sidebarCollapsed ? <PanelLeftOpen className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
+          </button>
+        )}
+
         <div className="flex items-center gap-3">
-          <div className="relative p-0.5 rounded-2xl flex-shrink-0" style={{
-            background: isLight
-              ? 'linear-gradient(135deg, #B8CFB3, #84A282)'
-              : 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-            boxShadow: isLight ? '0 4px 16px rgba(132,162,130,0.30)' : '0 4px 16px rgba(6,182,212,0.25)',
-          }}>
-            <img src="/alexus-logo.jpg" alt="Nexus Logo" className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl object-cover" />
-            <span className="absolute -top-1 -right-1 w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full animate-ping"
-              style={{ background: isLight ? '#84A282' : '#34d399' }} />
+          <div className="relative flex-shrink-0">
+            <img src="/alexus-logo.jpg" alt="Nexus Logo" className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-sm"
+              style={{ border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}` }} />
           </div>
           <div>
-            <h1 className="hud-title text-lg sm:text-2xl font-black tracking-wider flex items-center gap-1.5 sm:gap-2"
-              style={{ color: isLight ? '#2d3a2e' : '#f0f9ff' }}>
-              <span style={{
-                background: isLight
-                  ? 'linear-gradient(135deg, #84A282, #6a8a68)'
-                  : 'linear-gradient(135deg, #0284c7, #06b6d4)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}>NEXUS</span>
-              <span className="text-[9px] sm:text-[10px] px-2 py-0.5 rounded-full font-sans tracking-normal font-bold"
+            <h1 className="hud-title text-lg sm:text-xl font-semibold tracking-tight flex items-center gap-2"
+              style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+              <span>NEXUS</span>
+              <span className="text-[10px] px-2 py-0.5 rounded-full font-sans font-medium"
                 style={{
-                  background: isLight ? 'rgba(246,226,233,0.70)' : 'rgba(6,182,212,0.15)',
-                  border: isLight ? '1px solid rgba(246,226,233,0.90)' : '1px solid rgba(6,182,212,0.35)',
-                  color: isLight ? '#84A282' : '#67e8f9',
-                  WebkitTextFillColor: 'initial',
+                  background: isLight ? 'rgba(0, 113, 227, 0.10)' : 'rgba(10, 132, 255, 0.18)',
+                  color: isLight ? P.olive : P.oliveLight,
                 }}>v2.4</span>
             </h1>
-            <p className="text-[10px] sm:text-xs font-medium hidden xs:block"
-              style={{ color: isLight ? '#7a8f7b' : '#94a3b8' }}>
-              Smart Home Automation System
+            <p className="text-[11px] font-normal hidden xs:block"
+              style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
+              Smart Home Automation
             </p>
           </div>
         </div>
       </div>
 
-      {/* Weather & Clock Widget */}
-      <div className="hidden md:flex items-center gap-5 px-5 py-2.5 rounded-2xl"
-        style={{
-          background: isLight ? 'rgba(184,207,179,0.15)' : 'rgba(15,23,42,0.60)',
-          border: isLight ? '1px solid rgba(184,207,179,0.45)' : '1px solid rgba(71,85,105,0.55)',
-        }}>
-        <div className="flex items-center gap-2.5 pr-5" style={{ borderRight: isLight ? '1px solid rgba(184,207,179,0.50)' : '1px solid rgba(71,85,105,0.55)' }}>
-          <div className="p-2 rounded-xl" style={{
-            background: isLight ? 'rgba(196,151,78,0.15)' : 'rgba(245,158,11,0.15)',
-            border: isLight ? '1px solid rgba(196,151,78,0.30)' : '1px solid rgba(245,158,11,0.25)',
-          }}>
-            <CloudSun className="w-5 h-5 animate-bounce" style={{ color: isLight ? '#a06d28' : '#fbbf24' }} />
-          </div>
-          <div>
-            <div className="text-sm font-extrabold flex items-center gap-1.5" style={{ color: isLight ? '#1e2e1f' : '#f1f5f9' }}>
-              <span>32°C</span>
-              <span className="text-xs font-semibold" style={{ color: isLight ? '#a06d28' : '#fbbf24' }}>Sunny</span>
+      {/* iPhone Dynamic Island Live Activity */}
+      <div className="relative hidden lg:flex items-center">
+        <button
+          onClick={() => setIslandExpanded(!islandExpanded)}
+          className="flex items-center gap-3 px-4 py-1.5 rounded-full text-[11px] font-medium transition-all duration-300 active:scale-95"
+          style={{
+            background: '#000000',
+            color: '#FFFFFF',
+            border: '1px solid rgba(255, 255, 255, 0.14)',
+            boxShadow: islandExpanded
+              ? '0 8px 28px rgba(0, 113, 227, 0.28)'
+              : '0 4px 14px rgba(0, 0, 0, 0.18)',
+          }}
+          title="Dynamic Island — Quick iPhone Controls"
+        >
+          <span className="w-2 h-2 rounded-full animate-pulse" style={{ background: security.motionDetected ? '#FF3B30' : '#34C759' }} />
+          <span className="tabular-nums font-semibold">{activeDevices.length} ON</span>
+          <span className="text-white/40">•</span>
+          <span className="tabular-nums text-white/80">{activeWatts} W</span>
+          <span className="text-white/40">•</span>
+          <span className="text-[#64D2FF]">{security.doorLocked ? 'Locked' : 'Open'}</span>
+        </button>
+
+        {islandExpanded && (
+          <div
+            className="absolute top-full left-1/2 -translate-x-1/2 mt-2.5 w-72 rounded-[26px] p-4 z-50 ios-spring-in"
+            style={{
+              background: 'rgba(18, 18, 20, 0.94)',
+              border: '1px solid rgba(255, 255, 255, 0.14)',
+              boxShadow: '0 20px 48px rgba(0, 0, 0, 0.55)',
+              backdropFilter: 'saturate(180%) blur(24px)',
+              WebkitBackdropFilter: 'saturate(180%) blur(24px)',
+              color: '#FFFFFF',
+            }}
+          >
+            <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
+              <div className="flex items-center gap-2 text-xs font-semibold">
+                <Zap className="w-3.5 h-3.5 text-[#30D158]" />
+                <span>Live Activity</span>
+              </div>
+              <span className="text-[10px] text-white/60 tabular-nums">{activeDevices.length}/{devices.length} active</span>
             </div>
-            <div className="text-[11px] font-bold flex items-center gap-1" style={{ color: isLight ? '#84A282' : '#67e8f9' }}>
-              <MapPin className="w-3 h-3" style={{ color: isLight ? '#c0687b' : '#fb7185' }} />
-              <span>Lucknow, UP, India 🇮🇳</span>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                onClick={() => {
+                  activeDevices.forEach(d => toggleDevice(d._id));
+                  setIslandExpanded(false);
+                }}
+                className="p-2.5 rounded-2xl text-left text-[11px] font-medium bg-white/10 hover:bg-white/15 transition-all active:scale-95"
+              >
+                <div className="font-semibold text-[#FF9F0A]">All Standby</div>
+                <div className="text-[10px] text-white/60">Turn off {activeDevices.length}</div>
+              </button>
+              <button
+                onClick={() => {
+                  setIsAdminPortal(false);
+                  setActiveTab('security');
+                  setIslandExpanded(false);
+                }}
+                className="p-2.5 rounded-2xl text-left text-[11px] font-medium bg-white/10 hover:bg-white/15 transition-all active:scale-95"
+              >
+                <div className="font-semibold text-[#30D158] flex items-center gap-1"><Lock className="w-3 h-3" />Security</div>
+                <div className="text-[10px] text-white/60">{security.doorLocked ? 'Armed' : 'Unlocked'}</div>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Weather & Clock Pill */}
+      <div className="hidden md:flex items-center gap-5 px-5 py-2 rounded-full transition-colors"
+        style={{
+          background: isLight ? '#F5F5F7' : P.darkCard,
+          border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+        }}>
+        <div className="flex items-center gap-2.5 pr-5" style={{
+          borderRight: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`
+        }}>
+          <CloudSun className="w-4 h-4" style={{ color: isLight ? P.amber : '#FF9F0A' }} />
+          <div>
+            <div className="text-xs font-semibold flex items-center gap-1.5 tabular-nums" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+              <span>32°C</span>
+              <span className="font-normal" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>Sunny</span>
+            </div>
+            <div className="text-[10px] font-medium flex items-center gap-1" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
+              <MapPin className="w-3 h-3" style={{ color: P.olive }} />
+              <span>Lucknow, India</span>
             </div>
           </div>
         </div>
-        <div className="text-right">
-          <div className="hud-title text-sm font-black tracking-wider" style={{ color: isLight ? '#84A282' : '#67e8f9' }}>
+        <div className="text-right tabular-nums">
+          <div className="text-xs font-semibold tracking-tight" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
             {currentTime.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true })}
           </div>
-          <div className="text-[10px] font-semibold uppercase tracking-wider" style={{ color: isLight ? '#7a8f7b' : '#94a3b8' }}>
+          <div className="text-[10px]" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
             {currentTime.toLocaleDateString('en-IN', { weekday: 'short', month: 'short', day: 'numeric' })} IST
           </div>
         </div>
@@ -121,61 +194,71 @@ export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
       {/* Right Actions */}
       <div className="flex items-center gap-2.5">
         {/* Security Badge */}
-        <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ${
-          security.motionDetected
-            ? 'animate-pulse'
-            : ''
+        <div className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-all ${
+          security.motionDetected ? 'animate-pulse' : ''
         }`} style={{
           background: security.motionDetected || security.alarmActive
-            ? (isLight ? 'rgba(246,226,233,0.60)' : 'rgba(244,63,94,0.15)')
-            : (isLight ? 'rgba(184,207,179,0.25)' : 'rgba(16,185,129,0.10)'),
-          border: security.motionDetected || security.alarmActive
-            ? (isLight ? '1px solid rgba(192,104,123,0.5)' : '1px solid rgba(244,63,94,0.5)')
-            : (isLight ? '1px solid rgba(132,162,130,0.45)' : '1px solid rgba(16,185,129,0.4)'),
+            ? (isLight ? 'rgba(255, 59, 48, 0.10)' : 'rgba(255, 69, 58, 0.20)')
+            : (isLight ? 'rgba(52, 199, 89, 0.12)' : 'rgba(48, 209, 88, 0.18)'),
           color: security.motionDetected || security.alarmActive
-            ? (isLight ? '#b05068' : '#fb7185')
-            : (isLight ? '#6a8a68' : '#34d399'),
+            ? (isLight ? P.roseDark : '#FF453A')
+            : (isLight ? P.sageDark : '#30D158'),
         }}>
           {security.motionDetected
-            ? <ShieldAlert className="w-4 h-4" />
-            : <ShieldCheck className="w-4 h-4" />}
-          <span>{security.motionDetected ? 'ALERT' : security.doorLocked ? 'SECURE' : 'UNLOCKED'}</span>
+            ? <ShieldAlert className="w-3.5 h-3.5" />
+            : <ShieldCheck className="w-3.5 h-3.5" />}
+          <span>{security.motionDetected ? 'Alert' : security.doorLocked ? 'Secure' : 'Unlocked'}</span>
         </div>
+
+        {/* Admin Portal Quick Switcher (Admin Role Only) */}
+        {user?.role === 'admin' && (
+          <button
+            onClick={() => setIsAdminPortal(true)}
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-medium transition-all active:scale-95"
+            style={{
+              background: isLight ? 'rgba(0, 113, 227, 0.10)' : 'rgba(10, 132, 255, 0.18)',
+              color: isLight ? P.olive : P.oliveLight,
+            }}
+            title="Open Separate Admin Console"
+          >
+            <Settings className="w-3.5 h-3.5" />
+            <span>Admin</span>
+          </button>
+        )}
 
         {/* Theme Toggle */}
         <button
           onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-          className="p-2.5 rounded-xl transition-all hover:scale-105"
+          className="p-2 rounded-full transition-all hover:opacity-80"
           style={{
-            background: isLight ? 'rgba(184,207,179,0.20)' : 'rgba(15,23,42,0.60)',
-            border: isLight ? '1px solid rgba(132,162,130,0.40)' : '1px solid rgba(71,85,105,0.55)',
+            background: isLight ? '#F5F5F7' : P.darkCard,
+            border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
           }}
-          title="Toggle Theme"
+          title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
         >
           {isLight
-            ? <Moon className="w-5 h-5" style={{ color: '#6a8a68' }} />
-            : <Sun className="w-5 h-5" style={{ color: '#fbbf24' }} />}
+            ? <Moon className="w-4 h-4" style={{ color: P.textPrimary }} />
+            : <Sun className="w-4 h-4" style={{ color: '#FF9F0A' }} />}
         </button>
 
         {/* Notifications */}
         <div className="relative">
           <button
             onClick={() => setShowNotifications(!showNotifications)}
-            className="p-2.5 rounded-xl transition-all relative"
+            className="p-2 rounded-full transition-all relative hover:opacity-80"
             style={{
-              background: isLight ? 'rgba(184,207,179,0.20)' : 'rgba(15,23,42,0.60)',
-              border: isLight ? '1px solid rgba(132,162,130,0.40)' : '1px solid rgba(71,85,105,0.55)',
-              color: isLight ? '#5a6b5b' : '#94a3b8',
+              background: isLight ? '#F5F5F7' : P.darkCard,
+              border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+              color: isLight ? P.textPrimary : P.darkTextPrimary,
             }}
             title="Notifications"
           >
-            <Bell className="w-5 h-5" />
+            <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-1 -right-1 w-5 h-5 font-black text-[10px] rounded-full flex items-center justify-center border-2 shadow-md"
+              <span className="absolute -top-1 -right-1 w-4 h-4 font-semibold text-[9px] rounded-full flex items-center justify-center"
                 style={{
-                  background: isLight ? '#84A282' : '#06b6d4',
-                  color: '#fff',
-                  borderColor: isLight ? '#FEFAF3' : '#0f172a',
+                  background: P.rose,
+                  color: '#FFFFFF',
                 }}>
                 {unreadCount}
               </span>
@@ -184,52 +267,56 @@ export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
 
           {showNotifications && (
             <>
-              <div className="sm:hidden fixed inset-0 backdrop-blur-sm z-40" style={{ background: 'rgba(30,46,31,0.30)' }}
-                onClick={() => setShowNotifications(false)} />
+              <div className="sm:hidden fixed inset-0 backdrop-blur-md z-40" style={{
+                background: isLight ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.65)'
+              }} onClick={() => setShowNotifications(false)} />
+
               <div className="fixed inset-x-4 top-20 sm:absolute sm:top-full sm:right-0 sm:inset-x-auto sm:mt-3 sm:w-96 rounded-2xl p-4 sm:p-5 z-50 border shadow-2xl max-h-[75vh] overflow-hidden flex flex-col"
                 style={{
-                  background: isLight ? 'rgba(254,250,243,0.98)' : 'rgba(11,17,32,0.96)',
-                  border: isLight ? '1px solid rgba(184,207,179,0.55)' : '1px solid rgba(56,189,248,0.25)',
-                  backdropFilter: 'blur(16px)',
+                  background: isLight ? 'rgba(255, 255, 255, 0.92)' : 'rgba(29, 29, 31, 0.92)',
+                  border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+                  backdropFilter: 'saturate(180%) blur(20px)',
+                  WebkitBackdropFilter: 'saturate(180%) blur(20px)',
                 }}>
-                <div className="flex items-center justify-between pb-3 mb-3" style={{ borderBottom: isLight ? '1px solid rgba(184,207,179,0.45)' : '1px solid rgba(71,85,105,0.55)' }}>
-                  <h4 className="hud-title text-xs font-bold flex items-center gap-2" style={{ color: isLight ? '#84A282' : '#67e8f9' }}>
-                    <Sparkles className="w-4 h-4" /> Activity Stream
+                <div className="flex items-center justify-between pb-3 mb-3" style={{
+                  borderBottom: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`
+                }}>
+                  <h4 className="text-xs font-semibold flex items-center gap-2" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+                    <Sparkles className="w-3.5 h-3.5" style={{ color: P.olive }} /> Activity Stream
                   </h4>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-semibold" style={{ color: isLight ? '#7a8f7b' : '#94a3b8' }}>{notifications.length} recent</span>
+                    <span className="text-[11px]" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>{notifications.length} recent</span>
                     {notifications.length > 0 && (
                       <button onClick={(e) => { e.stopPropagation(); clearNotifications(); setShowNotifications(false); }}
-                        className="flex items-center gap-1 px-2 py-1 rounded-lg text-[10px] font-bold border transition-all"
+                        className="flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-medium transition-all"
                         style={{
-                          background: isLight ? 'rgba(246,226,233,0.55)' : 'rgba(244,63,94,0.15)',
-                          border: isLight ? '1px solid rgba(192,104,123,0.40)' : '1px solid rgba(244,63,94,0.30)',
-                          color: isLight ? '#b05068' : '#fb7185',
+                          background: isLight ? 'rgba(255, 59, 48, 0.10)' : 'rgba(255, 69, 58, 0.20)',
+                          color: isLight ? P.roseDark : '#FF453A',
                         }}>
-                        <Trash2 className="w-3 h-3" /> Clear All
+                        <Trash2 className="w-3 h-3" /> Clear
                       </button>
                     )}
-                    <button onClick={() => setShowNotifications(false)} className="sm:hidden p-1 rounded-lg" style={{ color: isLight ? '#7a8f7b' : '#94a3b8' }}>
+                    <button onClick={() => setShowNotifications(false)} className="sm:hidden p-1 rounded-full" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
                       <X className="w-4 h-4" />
                     </button>
                   </div>
                 </div>
-                <div className="flex-1 overflow-y-auto space-y-2.5 pr-1 max-h-72">
+                <div className="flex-1 overflow-y-auto space-y-2 pr-1 max-h-72">
                   {notifications.length === 0 ? (
-                    <p className="text-xs text-center py-4" style={{ color: isLight ? '#7a8f7b' : '#94a3b8' }}>No recent notifications</p>
+                    <p className="text-xs text-center py-4" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>No recent notifications</p>
                   ) : (
                     notifications.map((n, i) => (
                       <div key={n._id || i} className="p-3 rounded-xl text-xs border" style={{
                         background: n.type === 'SECURITY'
-                          ? (isLight ? 'rgba(246,226,233,0.55)' : 'rgba(244,63,94,0.08)')
-                          : (isLight ? 'rgba(184,207,179,0.15)' : 'rgba(15,23,42,0.80)'),
+                          ? (isLight ? 'rgba(255, 59, 48, 0.08)' : 'rgba(255, 69, 58, 0.16)')
+                          : (isLight ? '#F5F5F7' : P.darkElevated),
                         border: n.type === 'SECURITY'
-                          ? (isLight ? '1px solid rgba(192,104,123,0.40)' : '1px solid rgba(244,63,94,0.35)')
-                          : (isLight ? '1px solid rgba(184,207,179,0.40)' : '1px solid rgba(71,85,105,0.45)'),
-                        color: isLight ? '#2d3a2e' : '#cbd5e1',
+                          ? (isLight ? '1px solid rgba(255, 59, 48, 0.25)' : '1px solid rgba(255, 69, 58, 0.35)')
+                          : (isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`),
+                        color: isLight ? P.textPrimary : P.darkTextPrimary,
                       }}>
-                        <div className="font-semibold">{n.message}</div>
-                        <div className="text-[10px] mt-1" style={{ color: isLight ? '#7a8f7b' : '#64748b' }}>
+                        <div className="font-medium">{n.message}</div>
+                        <div className="text-[10px] mt-1" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
                           {new Date(n.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       </div>
@@ -243,28 +330,32 @@ export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
 
         {/* User Account */}
         {user ? (
-          <div className="flex items-center gap-2.5 pl-2" style={{ borderLeft: isLight ? '1px solid rgba(184,207,179,0.45)' : '1px solid rgba(71,85,105,0.55)' }}>
-            <div className="w-9 h-9 rounded-xl p-0.5 shadow-md" style={{
-              background: isLight ? 'linear-gradient(135deg, #B8CFB3, #84A282)' : 'linear-gradient(135deg, #06b6d4, #3b82f6)',
+          <div className="flex items-center gap-2.5 pl-2.5" style={{
+            borderLeft: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`
+          }}>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center font-semibold text-xs" style={{
+              background: isLight ? '#0071E3' : '#0A84FF',
+              color: '#FFFFFF',
             }}>
-              <div className="w-full h-full rounded-[10px] flex items-center justify-center font-bold text-sm" style={{
-                background: isLight ? '#FEFAF3' : '#0f172a',
-                color: isLight ? '#84A282' : '#67e8f9',
-              }}>
-                {user.name?.charAt(0) || 'N'}
-              </div>
+              {user.name?.charAt(0) || 'N'}
             </div>
             <div className="hidden sm:block text-left">
-              <div className="text-xs font-bold" style={{ color: isLight ? '#1e2e1f' : '#f1f5f9' }}>{user.name}</div>
-              <div className="text-[10px] uppercase tracking-wider font-extrabold" style={{ color: isLight ? '#84A282' : '#67e8f9' }}>{user.role}</div>
+              <div className="text-xs font-semibold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{user.name}</div>
+              <div className="text-[10px] capitalize" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>{user.role}</div>
             </div>
             <button
               onClick={handleLogout}
-              className="p-2 rounded-lg transition-colors ml-1"
-              style={{ color: isLight ? '#7a8f7b' : '#94a3b8' }}
+              className="p-2 rounded-full transition-colors ml-1"
+              style={{ color: isLight ? P.textMuted : P.darkTextMuted }}
               title="Logout"
-              onMouseEnter={e => { e.currentTarget.style.color = isLight ? '#b05068' : '#fb7185'; e.currentTarget.style.background = isLight ? 'rgba(246,226,233,0.50)' : 'rgba(244,63,94,0.15)'; }}
-              onMouseLeave={e => { e.currentTarget.style.color = isLight ? '#7a8f7b' : '#94a3b8'; e.currentTarget.style.background = 'transparent'; }}
+              onMouseEnter={e => {
+                e.currentTarget.style.color = P.rose;
+                e.currentTarget.style.background = isLight ? 'rgba(255, 59, 48, 0.10)' : 'rgba(255, 69, 58, 0.18)';
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.color = isLight ? P.textMuted : P.darkTextMuted;
+                e.currentTarget.style.background = 'transparent';
+              }}
             >
               <LogOut className="w-4 h-4" />
             </button>
@@ -272,14 +363,13 @@ export const Navbar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
         ) : (
           <button
             onClick={() => { setAuthMode('login'); setShowAuthModal(true); }}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-lg transition-all hover:scale-105"
+            className="flex items-center gap-1.5 px-4 py-2 rounded-full font-medium text-xs transition-all hover:opacity-90"
             style={{
-              background: isLight ? 'linear-gradient(135deg, #84A282, #B8CFB3)' : 'linear-gradient(135deg, #06b6d4, #3b82f6)',
-              color: '#ffffff',
-              boxShadow: isLight ? '0 4px 16px rgba(132,162,130,0.30)' : '0 4px 16px rgba(6,182,212,0.25)',
+              background: isLight ? P.olive : P.oliveLight,
+              color: '#FFFFFF',
             }}
           >
-            <User className="w-4 h-4" />
+            <User className="w-3.5 h-3.5" />
             <span>Sign In</span>
           </button>
         )}

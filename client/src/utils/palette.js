@@ -1,79 +1,77 @@
-// Shared NEXUS nature palette constants & tokens
-// Reference: https://colorhunt.co/palette/f6e2e9fefaf3b8cfb384a282
+// Shared NEXUS — Apple Design System Palette & Tokens
+// Inspired by apple.com & Apple Human Interface Guidelines (Light: #F5F5F7 / #FFFFFF / #0071E3, Dark: #000000 / #1D1D1F / #0A84FF)
 export const P = {
-  // Official Palette
-  softPink: '#F6E2E9',
-  warmCream: '#FEFAF3',
-  sage: '#B8CFB3',
-  olive: '#84A282',
+  // Apple Core Palette
+  softPink: '#E8F2FF',        // Apple Soft Blue Tint
+  warmCream: '#F5F5F7',       // Apple Light Gray Canvas
+  sage: '#34C759',            // Apple System Green
+  olive: '#0071E3',           // Apple Primary Blue
 
   // Derived Light Palette
-  cream: '#FEFAF3',
+  cream: '#F5F5F7',
   creamSurface: '#FFFFFF',
-  oliveDark: '#6a8a68',
-  oliveLight: '#9dbf9b',
-  sageLight: '#dbe8d8',
-  sageDark: '#9cb597',
-  pinkDeep: '#e4b8c6',
-  pinkSubtle: 'rgba(246, 226, 233, 0.65)',
+  oliveDark: '#005BB5',       // Deep Apple Blue
+  oliveLight: '#0A84FF',      // Apple Bright Blue
+  sageLight: '#E8F5EC',       // Soft Apple Green Tint
+  sageDark: '#248A3D',        // Apple Accessible Green
+  pinkDeep: '#D0E4FF',
+  pinkSubtle: 'rgba(0, 113, 227, 0.08)',
 
-  // Light Mode Typography & Borders
-  textPrimary: '#1E2E1F',
-  textSecondary: '#3D5240',
-  textMuted: '#6A806C',
-  borderLight: 'rgba(132, 162, 130, 0.35)',
-  borderLightSubtle: 'rgba(184, 207, 179, 0.45)',
+  // Light Mode Typography & Borders (Apple Space Black & Slate)
+  textPrimary: '#1D1D1F',
+  textSecondary: '#424245',
+  textMuted: '#6E6E73',
+  borderLight: 'rgba(0, 113, 227, 0.25)',
+  borderLightSubtle: 'rgba(0, 0, 0, 0.08)',
 
-  // Derived Dark Theme (Forest & Charcoal Green)
-  darkBg: '#17231D',
-  darkSidebar: '#1E3026',
-  darkCard: '#263A2E',
-  darkElevated: '#304638',
-  darkCardHover: '#2E4537',
-  darkBorder: 'rgba(184, 207, 179, 0.22)',
-  darkBorderStrong: 'rgba(132, 162, 130, 0.45)',
+  // Derived Dark Theme (Apple Pro OLED Black & Dark Gray)
+  darkBg: '#000000',
+  darkSidebar: '#161617',
+  darkCard: '#1D1D1F',
+  darkElevated: '#2C2C2E',
+  darkCardHover: '#3A3A3C',
+  darkBorder: 'rgba(255, 255, 255, 0.10)',
+  darkBorderStrong: 'rgba(10, 132, 255, 0.45)',
 
   // Dark Mode Typography
-  darkTextPrimary: '#FEFAF3',
-  darkTextSecondary: '#B8CFB3',
-  darkTextMuted: '#8FA68B',
+  darkTextPrimary: '#F5F5F7',
+  darkTextSecondary: '#D2D2D7',
+  darkTextMuted: '#86868B',
 
-  // Dark Mode Selected Nav (Subtle Dark Pink/Blush surface inspired by #F6E2E9)
-  darkNavActiveBg: 'rgba(246, 226, 233, 0.16)',
-  darkNavActiveBorder: 'rgba(246, 226, 233, 0.35)',
-  darkNavActiveText: '#FEFAF3',
-  darkNavActiveGlow: '0 4px 16px rgba(246, 226, 233, 0.12)',
+  // Dark Mode Selected Nav (Apple Blue Translucent)
+  darkNavActiveBg: 'rgba(10, 132, 255, 0.18)',
+  darkNavActiveBorder: 'rgba(10, 132, 255, 0.35)',
+  darkNavActiveText: '#FFFFFF',
+  darkNavActiveGlow: '0 2px 12px rgba(10, 132, 255, 0.15)',
 
-  // Light Mode Selected Nav (Soft Pink #F6E2E9)
-  lightNavActiveBg: '#F6E2E9',
-  lightNavActiveBorder: 'rgba(192, 104, 123, 0.45)',
-  lightNavActiveText: '#1E2E1F',
-  lightNavActiveGlow: '0 4px 16px rgba(246, 226, 233, 0.60)',
+  // Light Mode Selected Nav (Apple Soft Blue Pill)
+  lightNavActiveBg: 'rgba(0, 113, 227, 0.10)',
+  lightNavActiveBorder: 'rgba(0, 113, 227, 0.25)',
+  lightNavActiveText: '#0071E3',
+  lightNavActiveGlow: '0 2px 8px rgba(0, 113, 227, 0.08)',
 
-  // Shared Functional Colors (Adapted to harmonize with palette)
-  amber: '#C4974E',
-  amberDark: '#9E7432',
-  rose: '#C0687B',
-  roseDark: '#A04D60',
+  // Shared Apple System Functional Colors
+  amber: '#FF9500',
+  amberDark: '#C93400',
+  rose: '#FF3B30',
+  roseDark: '#D70015',
 };
 
-// Panel / Card Surface Generator
+// Apple Bento Panel / Card Surface Generator
 export const panel = (isLight = true) => ({
-  background: isLight ? 'rgba(255, 255, 255, 0.92)' : P.darkCard,
+  background: isLight ? '#FFFFFF' : P.darkCard,
   border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
-  boxShadow: isLight ? '0 4px 20px rgba(45, 58, 46, 0.06)' : '0 6px 24px rgba(0, 0, 0, 0.35)',
+  boxShadow: isLight ? '0 4px 24px rgba(0, 0, 0, 0.04)' : '0 8px 32px rgba(0, 0, 0, 0.45)',
   borderRadius: '20px',
-  backdropFilter: 'blur(10px)',
-  WebkitBackdropFilter: 'blur(10px)',
-  transition: 'background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
+  transition: 'transform 0.25s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.25s ease, border-color 0.25s ease',
 });
 
-// Elevated Card / Sub-Panel
+// Elevated Sub-Panel (Apple Light Gray / Dark Elevated)
 export const subPanel = (isLight = true) => ({
-  background: isLight ? 'rgba(184, 207, 179, 0.16)' : P.darkElevated,
-  border: isLight ? '1px solid rgba(132, 162, 130, 0.30)' : `1px solid ${P.darkBorder}`,
+  background: isLight ? '#F5F5F7' : P.darkElevated,
+  border: isLight ? '1px solid rgba(0, 0, 0, 0.06)' : `1px solid ${P.darkBorder}`,
   borderRadius: '14px',
-  transition: 'background-color 0.3s ease, border-color 0.3s ease',
+  transition: 'background-color 0.25s ease, border-color 0.25s ease',
 });
 
 // Primary Text Header
@@ -91,81 +89,79 @@ export const mutedStyle = (isLight = true) => ({
   color: isLight ? P.textMuted : P.darkTextMuted,
 });
 
-// Primary Accent
+// Primary Accent (Apple Blue)
 export const accentStyle = (isLight = true) => ({
-  color: isLight ? P.olive : P.sage,
+  color: isLight ? P.olive : P.oliveLight,
 });
 
-// Primary Button (Muted Olive Green in both Light and Dark Mode)
+// Primary Button (Apple.com Pill CTA)
 export const btnPrimary = (isLight = true) => ({
-  background: isLight
-    ? `linear-gradient(135deg, ${P.olive}, ${P.oliveDark})`
-    : `linear-gradient(135deg, ${P.olive}, ${P.oliveLight})`,
+  background: isLight ? P.olive : P.oliveLight,
   color: '#FFFFFF',
   boxShadow: isLight
-    ? '0 4px 16px rgba(132, 162, 130, 0.30)'
-    : '0 4px 16px rgba(132, 162, 130, 0.35)',
-  border: isLight ? '1px solid rgba(106, 138, 104, 0.4)' : '1px solid rgba(157, 191, 155, 0.3)',
-  borderRadius: '14px',
-  fontWeight: '700',
+    ? '0 2px 12px rgba(0, 113, 227, 0.25)'
+    : '0 2px 14px rgba(10, 132, 255, 0.30)',
+  border: 'none',
+  borderRadius: '980px',
+  fontWeight: '500',
   cursor: 'pointer',
-  transition: 'all 0.2s ease',
+  transition: 'all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1)',
 });
 
-// Secondary Button (Sage Green accent)
+// Secondary Button (Apple Pill Outline / Neutral)
 export const btnSecondary = (isLight = true) => ({
-  background: isLight ? 'rgba(184, 207, 179, 0.28)' : P.darkElevated,
+  background: isLight ? '#F5F5F7' : P.darkElevated,
   color: isLight ? P.textPrimary : P.darkTextPrimary,
-  border: isLight ? '1px solid rgba(132, 162, 130, 0.40)' : `1px solid ${P.darkBorder}`,
-  borderRadius: '14px',
-  fontWeight: '600',
+  border: isLight ? '1px solid rgba(0, 0, 0, 0.10)' : `1px solid ${P.darkBorder}`,
+  borderRadius: '980px',
+  fontWeight: '500',
   cursor: 'pointer',
-  transition: 'all 0.2s ease',
+  transition: 'all 0.2s cubic-bezier(0.25, 0.1, 0.25, 1)',
 });
 
-// Form Input Field
+// Form Input Field (Apple Rounded Input)
 export const inputStyle = (isLight = true) => ({
   background: isLight ? '#FFFFFF' : P.darkSidebar,
   color: isLight ? P.textPrimary : P.darkTextPrimary,
-  border: isLight ? '1px solid #C8DBC5' : `1px solid ${P.darkBorderStrong}`,
+  border: isLight ? '1px solid #D2D2D7' : `1px solid rgba(255, 255, 255, 0.16)`,
   borderRadius: '12px',
   transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
 });
 
-// Modal Overlay Backdrop
+// Modal Overlay Backdrop (Apple Frosted Glass)
 export const modalOverlay = (isLight = true) => ({
-  background: isLight ? 'rgba(30, 46, 31, 0.35)' : 'rgba(16, 25, 20, 0.70)',
-  backdropFilter: 'blur(8px)',
-  WebkitBackdropFilter: 'blur(8px)',
+  background: isLight ? 'rgba(0, 0, 0, 0.32)' : 'rgba(0, 0, 0, 0.65)',
+  backdropFilter: 'blur(16px) saturate(180%)',
+  WebkitBackdropFilter: 'blur(16px) saturate(180%)',
 });
 
 // Badges & Pills
 export const badge = (variant = 'success', isLight = true) => {
   const variants = {
     success: {
-      bg: isLight ? 'rgba(132, 162, 130, 0.20)' : 'rgba(132, 162, 130, 0.25)',
-      color: isLight ? P.oliveDark : P.sage,
-      border: isLight ? 'rgba(132, 162, 130, 0.40)' : 'rgba(184, 207, 179, 0.35)',
+      bg: isLight ? 'rgba(52, 199, 89, 0.12)' : 'rgba(52, 199, 89, 0.20)',
+      color: isLight ? P.sageDark : '#30D158',
+      border: isLight ? 'rgba(52, 199, 89, 0.28)' : 'rgba(48, 209, 88, 0.35)',
     },
     danger: {
-      bg: isLight ? 'rgba(246, 226, 233, 0.70)' : 'rgba(192, 104, 123, 0.22)',
-      color: isLight ? P.roseDark : '#F6A5B5',
-      border: isLight ? 'rgba(192, 104, 123, 0.40)' : 'rgba(192, 104, 123, 0.45)',
+      bg: isLight ? 'rgba(255, 59, 48, 0.10)' : 'rgba(255, 69, 58, 0.20)',
+      color: isLight ? P.roseDark : '#FF453A',
+      border: isLight ? 'rgba(255, 59, 48, 0.25)' : 'rgba(255, 69, 58, 0.35)',
     },
     info: {
-      bg: isLight ? 'rgba(184, 207, 179, 0.25)' : 'rgba(184, 207, 179, 0.18)',
-      color: isLight ? P.olive : P.sage,
-      border: isLight ? 'rgba(132, 162, 130, 0.35)' : 'rgba(184, 207, 179, 0.30)',
+      bg: isLight ? 'rgba(0, 113, 227, 0.08)' : 'rgba(10, 132, 255, 0.18)',
+      color: isLight ? P.olive : P.oliveLight,
+      border: isLight ? 'rgba(0, 113, 227, 0.20)' : 'rgba(10, 132, 255, 0.32)',
     },
     warning: {
-      bg: isLight ? 'rgba(196, 151, 78, 0.16)' : 'rgba(196, 151, 78, 0.22)',
-      color: isLight ? P.amberDark : '#E2B772',
-      border: isLight ? 'rgba(196, 151, 78, 0.35)' : 'rgba(196, 151, 78, 0.40)',
+      bg: isLight ? 'rgba(255, 149, 0, 0.12)' : 'rgba(255, 159, 10, 0.20)',
+      color: isLight ? P.amberDark : '#FF9F0A',
+      border: isLight ? 'rgba(255, 149, 0, 0.28)' : 'rgba(255, 159, 10, 0.35)',
     },
     pink: {
-      bg: isLight ? 'rgba(246, 226, 233, 0.75)' : 'rgba(246, 226, 233, 0.18)',
-      color: isLight ? '#7A4858' : P.softPink,
-      border: isLight ? 'rgba(192, 104, 123, 0.40)' : 'rgba(246, 226, 233, 0.35)',
+      bg: isLight ? 'rgba(0, 113, 227, 0.08)' : 'rgba(10, 132, 255, 0.18)',
+      color: isLight ? P.olive : P.oliveLight,
+      border: isLight ? 'rgba(0, 113, 227, 0.20)' : 'rgba(10, 132, 255, 0.32)',
     },
   };
   const v = variants[variant] || variants.info;
@@ -173,6 +169,6 @@ export const badge = (variant = 'success', isLight = true) => {
     background: v.bg,
     color: v.color,
     border: `1px solid ${v.border}`,
-    borderRadius: '8px',
+    borderRadius: '980px',
   };
 };

@@ -2,175 +2,290 @@ import React from 'react';
 import { useApp } from '../context/AppContext';
 import {
   LayoutDashboard, Box, Cpu, Home, Shield,
-  Sliders, Clock, Zap, Mic, FileText, Settings, X, Leaf
+  Sliders, Clock, Zap, Mic, FileText, Settings, X, ChevronRight, Menu, PanelLeftClose
 } from 'lucide-react';
+import { P } from '../utils/palette';
 
-export const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen }) => {
-  const { activeTab, setActiveTab, theme } = useApp();
+export const Sidebar = ({ mobileMenuOpen, setMobileMenuOpen, sidebarCollapsed, setSidebarCollapsed }) => {
+  const { activeTab, setActiveTab, theme, user, setIsAdminPortal } = useApp();
   const isLight = theme === 'light';
 
-  const navItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'floorplan', label: '3D Floor Plan', icon: Box, badge: '3D' },
-    { id: 'devices', label: 'Smart Devices', icon: Cpu },
-    { id: 'rooms', label: 'Room Management', icon: Home },
-    { id: 'security', label: 'Security System', icon: Shield },
-    { id: 'automation', label: 'Automation Rules', icon: Sliders },
-    { id: 'schedules', label: 'Scheduling', icon: Clock },
-    { id: 'energy', label: 'Energy Analytics', icon: Zap },
-    { id: 'voice', label: 'Voice Assistant', icon: Mic, badge: 'AI' },
-    { id: 'reports', label: 'Activity Reports', icon: FileText },
-    { id: 'admin', label: 'Admin Portal', icon: Settings },
+  const navGroups = [
+    {
+      title: 'Overview',
+      items: [
+        { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, color: '#0071E3' },
+        { id: 'floorplan', label: '3D Floor Plan', icon: Box, badge: '3D', color: '#5E5CE6' },
+      ],
+    },
+    {
+      title: 'Home Control',
+      items: [
+        { id: 'devices', label: 'Smart Devices', icon: Cpu, color: '#FF9500' },
+        { id: 'rooms', label: 'Room Management', icon: Home, color: '#30B0C7' },
+        { id: 'security', label: 'Security System', icon: Shield, color: '#34C759' },
+      ],
+    },
+    {
+      title: 'Intelligence',
+      items: [
+        { id: 'automation', label: 'Automation Rules', icon: Sliders, color: '#AF52DE' },
+        { id: 'schedules', label: 'Scheduling', icon: Clock, color: '#FF3B30' },
+        { id: 'energy', label: 'Energy Analytics', icon: Zap, color: '#FF9F0A' },
+        { id: 'voice', label: 'Voice Assistant', icon: Mic, badge: 'AI', color: '#FF2D55' },
+      ],
+    },
+    {
+      title: 'System',
+      items: [
+        { id: 'reports', label: 'Activity Reports', icon: FileText, color: '#8E8E93' },
+        ...(user?.role === 'admin'
+          ? [{ id: 'admin', label: 'Admin Console', icon: Settings, badge: 'PRO', color: '#1D1D1F' }]
+          : []),
+      ],
+    },
   ];
 
   const handleTabClick = (id) => {
-    setActiveTab(id);
+    if (id === 'admin') {
+      setIsAdminPortal(true);
+    } else {
+      setIsAdminPortal(false);
+      setActiveTab(id);
+    }
     if (setMobileMenuOpen) setMobileMenuOpen(false);
   };
 
   const sidebarStyles = {
-    background: isLight ? 'rgba(254,250,243,0.97)' : 'rgba(15,23,42,0.90)',
-    border: isLight ? '1px solid rgba(184,207,179,0.50)' : '1px solid rgba(56,189,248,0.15)',
-    boxShadow: isLight ? '0 4px 24px rgba(45,58,46,0.07)' : '0 8px 32px rgba(0,0,0,0.40)',
+    background: isLight ? 'rgba(255, 255, 255, 0.78)' : 'rgba(28, 28, 30, 0.80)',
+    border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+    boxShadow: isLight ? '0 8px 32px rgba(0, 0, 0, 0.05)' : '0 12px 36px rgba(0, 0, 0, 0.50)',
     borderRadius: '20px',
-    backdropFilter: 'blur(12px)',
+    backdropFilter: 'saturate(180%) blur(24px)',
+    WebkitBackdropFilter: 'saturate(180%) blur(24px)',
   };
 
-  const activeItemStyles = {
-    background: isLight
-      ? 'linear-gradient(135deg, #84A282, #9dbf9b)'
-      : 'linear-gradient(135deg, rgba(37,99,235,0.85), rgba(6,182,212,0.85))',
-    color: '#ffffff',
-    boxShadow: isLight
-      ? '0 4px 14px rgba(132,162,130,0.30)'
-      : '0 4px 14px rgba(59,130,246,0.25)',
-    border: isLight ? '1px solid rgba(132,162,130,0.40)' : '1px solid rgba(56,189,248,0.35)',
-  };
-
-  const inactiveItemStyles = {
-    color: isLight ? '#5a6b5b' : '#94a3b8',
-    background: 'transparent',
-    border: '1px solid transparent',
-  };
-
-  const sidebarContent = (
-    <div style={sidebarStyles} className="p-4 flex flex-col gap-1 sticky top-28">
-      {/* Logo Banner */}
-      <div className="p-3 mb-3 rounded-2xl flex items-center justify-between" style={{
-        background: isLight ? 'rgba(184,207,179,0.20)' : 'rgba(15,23,42,0.90)',
-        border: isLight ? '1px solid rgba(132,162,130,0.35)' : '1px solid rgba(56,189,248,0.25)',
+  const sidebarContent = (isMobileDrawer = false) => (
+    <div
+      style={sidebarStyles}
+      className={`p-3 flex flex-col gap-2.5 transition-all duration-300 ${
+        isMobileDrawer ? 'h-full overflow-y-auto' : 'w-64 sticky top-20'
+      }`}
+    >
+      {/* Apple Profile / Home Header */}
+      <div className="p-2.5 rounded-2xl flex items-center justify-between transition-colors" style={{
+        background: isLight ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.05)',
       }}>
-        <div className="flex items-center gap-3">
-          <img src="/alexus-logo.jpg" alt="Nexus Logo" className="w-11 h-11 rounded-xl object-cover shadow-md"
-            style={{ border: isLight ? '2px solid rgba(132,162,130,0.50)' : '2px solid rgba(6,182,212,0.40)' }} />
-          <div>
-            <div className="hud-title text-sm font-black tracking-wider"
-              style={{ color: isLight ? '#2d3a2e' : '#f1f5f9' }}>NEXUS</div>
-            <div className="text-[9px] font-bold uppercase tracking-tight"
-              style={{ color: isLight ? '#84A282' : '#67e8f9' }}>AI Home Automation</div>
+        <div className="flex items-center gap-2.5 min-w-0">
+          <img src="/alexus-logo.jpg" alt="Nexus Logo" className="w-9 h-9 rounded-xl object-cover shadow-sm flex-shrink-0"
+            style={{ border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}` }} />
+          <div className="min-w-0">
+            <div className="text-xs font-semibold tracking-tight truncate"
+              style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>NEXUS Home</div>
+            <div className="text-[10px] truncate"
+              style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
+              {user ? `${user.name} · ${user.role}` : 'Smart Automation'}
+            </div>
           </div>
         </div>
-        {mobileMenuOpen && (
+        {isMobileDrawer ? (
           <button
             onClick={() => setMobileMenuOpen(false)}
-            className="lg:hidden p-2 rounded-xl transition-colors"
+            className="p-1.5 rounded-full transition-colors flex-shrink-0"
             style={{
-              background: isLight ? 'rgba(184,207,179,0.20)' : 'rgba(30,41,59,0.80)',
-              border: isLight ? '1px solid rgba(132,162,130,0.35)' : '1px solid rgba(71,85,105,0.55)',
-              color: isLight ? '#5a6b5b' : '#94a3b8',
+              background: isLight ? '#E8E8ED' : P.darkElevated,
+              color: isLight ? P.textSecondary : P.darkTextPrimary,
             }}
+            aria-label="Close menu"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
+          </button>
+        ) : (
+          <button
+            onClick={() => setSidebarCollapsed && setSidebarCollapsed(true)}
+            className="hidden lg:flex p-1.5 rounded-full transition-all flex-shrink-0 hover:opacity-80 active:scale-90"
+            style={{
+              background: isLight ? 'rgba(0, 0, 0, 0.05)' : 'rgba(255, 255, 255, 0.08)',
+              color: isLight ? P.textMuted : P.darkTextMuted,
+            }}
+            title="Hide Sidebar"
+            aria-label="Hide Sidebar"
+          >
+            <PanelLeftClose className="w-3.5 h-3.5" />
           </button>
         )}
       </div>
 
-      <div className="px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-wider hud-title"
-        style={{ color: isLight ? '#84A282' : '#94a3b8' }}>
-        Control Center
-      </div>
-
-      <nav className="space-y-1 overflow-y-auto max-h-[calc(100vh-280px)] lg:max-h-none pr-1">
-        {navItems.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              onClick={() => handleTabClick(item.id)}
-              className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all duration-200"
-              style={isActive ? activeItemStyles : inactiveItemStyles}
-              onMouseEnter={e => {
-                if (!isActive) {
-                  e.currentTarget.style.background = isLight ? 'rgba(184,207,179,0.20)' : 'rgba(30,41,59,0.70)';
-                  e.currentTarget.style.color = isLight ? '#2d3a2e' : '#f1f5f9';
-                }
-              }}
-              onMouseLeave={e => {
-                if (!isActive) {
-                  e.currentTarget.style.background = 'transparent';
-                  e.currentTarget.style.color = isLight ? '#5a6b5b' : '#94a3b8';
-                }
-              }}
-            >
-              <div className="flex items-center gap-3">
-                <Icon className="w-4 h-4" style={{ color: isActive ? '#ffffff' : (isLight ? '#84A282' : '#67e8f9') }} />
-                <span>{item.label}</span>
-              </div>
-              {item.badge && (
-                <span className="text-[9px] font-bold px-1.5 py-0.5 rounded" style={{
-                  background: isActive
-                    ? 'rgba(255,255,255,0.22)'
-                    : (isLight ? 'rgba(246,226,233,0.60)' : 'rgba(6,182,212,0.15)'),
-                  color: isActive ? '#fff' : (isLight ? '#84A282' : '#67e8f9'),
-                  border: isActive ? 'none' : (isLight ? '1px solid rgba(246,226,233,0.80)' : '1px solid rgba(6,182,212,0.25)'),
-                }}>
-                  {item.badge}
-                </span>
-              )}
-            </button>
-          );
-        })}
+      {/* Compact Grouped macOS / iPadOS Navigation */}
+      <nav className="space-y-2.5">
+        {navGroups.map((group) => (
+          <div key={group.title}>
+            <div className="px-2 pb-0.5 text-[10px] font-semibold uppercase tracking-wider"
+              style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
+              {group.title}
+            </div>
+            <div className="space-y-0.5">
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => handleTabClick(item.id)}
+                    className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium transition-all duration-200 active:scale-[0.98]"
+                    style={{
+                      background: isActive
+                        ? (isLight ? P.olive : P.oliveLight)
+                        : 'transparent',
+                      color: isActive
+                        ? '#FFFFFF'
+                        : (isLight ? P.textPrimary : P.darkTextPrimary),
+                      boxShadow: isActive ? '0 2px 8px rgba(0, 113, 227, 0.22)' : 'none',
+                    }}
+                    onMouseEnter={e => {
+                      if (!isActive) {
+                        e.currentTarget.style.background = isLight ? 'rgba(0, 0, 0, 0.04)' : 'rgba(255, 255, 255, 0.07)';
+                      }
+                    }}
+                    onMouseLeave={e => {
+                      if (!isActive) {
+                        e.currentTarget.style.background = 'transparent';
+                      }
+                    }}
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span
+                        className="w-6 h-6 rounded-[7px] flex items-center justify-center flex-shrink-0 shadow-sm"
+                        style={{
+                          background: isActive ? 'rgba(255, 255, 255, 0.22)' : item.color,
+                          color: '#FFFFFF',
+                        }}
+                      >
+                        <Icon className="w-3.5 h-3.5" />
+                      </span>
+                      <span className="truncate">{item.label}</span>
+                    </div>
+                    <div className="flex items-center gap-1 flex-shrink-0">
+                      {item.badge && (
+                        <span className="text-[9px] font-semibold px-1.5 py-0.5 rounded-full" style={{
+                          background: isActive
+                            ? 'rgba(255, 255, 255, 0.22)'
+                            : (isLight ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.10)'),
+                          color: isActive ? '#FFFFFF' : (isLight ? P.textMuted : P.darkTextMuted),
+                        }}>
+                          {item.badge}
+                        </span>
+                      )}
+                      {isActive && <ChevronRight className="w-3 h-3 opacity-80" />}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </nav>
 
-      {/* System Mesh Status */}
-      <div className="mt-4 p-3 rounded-xl text-xs" style={{
-        background: isLight ? 'rgba(184,207,179,0.15)' : 'rgba(15,23,42,0.60)',
-        border: isLight ? '1px solid rgba(132,162,130,0.30)' : '1px solid rgba(71,85,105,0.50)',
+      {/* Compact System Mesh Status */}
+      <div className="p-2.5 rounded-xl text-xs transition-colors" style={{
+        background: isLight ? 'rgba(0, 0, 0, 0.03)' : 'rgba(255, 255, 255, 0.05)',
       }}>
         <div className="flex items-center justify-between mb-1.5">
-          <span className="text-[10px] uppercase font-bold" style={{ color: isLight ? '#7a8f7b' : '#64748b' }}>System Mesh</span>
-          <span className="font-bold text-[10px]" style={{ color: isLight ? '#6a8a68' : '#34d399' }}>99.9% Online</span>
+          <span className="text-[10px] font-medium" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>System Mesh</span>
+          <span className="font-semibold text-[10px] flex items-center gap-1 tabular-nums" style={{ color: isLight ? P.sageDark : '#30D158' }}>
+            <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+            99.9% Online
+          </span>
         </div>
-        <div className="w-full h-1.5 rounded-full overflow-hidden" style={{ background: isLight ? '#d8e8d5' : '#1e293b' }}>
+        <div className="w-full h-1 rounded-full overflow-hidden" style={{ background: isLight ? '#E5E5EA' : P.darkElevated }}>
           <div className="h-full w-[99%] rounded-full" style={{
-            background: isLight ? 'linear-gradient(90deg, #84A282, #B8CFB3)' : 'linear-gradient(90deg, #06b6d4, #34d399)',
+            background: isLight ? P.sage : '#30D158',
           }} />
         </div>
       </div>
     </div>
   );
 
+  const mobileTabs = [
+    { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
+    { id: 'devices', label: 'Devices', icon: Cpu },
+    { id: 'rooms', label: 'Rooms', icon: Home },
+    { id: 'security', label: 'Security', icon: Shield },
+  ];
+
   return (
     <>
-      {/* Desktop Sidebar */}
-      <aside className="hidden lg:block w-64 flex-shrink-0 mb-6 lg:mb-0">
-        {sidebarContent}
+      {/* Desktop Sidebar — Compact height with smooth iOS hide/show animation */}
+      <aside
+        aria-hidden={sidebarCollapsed}
+        className={`hidden lg:block flex-shrink-0 transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          sidebarCollapsed
+            ? 'w-0 opacity-0 -translate-x-6 overflow-hidden pointer-events-none -mr-6'
+            : 'w-64 opacity-100 translate-x-0'
+        }`}
+      >
+        {sidebarContent(false)}
       </aside>
 
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div
-            onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 backdrop-blur-sm transition-opacity"
-            style={{ background: 'rgba(30,46,31,0.45)' }}
-          />
-          <div className="relative w-80 max-w-[85vw] h-full p-4 flex flex-col z-10 overflow-y-auto" style={{ animationName: 'slideInLeft', animationDuration: '0.3s' }}>
-            {sidebarContent}
-          </div>
+      {/* Mobile Slide-Over Drawer with smooth fade & slide animation */}
+      <div
+        className={`fixed inset-0 z-50 lg:hidden flex transition-opacity duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+        }`}
+      >
+        <div
+          onClick={() => setMobileMenuOpen(false)}
+          className="fixed inset-0 backdrop-blur-md transition-opacity duration-300"
+          style={{ background: isLight ? 'rgba(0, 0, 0, 0.30)' : 'rgba(0, 0, 0, 0.70)' }}
+        />
+        <div
+          className={`relative w-72 max-w-[85vw] h-full p-3 flex flex-col z-10 transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+            mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+          }`}
+        >
+          {sidebarContent(true)}
         </div>
-      )}
+      </div>
+
+      {/* Mobile iOS Bottom Tab Bar */}
+      <nav
+        className="lg:hidden fixed bottom-0 inset-x-0 z-40 px-2 py-2 flex items-center justify-around border-t"
+        style={{
+          background: isLight ? 'rgba(255, 255, 255, 0.88)' : 'rgba(22, 22, 23, 0.90)',
+          borderColor: isLight ? P.borderLightSubtle : P.darkBorder,
+          backdropFilter: 'saturate(180%) blur(20px)',
+          WebkitBackdropFilter: 'saturate(180%) blur(20px)',
+        }}
+        aria-label="Mobile navigation"
+      >
+        {mobileTabs.map((tab) => {
+          const TabIcon = tab.icon;
+          const isActive = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              onClick={() => handleTabClick(tab.id)}
+              className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition-all active:scale-90"
+              style={{
+                color: isActive ? (isLight ? P.olive : P.oliveLight) : (isLight ? P.textMuted : P.darkTextMuted),
+              }}
+            >
+              <TabIcon className="w-5 h-5" />
+              <span className="text-[10px] font-medium">{tab.label}</span>
+            </button>
+          );
+        })}
+        <button
+          onClick={() => setMobileMenuOpen(true)}
+          className="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition-all active:scale-90"
+          style={{
+            color: mobileMenuOpen ? (isLight ? P.olive : P.oliveLight) : (isLight ? P.textMuted : P.darkTextMuted),
+          }}
+        >
+          <Menu className="w-5 h-5" />
+          <span className="text-[10px] font-medium">More</span>
+        </button>
+      </nav>
     </>
   );
 };

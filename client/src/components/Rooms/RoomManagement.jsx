@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp } from '../../context/AppContext';
-import { Home, Thermometer, Droplets, Lightbulb, Fan, Wind, Tv, ShieldCheck, DoorClosed, Cpu } from 'lucide-react';
+import { Home, Thermometer, Droplets, Lightbulb, Fan, Wind, Tv, ShieldCheck, DoorClosed } from 'lucide-react';
 import { P, panel, subPanel, headerStyle, mutedStyle, accentStyle, badge } from '../../utils/palette';
 
 const getDeviceIcon = (d) => {
@@ -19,7 +19,7 @@ export const RoomManagement = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4" style={panel(isLight)}>
+      <div className="p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4 transition-colors" style={panel(isLight)}>
         <div>
           <h2 className="text-xl font-bold flex items-center gap-3" style={headerStyle(isLight)}>
             <Home className="w-6 h-6" style={accentStyle(isLight)} />
@@ -38,7 +38,7 @@ export const RoomManagement = () => {
           const activeDevices = roomDevices.filter(d => d.state);
 
           return (
-            <div key={room._id || room.name} className="p-6 rounded-2xl space-y-5" style={panel(isLight)}>
+            <div key={room._id || room.name} className="p-6 rounded-2xl space-y-5 transition-colors" style={panel(isLight)}>
               {/* Room Header */}
               <div className="flex items-center justify-between">
                 <div>
@@ -53,15 +53,15 @@ export const RoomManagement = () => {
               </div>
 
               {/* Climate Indicators */}
-              <div className="flex items-center gap-4 p-3 rounded-xl" style={subPanel(isLight)}>
+              <div className="flex items-center gap-4 p-3 rounded-xl transition-colors" style={subPanel(isLight)}>
                 <div className="flex items-center gap-2">
-                  <Thermometer className="w-4 h-4" style={{ color: isLight ? P.amber : '#fbbf24' }} />
-                  <span className="text-sm font-black" style={{ color: isLight ? P.amber : '#fbbf24' }}>{room.temperature}°C</span>
+                  <Thermometer className="w-4 h-4" style={{ color: isLight ? P.amberDark : '#E2B772' }} />
+                  <span className="text-sm font-black" style={{ color: isLight ? P.amberDark : '#E2B772' }}>{room.temperature}°C</span>
                 </div>
                 {room.humidity && (
                   <div className="flex items-center gap-2">
-                    <Droplets className="w-4 h-4" style={{ color: isLight ? '#4a7a9b' : '#38bdf8' }} />
-                    <span className="text-sm font-bold" style={{ color: isLight ? '#4a7a9b' : '#38bdf8' }}>{room.humidity}%</span>
+                    <Droplets className="w-4 h-4" style={{ color: isLight ? P.oliveDark : P.sage }} />
+                    <span className="text-sm font-bold" style={{ color: isLight ? P.oliveDark : P.sage }}>{room.humidity}%</span>
                   </div>
                 )}
                 <div className="text-[10px] font-bold uppercase px-2 py-0.5 rounded" style={badge('success', isLight)}>
@@ -75,10 +75,10 @@ export const RoomManagement = () => {
                   <div className="text-[10px] font-bold uppercase mb-2" style={mutedStyle(isLight)}>Scene Presets</div>
                   <div className="flex flex-wrap gap-2">
                     {room.scenes.map((scene, i) => (
-                      <button key={i} className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all" style={{
-                        background: isLight ? 'rgba(246,226,233,0.55)' : 'rgba(139,92,246,0.15)',
-                        color: isLight ? P.rose : '#a78bfa',
-                        border: isLight ? '1px solid rgba(192,104,123,0.30)' : '1px solid rgba(139,92,246,0.30)',
+                      <button key={i} className="px-3 py-1.5 rounded-lg text-xs font-bold transition-all hover:scale-105" style={{
+                        background: isLight ? 'rgba(0, 113, 227, 0.75)' : 'rgba(0, 113, 227, 0.16)',
+                        color: isLight ? P.roseDark : P.softPink,
+                        border: isLight ? '1px solid rgba(255, 59, 48, 0.35)' : '1px solid rgba(0, 113, 227, 0.30)',
                       }}>
                         {scene}
                       </button>
@@ -95,16 +95,18 @@ export const RoomManagement = () => {
                   return (
                     <div key={device._id} className="flex items-center justify-between p-3.5 rounded-xl border transition-all" style={{
                       background: device.state
-                        ? (isLight ? 'rgba(184,207,179,0.15)' : 'rgba(6,182,212,0.06)')
-                        : (isLight ? 'rgba(240,236,226,0.40)' : 'rgba(15,23,42,0.50)'),
+                        ? (isLight ? 'rgba(0, 0, 0, 0.20)' : P.darkElevated)
+                        : (isLight ? 'rgba(244, 248, 243, 0.60)' : P.darkCard),
                       border: device.state
-                        ? (isLight ? '1px solid rgba(132,162,130,0.40)' : '1px solid rgba(6,182,212,0.30)')
-                        : (isLight ? '1px solid rgba(184,207,179,0.25)' : '1px solid rgba(71,85,105,0.30)'),
+                        ? (isLight ? '1px solid rgba(0, 113, 227, 0.45)' : '1px solid rgba(0, 113, 227, 0.45)')
+                        : (isLight ? '1px solid rgba(0, 0, 0, 0.30)' : `1px solid ${P.darkBorder}`),
                     }}>
                       <div className="flex items-center gap-3">
                         <div className="p-2 rounded-xl" style={{
-                          background: device.state ? (isLight ? 'rgba(132,162,130,0.20)' : 'rgba(6,182,212,0.15)') : 'transparent',
-                          color: device.state ? (isLight ? P.olive : '#22d3ee') : (isLight ? P.textMuted : '#64748b'),
+                          background: device.state
+                            ? (isLight ? 'rgba(0, 113, 227, 0.22)' : 'rgba(0, 113, 227, 0.25)')
+                            : 'transparent',
+                          color: device.state ? (isLight ? P.oliveDark : P.sage) : (isLight ? P.textMuted : P.darkTextMuted),
                         }}>
                           <DevIcon className="w-4 h-4" />
                         </div>

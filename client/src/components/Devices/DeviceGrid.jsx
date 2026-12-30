@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Cpu, Search, Lightbulb, Fan, Wind, Tv, DoorClosed, ShieldCheck, Zap, Power, SlidersHorizontal } from 'lucide-react';
+import { Cpu, Search, Lightbulb, Fan, Wind, Tv, DoorClosed, ShieldCheck, Zap, SlidersHorizontal } from 'lucide-react';
 import { P, panel, subPanel, accentStyle, headerStyle, mutedStyle, badge } from '../../utils/palette';
 
 const CATEGORIES = ['All', 'Lighting', 'Climate', 'Appliance', 'Utility', 'Security', 'Entertainment'];
@@ -31,7 +31,7 @@ export const DeviceGrid = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4" style={panel(isLight)}>
+      <div className="p-6 rounded-2xl flex flex-wrap items-center justify-between gap-4 transition-colors" style={panel(isLight)}>
         <div>
           <h2 className="text-xl font-bold flex items-center gap-3" style={headerStyle(isLight)}>
             <Cpu className="w-6 h-6" style={accentStyle(isLight)} />
@@ -41,9 +41,9 @@ export const DeviceGrid = () => {
             {filtered.length} devices found • {activeCount} active • Real-time Socket.IO sync
           </p>
         </div>
-        <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl" style={{
-          background: isLight ? '#fdf8f0' : '#0f172a',
-          border: isLight ? '1px solid #c8dbc5' : '1px solid #334155',
+        <div className="flex items-center gap-2 px-4 py-2.5 rounded-xl transition-colors" style={{
+          background: isLight ? '#FFFFFF' : P.darkSidebar,
+          border: isLight ? '1px solid #D2D2D7' : `1px solid ${P.darkBorder}`,
         }}>
           <Search className="w-4 h-4" style={mutedStyle(isLight)} />
           <input
@@ -52,7 +52,7 @@ export const DeviceGrid = () => {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search devices or rooms..."
             className="bg-transparent text-xs font-medium w-40 focus:outline-none"
-            style={{ color: isLight ? P.textPrimary : '#e2e8f0' }}
+            style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}
           />
         </div>
       </div>
@@ -65,13 +65,13 @@ export const DeviceGrid = () => {
             onClick={() => setActiveCategory(cat)}
             className="px-4 py-2 rounded-xl text-xs font-bold transition-all"
             style={activeCategory === cat ? {
-              background: isLight ? P.olive : '#06b6d4',
-              color: '#ffffff',
-              boxShadow: isLight ? '0 3px 10px rgba(132,162,130,0.25)' : '0 3px 10px rgba(6,182,212,0.25)',
+              background: P.olive,
+              color: '#FFFFFF',
+              boxShadow: '0 3px 10px rgba(0, 113, 227, 0.35)',
             } : {
-              background: isLight ? 'rgba(184,207,179,0.15)' : 'rgba(30,41,59,0.60)',
-              color: isLight ? P.textSecondary : '#94a3b8',
-              border: isLight ? '1px solid rgba(132,162,130,0.25)' : '1px solid rgba(71,85,105,0.40)',
+              background: isLight ? 'rgba(0, 0, 0, 0.20)' : P.darkElevated,
+              color: isLight ? P.textSecondary : P.darkTextSecondary,
+              border: isLight ? '1px solid rgba(0, 113, 227, 0.30)' : `1px solid ${P.darkBorder}`,
             }}
           >
             {cat}
@@ -89,26 +89,26 @@ export const DeviceGrid = () => {
               className="p-5 rounded-2xl border transition-all duration-300 space-y-4"
               style={{
                 background: device.state
-                  ? (isLight ? 'rgba(184,207,179,0.18)' : 'rgba(6,182,212,0.08)')
-                  : (isLight ? 'rgba(255,255,255,0.80)' : 'rgba(15,23,42,0.85)'),
+                  ? (isLight ? 'rgba(0, 0, 0, 0.22)' : P.darkElevated)
+                  : (isLight ? 'rgba(255, 255, 255, 0.90)' : P.darkCard),
                 border: device.state
-                  ? (isLight ? '1px solid rgba(132,162,130,0.55)' : '1px solid rgba(6,182,212,0.40)')
-                  : (isLight ? '1px solid rgba(184,207,179,0.35)' : '1px solid rgba(71,85,105,0.40)'),
+                  ? (isLight ? '1px solid rgba(0, 113, 227, 0.55)' : '1px solid rgba(0, 113, 227, 0.45)')
+                  : (isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`),
                 boxShadow: device.state
-                  ? (isLight ? '0 4px 16px rgba(132,162,130,0.15)' : '0 4px 16px rgba(6,182,212,0.12)')
-                  : '0 2px 8px rgba(45,58,46,0.04)',
+                  ? (isLight ? '0 4px 16px rgba(0, 113, 227, 0.15)' : '0 4px 16px rgba(0, 0, 0, 0.30)')
+                  : (isLight ? '0 2px 8px rgba(45, 58, 46, 0.04)' : 'none'),
               }}
             >
               {/* Top: Icon + Toggle */}
               <div className="flex items-center justify-between">
                 <div className="p-3 rounded-2xl border transition-all" style={{
                   background: device.state
-                    ? (isLight ? 'rgba(132,162,130,0.22)' : 'rgba(6,182,212,0.15)')
-                    : (isLight ? 'rgba(184,207,179,0.12)' : 'rgba(30,41,59,0.60)'),
+                    ? (isLight ? 'rgba(0, 113, 227, 0.22)' : 'rgba(0, 113, 227, 0.25)')
+                    : (isLight ? 'rgba(0, 0, 0, 0.14)' : 'rgba(48, 70, 56, 0.40)'),
                   border: device.state
-                    ? (isLight ? '1px solid rgba(132,162,130,0.45)' : '1px solid rgba(6,182,212,0.35)')
-                    : (isLight ? '1px solid rgba(184,207,179,0.30)' : '1px solid rgba(71,85,105,0.40)'),
-                  color: device.state ? (isLight ? P.olive : '#22d3ee') : (isLight ? P.textMuted : '#64748b'),
+                    ? (isLight ? '1px solid rgba(0, 113, 227, 0.45)' : '1px solid rgba(0, 113, 227, 0.45)')
+                    : (isLight ? '1px solid rgba(0, 0, 0, 0.30)' : `1px solid ${P.darkBorder}`),
+                  color: device.state ? (isLight ? P.oliveDark : P.sage) : (isLight ? P.textMuted : P.darkTextMuted),
                 }}>
                   <Icon className="w-6 h-6" />
                 </div>
@@ -126,10 +126,10 @@ export const DeviceGrid = () => {
 
               {/* Status Badges */}
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-lg" style={badge(device.state ? 'success' : 'danger', isLight)}>
+                <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-lg" style={badge(device.state ? 'success' : 'info', isLight)}>
                   {device.state ? '● Active' : '○ Standby'}
                 </span>
-                <span className="text-[11px] font-bold" style={{ color: isLight ? P.amber : '#fbbf24' }}>
+                <span className="text-[11px] font-bold" style={{ color: isLight ? P.amberDark : '#E2B772' }}>
                   <Zap className="w-3 h-3 inline mr-0.5" />{device.powerWatts}W
                 </span>
               </div>
@@ -148,7 +148,7 @@ export const DeviceGrid = () => {
                     value={device.brightness || 80}
                     onChange={(e) => updateDevice(device._id, { brightness: parseInt(e.target.value) })}
                     className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                    style={{ accentColor: isLight ? P.olive : '#06b6d4' }}
+                    style={{ accentColor: P.olive }}
                   />
                 </div>
               )}
@@ -167,7 +167,7 @@ export const DeviceGrid = () => {
                     value={device.fanSpeed || 3}
                     onChange={(e) => updateDevice(device._id, { fanSpeed: parseInt(e.target.value) })}
                     className="w-full h-1.5 rounded-full appearance-none cursor-pointer"
-                    style={{ accentColor: isLight ? P.olive : '#06b6d4' }}
+                    style={{ accentColor: P.olive }}
                   />
                 </div>
               )}

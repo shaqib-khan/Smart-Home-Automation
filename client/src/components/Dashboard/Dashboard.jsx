@@ -4,57 +4,43 @@ import {
   Zap, Cpu, ShieldCheck, Lightbulb,
   Wind, Fan, Lock, AlertTriangle, ArrowUpRight, Activity,
   MapPin, CloudSun, ShieldAlert, X, Power, Home, Leaf,
-  TrendingUp, Thermometer, Droplets, Bell, CheckCircle2
+  TrendingUp, Thermometer, Droplets, Bell, CheckCircle2,
+  Sunrise, Film, Moon
 } from 'lucide-react';
+import { P, panel, subPanel, headerStyle, mutedStyle, accentStyle, modalOverlay, badge } from '../../utils/palette';
 
-const palette = {
-  cream: '#FEFAF3',
-  softPink: '#F6E2E9',
-  sage: '#B8CFB3',
-  olive: '#84A282',
-  oliveDark: '#6a8a68',
-  oliveLight: '#9dbf9b',
-  sageLight: '#d2e4cd',
-  pinkDeep: '#e8c4d0',
-  textPrimary: '#1e2e1f',
-  textSecondary: '#3d5240',
-  textMuted: '#7a8f7b',
-  amber: '#b8843a',
-  rose: '#c0687b',
-  roseLight: 'rgba(246,226,233,0.60)',
-};
-
-const StatCard = ({ icon: Icon, iconColor, iconBg, title, value, subtitle, badge, badgeColor, badgeBg, onClick }) => (
+const StatCard = ({ icon: Icon, iconColor, iconBg, title, value, subtitle, badgeText, badgeColor, badgeBg, onClick, isLight }) => (
   <div
     onClick={onClick}
-    className={`p-6 rounded-2xl border transition-all duration-300 group ${onClick ? 'cursor-pointer hover:scale-[1.02]' : ''}`}
+    className={`p-5 rounded-[20px] border transition-all duration-300 group ${onClick ? 'cursor-pointer hover:-translate-y-0.5 hover:shadow-lg' : ''}`}
     style={{
-      background: 'rgba(255,255,255,0.80)',
-      border: '1px solid rgba(184,207,179,0.45)',
-      boxShadow: '0 2px 12px rgba(45,58,46,0.06)',
+      background: isLight ? '#FFFFFF' : P.darkCard,
+      border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+      boxShadow: isLight ? '0 4px 20px rgba(0, 0, 0, 0.04)' : '0 4px 24px rgba(0, 0, 0, 0.40)',
     }}
-    onMouseEnter={e => onClick && (e.currentTarget.style.boxShadow = '0 8px 24px rgba(132,162,130,0.16)')}
-    onMouseLeave={e => onClick && (e.currentTarget.style.boxShadow = '0 2px 12px rgba(45,58,46,0.06)')}
+    onMouseEnter={e => onClick && (e.currentTarget.style.borderColor = isLight ? P.olive : P.oliveLight)}
+    onMouseLeave={e => onClick && (e.currentTarget.style.borderColor = isLight ? P.borderLightSubtle : P.darkBorder)}
   >
     <div className="flex items-center justify-between mb-4">
-      <div className="p-3 rounded-2xl transition-transform group-hover:scale-110" style={{ background: iconBg }}>
-        <Icon className="w-6 h-6" style={{ color: iconColor }} />
+      <div className="p-2.5 rounded-2xl transition-transform group-hover:scale-105" style={{ background: iconBg }}>
+        <Icon className="w-5 h-5" style={{ color: iconColor }} />
       </div>
-      {badge && (
-        <span className="text-[10px] font-black uppercase px-2.5 py-1 rounded-md" style={{ background: badgeBg, color: badgeColor }}>
-          {badge}
+      {badgeText && (
+        <span className="text-[10px] font-semibold px-2.5 py-1 rounded-full" style={{ background: badgeBg, color: badgeColor }}>
+          {badgeText}
         </span>
       )}
     </div>
-    <div className="text-3xl font-black" style={{ color: palette.textPrimary }}>{value}</div>
-    <div className="text-xs mt-1 font-medium" style={{ color: palette.textMuted }}>{title}</div>
-    {subtitle && <div className="text-[11px] mt-3 font-bold flex items-center gap-1.5" style={{ color: palette.olive }}>{subtitle}</div>}
+    <div className="text-3xl font-semibold tracking-tight tabular-nums" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{value}</div>
+    <div className="text-xs mt-1 font-medium" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>{title}</div>
+    {subtitle && <div className="text-[11px] mt-3 font-medium flex items-center gap-1.5" style={{ color: isLight ? P.olive : P.oliveLight }}>{subtitle}</div>}
   </div>
 );
 
 export const Dashboard = () => {
   const { user, devices, rooms, security, toggleDevice, energyData, setActiveTab, addToast, theme } = useApp();
   const [showTelemetryModal, setShowTelemetryModal] = useState(false);
+  const [deviceFilter, setDeviceFilter] = useState('all');
   const isLight = theme === 'light';
 
   const totalDevices = devices.length;
@@ -64,27 +50,27 @@ export const Dashboard = () => {
 
   const handleTurnOffAll = () => activeDevices.forEach(d => toggleDevice(d._id));
 
-  // Automation scenes
+  // Automation scenes (Apple SF-style icons)
   const scenes = [
-    { id: 'goodmorning', label: 'Good Morning', emoji: '🌅', desc: 'Lights on, fan low', color: palette.amber },
-    { id: 'movie', label: 'Movie Night', emoji: '🎬', desc: 'Dim lights, TV on', color: '#8b6aa4' },
-    { id: 'sleep', label: 'Sleep Mode', emoji: '🌙', desc: 'Lights off, AC on', color: '#4a7a9b' },
-    { id: 'away', label: 'Away Mode', emoji: '🔒', desc: 'All off, alarm on', color: palette.rose },
+    { id: 'goodmorning', label: 'Good Morning', icon: Sunrise, desc: 'Lights on, fan low', iconBg: '#FF9500' },
+    { id: 'movie', label: 'Movie Night', icon: Film, desc: 'Dim lights, TV on', iconBg: '#FF2D55' },
+    { id: 'sleep', label: 'Sleep Mode', icon: Moon, desc: 'Lights off, AC on', iconBg: '#5E5CE6' },
+    { id: 'away', label: 'Away Mode', icon: Lock, desc: 'All off, alarm on', iconBg: '#6E6E73' },
   ];
 
   const handleScene = (sceneId) => {
     if (sceneId === 'goodmorning') {
       devices.filter(d => d.category === 'Lighting' && !d.state).forEach(d => toggleDevice(d._id));
-      addToast('☀️ Good Morning scene activated!', 'success');
+      addToast('Good Morning scene activated', 'success');
     } else if (sceneId === 'movie') {
       devices.filter(d => d.name.includes('TV') && !d.state).forEach(d => toggleDevice(d._id));
-      addToast('🎬 Movie Night activated!', 'success');
+      addToast('Movie Night activated', 'success');
     } else if (sceneId === 'sleep') {
       devices.filter(d => d.category === 'Lighting' && d.state).forEach(d => toggleDevice(d._id));
-      addToast('🌙 Sleep Mode activated!', 'success');
+      addToast('Sleep Mode activated', 'success');
     } else if (sceneId === 'away') {
       devices.filter(d => d.state).forEach(d => toggleDevice(d._id));
-      addToast('🔒 Away Mode activated — all devices off', 'info');
+      addToast('Away Mode activated — all devices off', 'info');
     }
   };
 
@@ -97,53 +83,47 @@ export const Dashboard = () => {
 
   return (
     <div className="space-y-6">
-      {/* Hero Welcome Banner */}
-      <div className="p-6 sm:p-8 rounded-2xl relative overflow-hidden" style={{
-        background: 'linear-gradient(135deg, rgba(184,207,179,0.35) 0%, rgba(254,250,243,0.95) 60%, rgba(246,226,233,0.25) 100%)',
-        border: '1px solid rgba(132,162,130,0.40)',
-        boxShadow: '0 4px 24px rgba(45,58,46,0.08)',
+      {/* Apple Hero Showcase Banner */}
+      <div className="p-7 sm:p-10 rounded-[24px] relative overflow-hidden transition-all duration-300" style={{
+        background: isLight
+          ? 'linear-gradient(135deg, #FFFFFF 0%, #F5F5F7 65%, #E8F2FF 100%)'
+          : 'linear-gradient(135deg, #1D1D1F 0%, #161617 65%, #0A2540 100%)',
+        border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+        boxShadow: isLight ? '0 8px 32px rgba(0, 0, 0, 0.04)' : '0 12px 40px rgba(0, 0, 0, 0.50)',
       }}>
-        {/* Decorative blobs */}
-        <div className="absolute top-0 right-0 w-72 h-72 rounded-full -z-10 pointer-events-none" style={{
-          background: 'radial-gradient(circle, rgba(184,207,179,0.30), transparent)',
-          transform: 'translate(30%, -30%)',
-        }} />
-        <div className="absolute bottom-0 left-0 w-48 h-48 rounded-full -z-10 pointer-events-none" style={{
-          background: 'radial-gradient(circle, rgba(246,226,233,0.40), transparent)',
-          transform: 'translate(-30%, 30%)',
-        }} />
-
         <div className="flex flex-wrap items-center justify-between gap-6">
-          <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[10px] font-black text-xs px-2.5 py-1 rounded-full hud-title"
-                style={{ background: 'rgba(132,162,130,0.20)', border: '1px solid rgba(132,162,130,0.35)', color: palette.oliveDark }}>
-                <Leaf className="w-3 h-3 inline mr-1" />SYSTEM ONLINE
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-[11px] font-semibold px-3 py-1 rounded-full inline-flex items-center gap-1.5"
+                style={{
+                  background: isLight ? 'rgba(52, 199, 89, 0.12)' : 'rgba(48, 209, 88, 0.18)',
+                  color: isLight ? P.sageDark : '#30D158'
+                }}>
+                <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+                NEXUS Home Online
               </span>
-              <span className="text-[11px] font-bold flex items-center gap-1"
-                style={{ color: palette.amber }}>
-                <MapPin className="w-3.5 h-3.5" style={{ color: palette.rose }} /> Lucknow, UP, India 🇮🇳
+              <span className="text-[11px] font-medium flex items-center gap-1"
+                style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
+                <MapPin className="w-3.5 h-3.5" style={{ color: P.olive }} /> Lucknow, UP, India
               </span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-black tracking-tight" style={{ color: palette.textPrimary }}>
-              Welcome Back, <span style={{
-                background: `linear-gradient(135deg, ${palette.olive}, ${palette.oliveDark})`,
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}>{user ? user.name : 'Nexus Admin'}</span> 👋
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight leading-[1.08]" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+              Welcome back, <span className="cyan-gradient-text">
+                {user ? user.name : 'Nexus Admin'}
+              </span>
             </h2>
-            <p className="text-xs sm:text-sm max-w-2xl font-normal leading-relaxed" style={{ color: palette.textSecondary }}>
-              Your Smart Villa is fully monitored. <strong>{activeDevicesCount}</strong> of <strong>{totalDevices}</strong> devices active with real-time Socket.IO sync.
+            <p className="text-sm sm:text-base max-w-xl font-normal leading-relaxed" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>
+              Intelligence in every room. <strong className="tabular-nums">{activeDevicesCount}</strong> of <strong className="tabular-nums">{totalDevices}</strong> devices active with real-time Socket.IO sync.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button
               onClick={() => setActiveTab('floorplan')}
-              className="flex items-center gap-2.5 px-6 py-3.5 rounded-2xl font-extrabold text-xs transition-all hover:scale-105"
+              className="flex items-center gap-2 px-6 py-3 rounded-full font-medium text-sm transition-all hover:opacity-90 active:scale-95"
               style={{
-                background: `linear-gradient(135deg, ${palette.olive}, ${palette.oliveLight})`,
-                color: '#ffffff',
-                boxShadow: '0 4px 16px rgba(132,162,130,0.30)',
+                background: isLight ? P.olive : P.oliveLight,
+                color: '#FFFFFF',
+                boxShadow: isLight ? '0 4px 14px rgba(0, 113, 227, 0.28)' : '0 4px 16px rgba(10, 132, 255, 0.35)',
               }}
             >
               <span>Launch 3D Floor Plan</span>
@@ -151,142 +131,182 @@ export const Dashboard = () => {
             </button>
             <button
               onClick={() => setActiveTab('voice')}
-              className="flex items-center gap-2.5 px-5 py-3.5 rounded-2xl font-bold text-xs transition-all hover:scale-105"
+              className="flex items-center gap-2 px-5 py-3 rounded-full font-medium text-sm transition-all hover:opacity-85 active:scale-95"
               style={{
-                background: 'rgba(246,226,233,0.60)',
-                border: '1px solid rgba(192,104,123,0.35)',
-                color: palette.rose,
+                background: isLight ? 'rgba(0, 113, 227, 0.08)' : 'rgba(10, 132, 255, 0.16)',
+                color: isLight ? P.olive : P.oliveLight,
               }}
             >
-              🎤 Voice AI
+              Voice AI
             </button>
           </div>
         </div>
       </div>
 
-      {/* KPI Stats Cards */}
+      {/* KPI Bento Stats Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <StatCard
           icon={Cpu}
-          iconColor={palette.olive}
-          iconBg="rgba(132,162,130,0.18)"
+          iconColor={isLight ? P.olive : P.oliveLight}
+          iconBg={isLight ? 'rgba(0, 113, 227, 0.10)' : 'rgba(10, 132, 255, 0.18)'}
           title="Active Appliances"
           value={`${activeDevicesCount} / ${totalDevices}`}
-          badge="Click to Inspect →"
-          badgeColor={palette.oliveDark}
-          badgeBg="rgba(184,207,179,0.30)"
+          badgeText="Inspect →"
+          badgeColor={isLight ? P.olive : P.oliveLight}
+          badgeBg={isLight ? 'rgba(0, 113, 227, 0.08)' : 'rgba(10, 132, 255, 0.16)'}
           onClick={() => setShowTelemetryModal(true)}
+          isLight={isLight}
         />
         <StatCard
           icon={Zap}
-          iconColor={palette.amber}
-          iconBg="rgba(196,151,78,0.15)"
+          iconColor={isLight ? P.amberDark : '#FF9F0A'}
+          iconBg={isLight ? 'rgba(255, 149, 0, 0.12)' : 'rgba(255, 159, 10, 0.18)'}
           title="Current Wattage Load"
           value={`${activeWatts} W`}
-          badge="Grid: 50 Hz"
-          badgeColor={palette.amber}
-          badgeBg="rgba(196,151,78,0.12)"
+          badgeText="Grid: 50 Hz"
+          badgeColor={isLight ? P.amberDark : '#FF9F0A'}
+          badgeBg={isLight ? 'rgba(255, 149, 0, 0.12)' : 'rgba(255, 159, 10, 0.18)'}
           onClick={() => setShowTelemetryModal(true)}
+          isLight={isLight}
         />
         <StatCard
           icon={security.motionDetected ? ShieldAlert : ShieldCheck}
-          iconColor={security.motionDetected ? palette.rose : palette.oliveDark}
-          iconBg={security.motionDetected ? 'rgba(246,226,233,0.60)' : 'rgba(132,162,130,0.18)'}
+          iconColor={security.motionDetected ? P.rose : (isLight ? P.sageDark : '#30D158')}
+          iconBg={security.motionDetected
+            ? (isLight ? 'rgba(255, 59, 48, 0.10)' : 'rgba(255, 69, 58, 0.20)')
+            : (isLight ? 'rgba(52, 199, 89, 0.12)' : 'rgba(48, 209, 88, 0.18)')}
           title="Perimeter Security"
           value={security.doorLocked ? 'Door Locked' : 'Door Unlocked'}
-          badge={security.motionDetected ? 'ALERT' : 'ARMED'}
-          badgeColor={security.motionDetected ? palette.rose : palette.oliveDark}
-          badgeBg={security.motionDetected ? 'rgba(246,226,233,0.60)' : 'rgba(184,207,179,0.25)'}
+          badgeText={security.motionDetected ? 'ALERT' : 'ARMED'}
+          badgeColor={security.motionDetected ? (isLight ? P.roseDark : '#FF453A') : (isLight ? P.sageDark : '#30D158')}
+          badgeBg={security.motionDetected
+            ? (isLight ? 'rgba(255, 59, 48, 0.10)' : 'rgba(255, 69, 58, 0.20)')
+            : (isLight ? 'rgba(52, 199, 89, 0.12)' : 'rgba(48, 209, 88, 0.18)')}
           onClick={() => setActiveTab('security')}
+          isLight={isLight}
         />
         <StatCard
           icon={CloudSun}
-          iconColor="#8b6aa4"
-          iconBg="rgba(246,226,233,0.55)"
+          iconColor={isLight ? '#5E5CE6' : '#64D2FF'}
+          iconBg={isLight ? 'rgba(94, 92, 230, 0.10)' : 'rgba(100, 210, 255, 0.16)'}
           title="Lucknow, UP, India"
           value="32°C"
-          badge="Lucknow Weather"
-          badgeColor="#8b6aa4"
-          badgeBg="rgba(246,226,233,0.45)"
+          badgeText="Local Climate"
+          badgeColor={isLight ? P.textSecondary : P.darkTextSecondary}
+          badgeBg={isLight ? '#F5F5F7' : 'rgba(255, 255, 255, 0.08)'}
+          isLight={isLight}
         />
       </div>
 
       {/* Scene Shortcuts */}
-      <div className="p-5 sm:p-6 rounded-2xl" style={{
-        background: 'rgba(255,255,255,0.80)',
-        border: '1px solid rgba(184,207,179,0.45)',
-        boxShadow: '0 2px 12px rgba(45,58,46,0.06)',
-      }}>
-        <h3 className="text-sm font-bold mb-4 flex items-center gap-2" style={{ color: palette.textPrimary }}>
-          <Zap className="w-4 h-4" style={{ color: palette.olive }} /> Automation Scene Shortcuts
+      <div className="p-5 sm:p-6" style={panel(isLight)}>
+        <h3 className="text-base font-semibold mb-4 flex items-center gap-2" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+          <Zap className="w-4 h-4" style={{ color: isLight ? P.olive : P.oliveLight }} /> Automation Scenes
         </h3>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {scenes.map(scene => (
-            <button
-              key={scene.id}
-              onClick={() => handleScene(scene.id)}
-              className="p-4 rounded-2xl text-left transition-all hover:scale-[1.03]"
-              style={{
-                background: 'rgba(184,207,179,0.12)',
-                border: '1px solid rgba(132,162,130,0.30)',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(184,207,179,0.25)'; e.currentTarget.style.borderColor = 'rgba(132,162,130,0.50)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(184,207,179,0.12)'; e.currentTarget.style.borderColor = 'rgba(132,162,130,0.30)'; }}
-            >
-              <div className="text-2xl mb-1.5">{scene.emoji}</div>
-              <div className="text-xs font-bold" style={{ color: palette.textPrimary }}>{scene.label}</div>
-              <div className="text-[10px] mt-0.5" style={{ color: palette.textMuted }}>{scene.desc}</div>
-            </button>
-          ))}
+          {scenes.map(scene => {
+            const SceneIcon = scene.icon;
+            return (
+              <button
+                key={scene.id}
+                onClick={() => handleScene(scene.id)}
+                className="p-4 rounded-2xl text-left transition-all hover:-translate-y-0.5 active:scale-[0.98]"
+                style={{
+                  background: isLight ? '#F5F5F7' : P.darkElevated,
+                  border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
+                }}
+                onMouseEnter={e => {
+                  e.currentTarget.style.background = isLight ? '#ECECEF' : P.darkCardHover;
+                  e.currentTarget.style.borderColor = isLight ? P.olive : P.oliveLight;
+                }}
+                onMouseLeave={e => {
+                  e.currentTarget.style.background = isLight ? '#F5F5F7' : P.darkElevated;
+                  e.currentTarget.style.borderColor = isLight ? P.borderLightSubtle : P.darkBorder;
+                }}
+              >
+                <div className="w-9 h-9 rounded-xl flex items-center justify-center mb-2.5 shadow-sm" style={{ background: scene.iconBg, color: '#FFFFFF' }}>
+                  <SceneIcon className="w-4 h-4" />
+                </div>
+                <div className="text-xs font-semibold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{scene.label}</div>
+                <div className="text-[11px] mt-0.5" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>{scene.desc}</div>
+              </button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Quick Device Controls */}
-      <div className="p-6 sm:p-8 rounded-2xl" style={{
-        background: 'rgba(255,255,255,0.80)',
-        border: '1px solid rgba(184,207,179,0.45)',
-        boxShadow: '0 2px 12px rgba(45,58,46,0.06)',
-      }}>
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-base font-bold flex items-center gap-2.5" style={{ color: palette.textPrimary }}>
-            <Cpu className="w-5 h-5" style={{ color: palette.olive }} />
+      {/* Quick Device Controls with Apple Segmented Filter */}
+      <div className="p-6 sm:p-7" style={panel(isLight)}>
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h3 className="text-base font-semibold flex items-center gap-2" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+            <Cpu className="w-4 h-4" style={{ color: isLight ? P.olive : P.oliveLight }} />
             Quick Appliance Controls
           </h3>
-          <button
-            onClick={() => setActiveTab('devices')}
-            className="text-xs font-bold transition-colors"
-            style={{ color: palette.textMuted }}
-            onMouseEnter={e => e.currentTarget.style.color = palette.olive}
-            onMouseLeave={e => e.currentTarget.style.color = palette.textMuted}
-          >
-            View All ({totalDevices}) →
-          </button>
+          <div className="flex items-center gap-3">
+            {/* Apple Segmented Control */}
+            <div className="inline-flex p-0.5 rounded-full" style={{
+              background: isLight ? '#E8E8ED' : P.darkElevated,
+            }}>
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'on', label: 'Active' },
+                { id: 'off', label: 'Standby' },
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setDeviceFilter(tab.id)}
+                  className="px-3 py-1 rounded-full text-[11px] font-medium transition-all"
+                  style={{
+                    background: deviceFilter === tab.id ? (isLight ? '#FFFFFF' : '#3A3A3C') : 'transparent',
+                    color: deviceFilter === tab.id ? (isLight ? P.textPrimary : '#FFFFFF') : (isLight ? P.textMuted : P.darkTextMuted),
+                    boxShadow: deviceFilter === tab.id ? '0 1px 4px rgba(0, 0, 0, 0.12)' : 'none',
+                  }}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+            <button
+              onClick={() => setActiveTab('devices')}
+              className="text-xs font-medium transition-colors"
+              style={{ color: isLight ? P.olive : P.oliveLight }}
+            >
+              View All ({totalDevices}) →
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {devices.slice(0, 6).map((device) => {
+          {devices
+            .filter(d => deviceFilter === 'all' ? true : deviceFilter === 'on' ? d.state : !d.state)
+            .slice(0, 6)
+            .map((device) => {
             const DevIcon = getDeviceIcon(device);
             return (
               <div
                 key={device._id}
-                className="p-5 rounded-2xl border transition-all duration-300 flex items-center justify-between"
+                className="p-4 rounded-2xl border transition-all duration-300 flex items-center justify-between"
                 style={{
-                  background: device.state ? 'rgba(184,207,179,0.18)' : 'rgba(240,236,226,0.50)',
-                  border: device.state ? '1px solid rgba(132,162,130,0.50)' : '1px solid rgba(184,207,179,0.30)',
-                  boxShadow: device.state ? '0 4px 12px rgba(132,162,130,0.14)' : 'none',
+                  background: device.state
+                    ? (isLight ? 'rgba(0, 113, 227, 0.05)' : 'rgba(10, 132, 255, 0.12)')
+                    : (isLight ? '#F5F5F7' : P.darkElevated),
+                  border: device.state
+                    ? (isLight ? '1px solid rgba(0, 113, 227, 0.25)' : '1px solid rgba(10, 132, 255, 0.35)')
+                    : (isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`),
                 }}
               >
                 <div className="flex items-center gap-3.5">
-                  <div className="p-3 rounded-2xl border transition-all" style={{
-                    background: device.state ? 'rgba(132,162,130,0.22)' : 'rgba(184,207,179,0.12)',
-                    border: device.state ? '1px solid rgba(132,162,130,0.45)' : '1px solid rgba(184,207,179,0.30)',
-                    color: device.state ? palette.olive : palette.textMuted,
+                  <div className="p-2.5 rounded-xl transition-all" style={{
+                    background: device.state
+                      ? (isLight ? P.olive : P.oliveLight)
+                      : (isLight ? '#FFFFFF' : P.darkCard),
+                    color: device.state ? '#FFFFFF' : (isLight ? P.textMuted : P.darkTextMuted),
                   }}>
-                    <DevIcon className="w-5 h-5" />
+                    <DevIcon className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-sm font-extrabold" style={{ color: palette.textPrimary }}>{device.name}</div>
-                    <div className="text-xs font-medium mt-0.5" style={{ color: palette.textMuted }}>{device.room} • {device.powerWatts}W</div>
+                    <div className="text-sm font-semibold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{device.name}</div>
+                    <div className="text-[11px] mt-0.5 tabular-nums" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>{device.room} • {device.powerWatts}W</div>
                   </div>
                 </div>
                 <label className="switch">
@@ -300,22 +320,16 @@ export const Dashboard = () => {
       </div>
 
       {/* Rooms Overview */}
-      <div className="p-6 sm:p-8 rounded-2xl" style={{
-        background: 'rgba(255,255,255,0.80)',
-        border: '1px solid rgba(184,207,179,0.45)',
-        boxShadow: '0 2px 12px rgba(45,58,46,0.06)',
-      }}>
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-base font-bold" style={{ color: palette.textPrimary }}>
-            <Home className="w-5 h-5 inline mr-2" style={{ color: palette.olive }} />
+      <div className="p-6 sm:p-7" style={panel(isLight)}>
+        <div className="flex items-center justify-between mb-5">
+          <h3 className="text-base font-semibold flex items-center gap-2" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+            <Home className="w-4 h-4" style={{ color: isLight ? P.olive : P.oliveLight }} />
             Room Status & Climate
           </h3>
           <button
             onClick={() => setActiveTab('rooms')}
-            className="text-xs font-bold transition-colors"
-            style={{ color: palette.textMuted }}
-            onMouseEnter={e => e.currentTarget.style.color = palette.olive}
-            onMouseLeave={e => e.currentTarget.style.color = palette.textMuted}
+            className="text-xs font-medium transition-colors"
+            style={{ color: isLight ? P.olive : P.oliveLight }}
           >
             Manage Rooms →
           </button>
@@ -326,29 +340,34 @@ export const Dashboard = () => {
             <div
               key={room._id || room.name}
               onClick={() => setActiveTab('rooms')}
-              className="p-4 rounded-2xl cursor-pointer transition-all hover:scale-105"
+              className="p-4 rounded-2xl cursor-pointer transition-all hover:-translate-y-0.5"
               style={{
-                background: 'rgba(184,207,179,0.14)',
-                border: '1px solid rgba(132,162,130,0.28)',
+                background: isLight ? '#F5F5F7' : P.darkElevated,
+                border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
               }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'rgba(184,207,179,0.28)'; e.currentTarget.style.borderColor = 'rgba(132,162,130,0.50)'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'rgba(184,207,179,0.14)'; e.currentTarget.style.borderColor = 'rgba(132,162,130,0.28)'; }}
+              onMouseEnter={e => {
+                e.currentTarget.style.background = isLight ? '#ECECEF' : P.darkCardHover;
+                e.currentTarget.style.borderColor = isLight ? P.olive : P.oliveLight;
+              }}
+              onMouseLeave={e => {
+                e.currentTarget.style.background = isLight ? '#F5F5F7' : P.darkElevated;
+                e.currentTarget.style.borderColor = isLight ? P.borderLightSubtle : P.darkBorder;
+              }}
             >
-              <div className="text-xs font-extrabold" style={{ color: palette.textPrimary }}>{room.name}</div>
+              <div className="text-xs font-semibold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{room.name}</div>
               <div className="flex items-center justify-between mt-3 text-xs">
-                <span className="font-black text-sm flex items-center gap-1" style={{ color: palette.amber }}>
+                <span className="font-semibold text-base flex items-center gap-1 tabular-nums" style={{ color: isLight ? P.olive : P.oliveLight }}>
                   <Thermometer className="w-3.5 h-3.5" />{room.temperature}°C
                 </span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-lg" style={{
-                  background: 'rgba(246,226,233,0.60)',
-                  color: palette.rose,
-                  border: '1px solid rgba(192,104,123,0.25)',
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full tabular-nums" style={{
+                  background: isLight ? '#FFFFFF' : 'rgba(10, 132, 255, 0.18)',
+                  color: isLight ? P.olive : P.oliveLight,
                 }}>
                   {room.activeDevices} ON
                 </span>
               </div>
               {room.humidity && (
-                <div className="text-[10px] mt-1.5 flex items-center gap-1" style={{ color: palette.textMuted }}>
+                <div className="text-[11px] mt-1.5 flex items-center gap-1 tabular-nums" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
                   <Droplets className="w-3 h-3" />{room.humidity}% humidity
                 </div>
               )}
@@ -362,56 +381,60 @@ export const Dashboard = () => {
         <div
           onClick={() => setShowTelemetryModal(false)}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
-          style={{ background: 'rgba(30,46,31,0.35)', backdropFilter: 'blur(6px)' }}
+          style={modalOverlay(isLight)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
             className="p-5 sm:p-8 w-full max-w-2xl rounded-3xl shadow-2xl space-y-6 relative max-h-[85vh] overflow-y-auto"
             style={{
-              background: 'rgba(254,250,243,0.98)',
-              border: '1px solid rgba(132,162,130,0.45)',
+              background: isLight ? 'rgba(255, 255, 255, 0.98)' : P.darkSidebar,
+              border: isLight ? `1px solid ${P.borderLightSubtle}` : `1px solid ${P.darkBorder}`,
               backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
             }}
           >
             <button
               onClick={() => setShowTelemetryModal(false)}
               className="absolute top-5 right-5 p-2 rounded-xl transition-colors"
-              style={{ color: palette.textMuted, background: 'rgba(184,207,179,0.15)' }}
+              style={{
+                color: isLight ? P.textMuted : P.darkTextMuted,
+                background: isLight ? 'rgba(0, 0, 0, 0.20)' : P.darkCard
+              }}
             >
               <X className="w-5 h-5" />
             </button>
 
             <div>
-              <h3 className="hud-title text-lg sm:text-xl font-extrabold flex items-center gap-2.5" style={{ color: palette.textPrimary }}>
-                <Activity className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: palette.olive }} />
+              <h3 className="hud-title text-lg sm:text-xl font-extrabold flex items-center gap-2.5" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>
+                <Activity className="w-5 h-5 sm:w-6 sm:h-6" style={{ color: isLight ? P.olive : P.sage }} />
                 Live Active Appliances & Power Telemetry
               </h3>
-              <p className="text-xs mt-1 font-medium" style={{ color: palette.textMuted }}>
+              <p className="text-xs mt-1 font-medium" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>
                 Detailed breakdown of running IoT nodes, power consumption, and security status.
               </p>
             </div>
 
             <div className="grid grid-cols-3 gap-3 p-4 rounded-2xl" style={{
-              background: 'rgba(184,207,179,0.15)',
-              border: '1px solid rgba(132,162,130,0.30)',
+              background: isLight ? 'rgba(0, 0, 0, 0.16)' : P.darkCard,
+              border: isLight ? '1px solid rgba(0, 113, 227, 0.30)' : `1px solid ${P.darkBorder}`,
             }}>
               <div>
-                <div className="text-[10px] uppercase font-bold hud-title" style={{ color: palette.textMuted }}>Running</div>
-                <div className="text-xl font-black mt-0.5" style={{ color: palette.olive }}>{activeDevicesCount} / {totalDevices}</div>
+                <div className="text-[10px] uppercase font-bold hud-title" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>Running</div>
+                <div className="text-xl font-black mt-0.5" style={{ color: isLight ? P.oliveDark : P.sage }}>{activeDevicesCount} / {totalDevices}</div>
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold hud-title" style={{ color: palette.textMuted }}>Power Draw</div>
-                <div className="text-xl font-black mt-0.5" style={{ color: palette.amber }}>{activeWatts} W</div>
+                <div className="text-[10px] uppercase font-bold hud-title" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>Power Draw</div>
+                <div className="text-xl font-black mt-0.5" style={{ color: isLight ? P.amberDark : '#E2B772' }}>{activeWatts} W</div>
               </div>
               <div>
-                <div className="text-[10px] uppercase font-bold hud-title" style={{ color: palette.textMuted }}>Entrance</div>
-                <div className="text-xl font-black mt-0.5" style={{ color: palette.olive }}>{security.doorLocked ? 'LOCKED' : 'OPEN'}</div>
+                <div className="text-[10px] uppercase font-bold hud-title" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>Entrance</div>
+                <div className="text-xl font-black mt-0.5" style={{ color: isLight ? P.oliveDark : P.sage }}>{security.doorLocked ? 'LOCKED' : 'OPEN'}</div>
               </div>
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="hud-title text-xs font-bold" style={{ color: palette.textSecondary }}>
+                <h4 className="hud-title text-xs font-bold" style={{ color: isLight ? P.textSecondary : P.darkTextSecondary }}>
                   Active Appliances ({activeDevicesCount})
                 </h4>
                 {activeDevicesCount > 0 && (
@@ -419,9 +442,9 @@ export const Dashboard = () => {
                     onClick={handleTurnOffAll}
                     className="flex items-center gap-1.5 px-3 py-1 rounded-xl text-[11px] font-bold border transition-all"
                     style={{
-                      background: 'rgba(246,226,233,0.55)',
-                      border: '1px solid rgba(192,104,123,0.40)',
-                      color: palette.rose,
+                      background: isLight ? 'rgba(0, 113, 227, 0.70)' : 'rgba(255, 59, 48, 0.20)',
+                      border: isLight ? '1px solid rgba(255, 59, 48, 0.40)' : '1px solid rgba(255, 59, 48, 0.45)',
+                      color: isLight ? P.roseDark : '#F6A5B5',
                     }}
                   >
                     <Power className="w-3.5 h-3.5" /> Turn OFF All
@@ -431,29 +454,33 @@ export const Dashboard = () => {
 
               {activeDevicesCount === 0 ? (
                 <div className="p-8 rounded-2xl text-center text-xs" style={{
-                  background: 'rgba(184,207,179,0.12)',
-                  border: '1px solid rgba(132,162,130,0.25)',
-                  color: palette.textMuted,
+                  background: isLight ? 'rgba(0, 0, 0, 0.12)' : P.darkCard,
+                  border: isLight ? '1px solid rgba(0, 113, 227, 0.25)' : `1px solid ${P.darkBorder}`,
+                  color: isLight ? P.textMuted : P.darkTextMuted,
                 }}>
                   No appliances are currently running. All nodes in Standby.
                 </div>
               ) : (
                 activeDevices.map((dev) => (
                   <div key={dev._id} className="flex items-center justify-between p-4 rounded-2xl border text-xs shadow-sm" style={{
-                    background: 'rgba(184,207,179,0.14)',
-                    border: '1px solid rgba(132,162,130,0.35)',
+                    background: isLight ? 'rgba(0, 0, 0, 0.16)' : P.darkCard,
+                    border: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : `1px solid ${P.darkBorder}`,
                   }}>
                     <div className="flex items-center gap-3">
-                      <div className="p-2.5 rounded-xl" style={{ background: 'rgba(132,162,130,0.22)', color: palette.olive, border: '1px solid rgba(132,162,130,0.40)' }}>
+                      <div className="p-2.5 rounded-xl" style={{
+                        background: isLight ? 'rgba(0, 113, 227, 0.22)' : 'rgba(0, 113, 227, 0.25)',
+                        color: isLight ? P.oliveDark : P.sage,
+                        border: isLight ? '1px solid rgba(0, 113, 227, 0.40)' : '1px solid rgba(0, 113, 227, 0.45)'
+                      }}>
                         <Lightbulb className="w-5 h-5" />
                       </div>
                       <div>
-                        <div className="font-extrabold" style={{ color: palette.textPrimary }}>{dev.name}</div>
-                        <div className="text-[10px] mt-0.5" style={{ color: palette.textMuted }}>{dev.room} • {dev.category}</div>
+                        <div className="font-extrabold" style={{ color: isLight ? P.textPrimary : P.darkTextPrimary }}>{dev.name}</div>
+                        <div className="text-[10px] mt-0.5" style={{ color: isLight ? P.textMuted : P.darkTextMuted }}>{dev.room} • {dev.category}</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
-                      <div className="text-right font-mono font-bold" style={{ color: palette.amber }}>{dev.powerWatts} W</div>
+                      <div className="text-right font-mono font-bold" style={{ color: isLight ? P.amberDark : '#E2B772' }}>{dev.powerWatts} W</div>
                       <label className="switch">
                         <input type="checkbox" checked={dev.state} onChange={() => toggleDevice(dev._id)} />
                         <span className="slider" />

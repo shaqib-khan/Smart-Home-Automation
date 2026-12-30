@@ -8,9 +8,20 @@ const API_BASE = '/api';
 
 export const AppProvider = ({ children }) => {
   const [theme, setTheme] = useState(localStorage.getItem('smarthome_theme') || 'light');
-  const [user, setUser] = useState(JSON.parse(localStorage.getItem('smarthome_user') || '{"name":"Nexus Admin","email":"admin@nexus.io","role":"admin"}'));
-  const [token, setToken] = useState(localStorage.getItem('smarthome_token') || '');
+  const [token, setToken] = useState(() => localStorage.getItem('smarthome_token') || '');
+  const [user, setUser] = useState(() => {
+    const savedToken = localStorage.getItem('smarthome_token');
+    const savedUser = localStorage.getItem('smarthome_user');
+    if (!savedToken || !savedUser) return null;
+    try {
+      return JSON.parse(savedUser);
+    } catch {
+      return null;
+    }
+  });
+  const [authChecking, setAuthChecking] = useState(() => Boolean(localStorage.getItem('smarthome_token')));
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [isAdminPortal, setIsAdminPortal] = useState(false);
   const [weatherData, setWeatherData] = useState(null);
   const [isWeatherLoading, setIsWeatherLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -32,6 +43,39 @@ export const AppProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [authMode, setAuthMode] = useState('login'); // login, register, forgot
+
+  // Verify persisted JWT session on mount (never auto-login as admin)
+  useEffect(() => {
+    const verifySession = async () => {
+      if (!token) {
+        setUser(null);
+        setAuthChecking(false);
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/me`, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.user) {
+            setUser(data.user);
+            localStorage.setItem('smarthome_user', JSON.stringify(data.user));
+          }
+        } else if (res.status === 401) {
+          setUser(null);
+          setToken('');
+          localStorage.removeItem('smarthome_user');
+          localStorage.removeItem('smarthome_token');
+        }
+      } catch {
+        // Keep current state only if network temporarily offline, otherwise require login
+      } finally {
+        setAuthChecking(false);
+      }
+    };
+    verifySession();
+  }, []);
 
   // Theme Sync
   useEffect(() => {
@@ -240,10 +284,14 @@ export const AppProvider = ({ children }) => {
   };
 
   const handleLogin = (userData, tokenStr) => {
-    setUser(userData);
-    setToken(tokenStr);
+    if (!userData || !tokenStr) return;
     localStorage.setItem('smarthome_user', JSON.stringify(userData));
     localStorage.setItem('smarthome_token', tokenStr);
+    setAuthChecking(false);
+    setToken(tokenStr);
+    setUser(userData);
+    setIsAdminPortal(false);
+    setActiveTab('dashboard');
     setShowAuthModal(false);
     addToast(`Welcome back, ${userData.name}!`, 'success');
   };
@@ -251,6 +299,8 @@ export const AppProvider = ({ children }) => {
   const handleLogout = () => {
     setUser(null);
     setToken('');
+    setIsAdminPortal(false);
+    setActiveTab('dashboard');
     localStorage.removeItem('smarthome_user');
     localStorage.removeItem('smarthome_token');
     addToast('Logged out successfully', 'info');
@@ -274,7 +324,9 @@ export const AppProvider = ({ children }) => {
       theme, setTheme,
       user, setUser,
       token, setToken,
+      authChecking,
       activeTab, setActiveTab,
+      isAdminPortal, setIsAdminPortal,
       devices, setDevices, toggleDevice, updateDevice, fetchDevices,
       rooms, setRooms, fetchRooms,
       rules, setRules, fetchRules,

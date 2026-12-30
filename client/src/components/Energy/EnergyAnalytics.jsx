@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { Zap, TrendingUp, DollarSign, PieChart as PieIcon, BarChart3, Activity } from 'lucide-react';
+import { Zap, TrendingUp, DollarSign, PieChart as PieIcon } from 'lucide-react';
 import { AreaChart } from './AreaChart';
 import { DonutChart } from './DonutChart';
+import { P, panel, subPanel, headerStyle, mutedStyle, accentStyle } from '../../utils/palette';
 
 export const EnergyAnalytics = () => {
-  const { energyData, devices } = useApp();
+  const { energyData, devices, theme } = useApp();
+  const isLight = theme === 'light';
   const [timeframe, setTimeframe] = useState('daily');
 
   const hourlyLogs = (energyData?.hourlyLogs || [
@@ -37,27 +39,35 @@ export const EnergyAnalytics = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="glass-panel p-6 border border-cyan-500/30 flex flex-wrap items-center justify-between gap-4">
+      <div className="p-6 flex flex-wrap items-center justify-between gap-4 transition-colors" style={panel(isLight)}>
         <div>
-          <h2 className="hud-title text-xl font-bold text-cyan-400 flex items-center gap-3">
-            <Zap className="w-6 h-6 text-cyan-400" />
+          <h2 className="hud-title text-xl font-bold flex items-center gap-3" style={{ color: isLight ? P.oliveDark : P.sage }}>
+            <Zap className="w-6 h-6" style={{ color: isLight ? P.oliveDark : P.sage }} />
             Smart Energy Grid & Power Consumption Analytics
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
-            Real-time wattage monitoring, Tremor AreaChart & DonutChart v1.0.0 telemetry, and carbon footprint analysis.
+          <p className="text-xs mt-1" style={mutedStyle(isLight)}>
+            Real-time wattage monitoring, Tremor AreaChart & DonutChart telemetry, and energy efficiency analytics.
           </p>
         </div>
 
         {/* Timeframe selector */}
-        <div className="flex items-center gap-1 bg-slate-900/60 p-1 rounded-xl border border-slate-800">
+        <div className="flex items-center gap-1 p-1 rounded-xl transition-colors" style={{
+          background: isLight ? 'rgba(0, 0, 0, 0.20)' : P.darkElevated,
+          border: isLight ? '1px solid rgba(0, 113, 227, 0.35)' : `1px solid ${P.darkBorder}`,
+        }}>
           {['daily', 'weekly', 'monthly'].map((tf) => (
             <button
               key={tf}
               onClick={() => setTimeframe(tf)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all ${timeframe === tf
-                  ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/25'
-                  : 'text-slate-400 hover:text-slate-200'
-                }`}
+              className="px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all"
+              style={timeframe === tf ? {
+                background: P.olive,
+                color: '#FFFFFF',
+                boxShadow: '0 3px 10px rgba(0, 113, 227, 0.35)',
+              } : {
+                color: isLight ? P.textSecondary : P.darkTextSecondary,
+                background: 'transparent',
+              }}
             >
               {tf}
             </button>
@@ -67,38 +77,38 @@ export const EnergyAnalytics = () => {
 
       {/* KPI Energy Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="glass-panel p-5 border border-slate-800">
-          <div className="text-[10px] text-slate-400 font-bold uppercase hud-title">Daily Consumption</div>
-          <div className="text-2xl font-extrabold text-cyan-300 mt-1">{energyData?.dailyKwh || 14.5} kWh</div>
-          <div className="text-xs text-slate-400 mt-1">Avg 0.60 kWh / Hour</div>
+        <div className="p-5 transition-colors" style={panel(isLight)}>
+          <div className="text-[10px] font-bold uppercase hud-title" style={mutedStyle(isLight)}>Daily Consumption</div>
+          <div className="text-2xl font-extrabold mt-1" style={{ color: isLight ? P.oliveDark : P.sage }}>{energyData?.dailyKwh || 14.5} kWh</div>
+          <div className="text-xs mt-1" style={mutedStyle(isLight)}>Avg 0.60 kWh / Hour</div>
         </div>
 
-        <div className="glass-panel p-5 border border-slate-800">
-          <div className="text-[10px] text-slate-400 font-bold uppercase hud-title">Weekly Projection</div>
-          <div className="text-2xl font-extrabold text-purple-300 mt-1">{energyData?.weeklyKwh || 101.5} kWh</div>
-          <div className="text-xs text-slate-400 mt-1">7 Days Cumulative</div>
+        <div className="p-5 transition-colors" style={panel(isLight)}>
+          <div className="text-[10px] font-bold uppercase hud-title" style={mutedStyle(isLight)}>Weekly Projection</div>
+          <div className="text-2xl font-extrabold mt-1" style={{ color: isLight ? P.roseDark : P.softPink }}>{energyData?.weeklyKwh || 101.5} kWh</div>
+          <div className="text-xs mt-1" style={mutedStyle(isLight)}>7 Days Cumulative</div>
         </div>
 
-        <div className="glass-panel p-5 border border-slate-800">
-          <div className="text-[10px] text-slate-400 font-bold uppercase hud-title">Monthly Usage</div>
-          <div className="text-2xl font-extrabold text-emerald-300 mt-1">{energyData?.monthlyKwh || 435.0} kWh</div>
-          <div className="text-xs text-slate-400 mt-1">30 Days Projection</div>
+        <div className="p-5 transition-colors" style={panel(isLight)}>
+          <div className="text-[10px] font-bold uppercase hud-title" style={mutedStyle(isLight)}>Monthly Usage</div>
+          <div className="text-2xl font-extrabold mt-1" style={{ color: isLight ? P.oliveDark : P.sage }}>{energyData?.monthlyKwh || 435.0} kWh</div>
+          <div className="text-xs mt-1" style={mutedStyle(isLight)}>30 Days Projection</div>
         </div>
 
-        <div className="glass-panel p-5 border border-slate-800">
-          <div className="text-[10px] text-slate-400 font-bold uppercase hud-title">Estimated Cost ($)</div>
-          <div className="text-2xl font-extrabold text-amber-300 mt-1">${energyData?.estimatedCost || 2.18}</div>
-          <div className="text-xs text-slate-400 mt-1">Rate: $0.15 / kWh</div>
+        <div className="p-5 transition-colors" style={panel(isLight)}>
+          <div className="text-[10px] font-bold uppercase hud-title" style={mutedStyle(isLight)}>Estimated Cost ($)</div>
+          <div className="text-2xl font-extrabold mt-1" style={{ color: isLight ? P.amberDark : '#E2B772' }}>${energyData?.estimatedCost || 2.18}</div>
+          <div className="text-xs mt-1" style={mutedStyle(isLight)}>Rate: $0.15 / kWh</div>
         </div>
       </div>
 
       {/* Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Power Load Trend Area Chart */}
-        <div className="lg:col-span-2 glass-panel p-6 border border-slate-800 space-y-4">
+        <div className="lg:col-span-2 p-6 space-y-4 transition-colors" style={panel(isLight)}>
           <div className="flex items-center justify-between">
-            <h3 className="hud-title text-sm font-bold text-cyan-400 flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-cyan-400" />
+            <h3 className="hud-title text-sm font-bold flex items-center gap-2" style={{ color: isLight ? P.oliveDark : P.sage }}>
+              <TrendingUp className="w-4 h-4" style={{ color: isLight ? P.oliveDark : P.sage }} />
               Power Load Trend (Hourly kWh)
             </h3>
           </div>
@@ -108,7 +118,7 @@ export const EnergyAnalytics = () => {
               data={hourlyLogs}
               index="time"
               categories={['Power Load (kWh)']}
-              colors={['cyan']}
+              colors={['olive']}
               valueFormatter={(number) => `${number} kWh`}
               showLegend={true}
               showGridLines={true}
@@ -119,10 +129,10 @@ export const EnergyAnalytics = () => {
         </div>
 
         {/* Active Power Draw Share Donut Chart */}
-        <div className="glass-panel p-6 border border-slate-800 space-y-4 flex flex-col justify-between">
+        <div className="p-6 space-y-4 flex flex-col justify-between transition-colors" style={panel(isLight)}>
           <div className="flex items-center justify-between">
-            <h3 className="hud-title text-sm font-bold text-cyan-400 flex items-center gap-2">
-              <PieIcon className="w-4 h-4 text-cyan-400" />
+            <h3 className="hud-title text-sm font-bold flex items-center gap-2" style={{ color: isLight ? P.oliveDark : P.sage }}>
+              <PieIcon className="w-4 h-4" style={{ color: isLight ? P.oliveDark : P.sage }} />
               Active Power Draw Share
             </h3>
           </div>
@@ -132,7 +142,7 @@ export const EnergyAnalytics = () => {
               data={donutData}
               category="name"
               value="power"
-              colors={['cyan', 'blue', 'purple', 'emerald', 'amber', 'rose']}
+              colors={['olive', 'sage', 'pink', 'amber', 'rose', 'forest']}
               variant="donut"
               showLabel={true}
               valueFormatter={(val) => `${val} W`}
